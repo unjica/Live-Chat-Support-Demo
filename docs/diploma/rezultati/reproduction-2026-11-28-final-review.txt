@@ -1,0 +1,39 @@
+Baseline revision: 47c389438e346a4b94174096e72cd9066dc2c30b
+
+> jest --runInBand -t mark-read persists
+
+FAIL test/chat.spec.ts
+  ● conversation list sorts by activity; mark-read persists and syncs without history
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "conversationId": "c61dda78-bac9-4b2f-a491-d475f0bdac5d",
+        "ok": true,
+    -   "operatorLastReadSequence": 1137,
+    +   "operatorLastReadSequence": 1139,
+      }
+
+      427 |     });
+      428 |     const mark = { conversationId, operatorLastReadSequence: selected.history[0].sequence };
+    > 429 |     expect(await ack(op, "mark_read", { conversationId })).toEqual({ ok: true, ...mark });
+          |                                                            ^
+      430 |     expect(await readBroadcast).toEqual(mark);
+      431 |     expect(history).not.toHaveBeenCalled();
+      432 |     const again = await service.list();
+
+
+3:> playwright test --grep ordered two-way|large reconnect gap --reporter=list
+13:  ✓  1 e2e/chat.spec.ts:22:5 › H3: ordered two-way display and reconnect without page reload (2.8s)
+14:  ✘  2 e2e/chat.spec.ts:311:5 › large reconnect gap pauses at the socket limit and resumes its remaining pages (20.3s)
+17:  1) e2e/chat.spec.ts:311:5 › large reconnect gap pauses at the socket limit and resumes its remaining pages
+22:    Expected: visible
+42:  1 failed
+43:    e2e/chat.spec.ts:311:5 › large reconnect gap pauses at the socket limit and resumes its remaining pages
+44:  1 passed (24.4s)
+
+Playwright captured this control after throttling:
+  - button "Retry loading history"
