@@ -1,0 +1,15 @@
+Production release revision: 18914b759576be06e8c426bc4a504fb92911c64a
+Frontend alias: https://live-chat.tacko.io
+Backend: https://backend-v2-production-1ea6.up.railway.app
+
+Sat Nov 28 01:15:14 UTC 2026
+PASS HTTPS frontend routes, backend DB health, and frontend API endpoint with no server secrets
+PASS visitor and operator exchanged messages through the public browser interfaces
+PASS mark_read rejected an unoffered sequence and synchronized the exact acknowledged sequence without history in its ACK
+PASS both browser roles recovered 106 missed messages in order without duplicates or reload, then exchanged a live message and synchronized its read marker
+PASS both browser roles loaded 50 latest messages, then two older pages in sequence order with no duplicates
+
+{"id":"62d0e573-9bb2-4190-b630-330f28fe918d","status":"SUCCESS","createdAt":"2026-11-28T01:11:43.492Z"}
+{"id":"dpl_6d1uDyfCJHhppYtu2Eb9bokq83r4","target":"production","readyState":"READY","outcome":"promoted","inspectorUrl":"https://vercel.com/unjicas-projects/live-chat-support-demo/6d1uDyfCJHhppYtu2Eb9bokq83r4"}
+{"conclusion":"success","jobs":[{"conclusion":"success","name":"compose-smoke"},{"conclusion":"success","name":"validate"}],"status":"completed","url":"https://github.com/unjica/Live-Chat-Support-Demo/actions/runs/46091691995"}
+PASS Removed one synthetic production conversation and its messages
