@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { Message, UserRole } from '@/types';
 import { useSound } from '@/hooks/useSound';
 import { useChatStore } from '@/store/chatStore';
@@ -21,12 +21,14 @@ export function useMessageNotifications(
   const [unreadCount, setUnreadCount] = useState(0);
   const { playSound, hasInteracted } = useSound();
   const { user } = useChatStore();
+  const lastSeenId = useRef<string | null>(null);
 
   useEffect(() => {
     if (!userId || messages.length === 0) return;
 
     const lastMessage = messages[messages.length - 1];
-    if (!lastMessage) return;
+    if (!lastMessage || lastMessage.id === lastSeenId.current) return;
+    lastSeenId.current = lastMessage.id;
 
     const isNewMessage = lastMessage.senderId !== userId;
     const isVisitor = user?.role === UserRole.VISITOR;

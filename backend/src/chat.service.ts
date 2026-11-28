@@ -3,7 +3,7 @@ import { ConfigService } from "@nestjs/config";
 import { createHash, randomBytes, timingSafeEqual } from "crypto";
 import { Message, Prisma } from "@prisma/client";
 import { PrismaService } from "./prisma.service";
-import { JoinDto, MessageDto } from "./dto";
+import { HistoryDto, JoinDto, MessageDto } from "./dto";
 export type Identity = {
   role: "visitor" | "admin";
   id: string;
@@ -59,11 +59,20 @@ export class ChatService {
     if (!conversation)
       throw new Error("Unknown conversation");
   }
-  history(id: string) {
-    return this.db.message.findMany({
-      where: { conversationId: id },
-      orderBy: { sequence: "asc" },
+  async history({ conversationId, cursor, after }: HistoryDto) {
+    const pageSize = 50;
+    const rows = await this.db.message.findMany({
+      where: { conversationId, sequence: { lt: cursor, gt: after } },
+      orderBy: { sequence: "desc" },
+      take: pageSize + 1,
     });
+    const hasMore = rows.length > pageSize;
+    const page = rows.slice(0, pageSize).reverse();
+    return {
+      history: page.map((message) => this.format(message)),
+      nextCursor: hasMore ? page[0].sequence : null,
+      hasMore,
+    };
   }
   async list() {
     const rows = await this.db.conversation.findMany({

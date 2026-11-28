@@ -22,7 +22,7 @@ import { plainToInstance } from "class-transformer";
 import { validateOrReject } from "class-validator";
 import { Server, Socket } from "socket.io";
 import { ChatService, Identity } from "./chat.service";
-import { ConversationDto, JoinDto, MessageDto } from "./dto";
+import { ConversationDto, HistoryDto, JoinDto, MessageDto } from "./dto";
 @Catch()
 export class SocketErrors implements ExceptionFilter {
   private readonly logger = new Logger(SocketErrors.name);
@@ -69,6 +69,7 @@ export class SocketRateLimit implements CanActivate {
 @WebSocketGateway({ maxHttpBufferSize: 16384 })
 export class ChatGateway implements OnGatewayDisconnect {
   @WebSocketServer() server!: Server;
+  private pendingSends = new Map<string, Promise<unknown>>();
   private typingTimers = new Map<
     string,
     Map<string, ReturnType<typeof setTimeout>>
@@ -120,11 +121,9 @@ export class ChatGateway implements OnGatewayDisconnect {
       else await s.join(`conv:${result.identity.conversationId}`);
       const conversations =
         result.identity.role === "admin" ? await this.chat.list() : [];
-      const history = result.identity.conversationId
-        ? (await this.chat.history(result.identity.conversationId)).map((m) =>
-            this.chat.format(m),
-          )
-        : [];
+      const page = result.identity.conversationId
+        ? await this.chat.history({ conversationId: result.identity.conversationId })
+        : { history: [], nextCursor: null, hasMore: false };
       const online = this.online();
       this.server.to("operators").emit("conversations", await this.chat.list());
       this.server.to("operators").emit("visitors_online", online);
@@ -137,7 +136,7 @@ export class ChatGateway implements OnGatewayDisconnect {
         ok: true,
         ...result,
         conversations,
-        history,
+        ...page,
         online: result.identity.role === "admin" ? online : [],
       };
     } catch (error: unknown) {
@@ -154,22 +153,18 @@ export class ChatGateway implements OnGatewayDisconnect {
   }
   @SubscribeMessage("select_conversation")
   async select(@ConnectedSocket() s: Socket, @MessageBody() raw: unknown) {
-    const dto = await this.dto(ConversationDto, raw);
-    const user = this.user(s);
-    await this.chat.authorize(user, dto.conversationId);
-    let operatorLastReadSequence: number | undefined;
-    if (user?.role === "admin") {
-      const marked = await this.chat.markRead(user, dto.conversationId);
-      operatorLastReadSequence = marked.operatorLastReadSequence;
-      this.server.to("operators").emit("conversation_read", marked);
-    }
-    return {
-      ok: true,
-      history: (await this.chat.history(dto.conversationId)).map((m) =>
-        this.chat.format(m),
-      ),
-      operatorLastReadSequence,
-    };
+    const dto = await this.dto(HistoryDto, raw);
+    if (dto.cursor !== undefined && dto.after !== undefined && dto.cursor <= dto.after)
+      throw new Error("Invalid history range");
+    await this.chat.authorize(this.user(s), dto.conversationId);
+    return { ok: true, ...(await this.chat.history(dto)) };
+  }
+  @SubscribeMessage("mark_read")
+  async markRead(@ConnectedSocket() s: Socket, @MessageBody() raw: unknown) {
+    const { conversationId } = await this.dto(ConversationDto, raw);
+    const marked = await this.chat.markRead(this.user(s), conversationId);
+    this.server.to("operators").emit("conversation_read", marked);
+    return { ok: true, ...marked };
   }
   @SubscribeMessage("send_message")
   async send(@ConnectedSocket() s: Socket, @MessageBody() raw: unknown) {
@@ -177,14 +172,24 @@ export class ChatGateway implements OnGatewayDisconnect {
     if (!dto.content.trim()) throw new Error("Empty message");
     const user = this.user(s);
     await this.chat.authorize(user, dto.conversationId);
-    const saved = await this.chat.save(user!, dto);
-    const message = this.chat.format(saved.message);
-    if (saved.created)
-      this.server
-        .to(`conv:${dto.conversationId}`)
-        .to("operators")
-        .emit("receive_message", message);
-    return { ok: true, message };
+    const id = dto.conversationId;
+    // Sequence allocation, commit and broadcast must stay ordered per thread
+    // so the browser can checkpoint the last delivered sequence.
+    const previous = this.pendingSends.get(id);
+    const sending = (async () => {
+      await previous?.catch(() => {});
+      const saved = await this.chat.save(user!, dto);
+      const message = this.chat.format(saved.message);
+      if (saved.created)
+        this.server.to(`conv:${id}`).to("operators").emit("receive_message", message);
+      return { ok: true, message };
+    })();
+    this.pendingSends.set(id, sending);
+    try {
+      return await sending;
+    } finally {
+      if (this.pendingSends.get(id) === sending) this.pendingSends.delete(id);
+    }
   }
   private async typing(s: Socket, raw: unknown, event: string) {
     const dto = await this.dto(ConversationDto, raw);

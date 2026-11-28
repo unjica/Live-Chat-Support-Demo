@@ -12,13 +12,25 @@ export const useErrorStore = create<{
   error: string | null;
   setError: (error: string | null) => void;
 }>((set) => ({ error: null, setError: (error) => set({ error }) }));
+type HistoryState = {
+  nextCursor: number | null;
+  loading: boolean;
+  failed: boolean;
+  recovery?: { cursor: number; messages: Message[] };
+};
+const emptyHistory: HistoryState = { nextCursor: null, loading: false, failed: false };
+
 export const useConnectionStore = create<{
   status: string;
   ready: boolean;
   conversationId: string | null;
-}>(() => ({ status: "Not connected", ready: false, conversationId: null }));
+  history: Record<string, HistoryState>;
+}>(() => ({ status: "Not connected", ready: false, conversationId: null, history: {} }));
 let socket: Socket;
 let generation = 0;
+let beforeJoin: Message[] | null = [];
+const checkpoints = new Map<string, number>();
+const synchronized = new Set<string>();
 let credentials: {
   role: "visitor" | "admin";
   token?: string;
@@ -43,6 +55,8 @@ type Reply = {
   identity?: { id: string; role: "visitor" | "admin"; conversationId?: string };
   token?: string;
   history?: Message[];
+  nextCursor?: number | null;
+  hasMore?: boolean;
   conversations?: ConversationListItem[];
   online?: string[];
   message?: Message;
@@ -101,6 +115,7 @@ async function join() {
     clearVisitorToken();
     credentials = { role: "visitor" };
     pending = null;
+    resetHistory();
     useChatStore.getState().clearChat();
     useChatStore.setState({ user: null, selectedVisitorId: null });
     useConnectionStore.setState({ conversationId: null });
@@ -126,16 +141,19 @@ async function join() {
     role: reply.identity.role === "admin" ? UserRole.ADMIN : UserRole.VISITOR,
   });
   if (reply.conversations) applyConversationList(reply.conversations);
-  reply.history?.forEach(state.receiveMessage);
+  const id = reply.identity.conversationId;
+  const buffered = beforeJoin ?? [];
+  beforeJoin = null;
+  buffered.forEach(receiveLive);
   state.setOnlineVisitors(reply.online || []);
   useConnectionStore.setState({
     status: "Connected",
     ready: true,
-    conversationId: reply.identity.conversationId || null,
+    conversationId: id || null,
   });
   useErrorStore.getState().setError(null);
-  if (state.selectedVisitorId)
-    await selectConversation(state.selectedVisitorId);
+  if (id) await synchronizeHistory(id, reply);
+  else if (state.selectedVisitorId) await selectConversation(state.selectedVisitorId);
 }
 export function initializeSocket() {
   if (socket) return socket;
@@ -146,6 +164,13 @@ export function initializeSocket() {
   socket.on("connect", () => void join());
   socket.on("disconnect", (reason) => {
     generation++;
+    beforeJoin = [];
+    synchronized.clear();
+    useConnectionStore.setState((s) => ({
+      history: Object.fromEntries(
+        Object.entries(s.history).map(([id, page]) => [id, { ...page, loading: false, recovery: undefined }]),
+      ),
+    }));
     useConnectionStore.setState({
       status: "Disconnected. Reconnecting…",
       ready: false,
@@ -167,13 +192,8 @@ export function initializeSocket() {
     useErrorStore.getState().setError(error),
   );
   socket.on("receive_message", (m: Message) => {
-    const s = useChatStore.getState();
-    s.receiveMessage(m);
-    if (
-      s.role === UserRole.ADMIN &&
-      s.selectedVisitorId === m.conversationId
-    )
-      void persistRead(m.conversationId);
+    if (beforeJoin) beforeJoin.push(m);
+    else receiveLive(m);
   });
   socket.on("conversations", (list: ConversationListItem[]) =>
     applyConversationList(list),
@@ -217,6 +237,7 @@ export const getSocket = () => initializeSocket();
 export function connectChat(role: "visitor" | "admin", secret?: string) {
   generation++;
   pending = null;
+  resetHistory();
   const s = getSocket();
   s.disconnect();
   useChatStore.getState().clearChat();
@@ -256,6 +277,7 @@ export function disconnectSocket() {
   generation++;
   pending = null;
   credentials = null;
+  resetHistory();
   socket?.disconnect();
   useConnectionStore.setState({
     status: "Not connected",
@@ -267,26 +289,111 @@ export function disconnectSocket() {
 }
 async function persistRead(id: string) {
   const currentGeneration = generation;
-  const reply = await request("select_conversation", { conversationId: id });
+  const reply = await request("mark_read", { conversationId: id });
   if (currentGeneration !== generation || !reply.ok) return;
   if (typeof reply.operatorLastReadSequence === "number")
     useChatStore
       .getState()
       .setOperatorLastRead(id, reply.operatorLastReadSequence);
 }
-export async function selectConversation(id: string) {
+function resetHistory() {
+  beforeJoin = [];
+  checkpoints.clear();
+  synchronized.clear();
+  useConnectionStore.setState({ history: {} });
+}
+function updateHistory(id: string, patch: Partial<HistoryState>) {
+  useConnectionStore.setState((s) => ({
+    history: { ...s.history, [id]: { ...emptyHistory, ...s.history[id], ...patch } },
+  }));
+}
+function rememberSequence(id: string, sequence: number) {
+  checkpoints.set(id, Math.max(checkpoints.get(id) ?? 0, sequence));
+}
+function receiveLive(message: Message) {
+  const state = useChatStore.getState();
+  const id = message.conversationId;
+  state.receiveMessage(message);
+  if (!synchronized.has(id)) return;
+  rememberSequence(id, message.sequence ?? 0);
+  if (state.role === UserRole.ADMIN && state.selectedVisitorId === id)
+    void persistRead(id);
+}
+
+async function synchronizeHistory(id: string, initial?: Reply) {
+  const connection = useConnectionStore.getState();
+  if (!connection.ready || connection.history[id]?.loading) return false;
+  if (synchronized.has(id)) return true;
   const currentGeneration = generation;
+  updateHistory(id, { loading: true, failed: false });
+  const after = checkpoints.get(id);
+  const recovery = connection.history[id]?.recovery;
+  const messages = [...(recovery?.messages ?? [])];
+  let cursor = recovery?.cursor;
+  let reply: Reply;
+  // Keep the reconnect checkpoint fixed. New broadcasts must not advance it
+  // until all missed pages in the range have been merged.
+  do {
+    reply = after === undefined && initial
+      ? initial
+      : await request("select_conversation", { conversationId: id, cursor, after });
+    if (currentGeneration !== generation) return false;
+    if (!reply.ok) {
+      updateHistory(id, {
+        loading: false,
+        failed: true,
+        recovery: cursor === undefined ? undefined : { cursor, messages },
+      });
+      useErrorStore.getState().setError(reply.error || "Could not load history");
+      return false;
+    }
+    messages.push(...(reply.history ?? []));
+    cursor = reply.nextCursor ?? undefined;
+  } while (after !== undefined && reply.hasMore && cursor !== undefined);
+
+  const state = useChatStore.getState();
+  state.mergeHistory(id, messages, after === undefined && reply.hasMore ? cursor : undefined);
+  const merged = useChatStore.getState();
+  const thread = state.role === UserRole.ADMIN ? merged.conversations[id] : merged.messages;
+  rememberSequence(id, thread?.at(-1)?.sequence ?? 0);
+  synchronized.add(id);
+  updateHistory(id, {
+    loading: false,
+    recovery: undefined,
+    ...(after === undefined ? { nextCursor: cursor ?? null } : {}),
+  });
+  if (state.role === UserRole.ADMIN && state.selectedVisitorId === id)
+    await persistRead(id);
+  return true;
+}
+export async function selectConversation(id: string) {
   useChatStore.getState().setSelectedVisitorId(id);
-  const reply = await request("select_conversation", { conversationId: id });
+  if (useConnectionStore.getState().ready && synchronized.has(id))
+    await persistRead(id);
+  else
+    await synchronizeHistory(id);
+}
+export async function loadOlderMessages(id: string) {
+  const { ready, history } = useConnectionStore.getState();
+  const page = history[id];
+  if (!ready || !page || page.loading) return;
+  if (!synchronized.has(id)) {
+    await synchronizeHistory(id);
+    return;
+  }
+  if (page.nextCursor === null) return;
+
+  const currentGeneration = generation;
+  updateHistory(id, { loading: true });
+  const reply = await request("select_conversation", { conversationId: id, cursor: page.nextCursor });
   if (currentGeneration !== generation) return;
-  if (reply.ok) {
-    reply.history?.forEach(useChatStore.getState().receiveMessage);
-    if (typeof reply.operatorLastReadSequence === "number")
-      useChatStore
-        .getState()
-        .setOperatorLastRead(id, reply.operatorLastReadSequence);
-  } else
-    useErrorStore.getState().setError(reply.error || "Could not load history");
+  if (!reply.ok) {
+    updateHistory(id, { loading: false });
+    useErrorStore.getState().setError(reply.error || "Could not load older messages");
+    return;
+  }
+  useChatStore.getState().mergeHistory(id, reply.history ?? []);
+  updateHistory(id, { loading: false, nextCursor: reply.nextCursor ?? null });
 }
 // Keep the same client id for an unacknowledged retry, including after reconnect.
 let pending: { key: string; id: string } | null = null;
