@@ -34,6 +34,7 @@ interface ChatState {
   setRole: (role: UserRole) => void;
   sendMessage: (message: Omit<Message, "id" | "timestamp">) => Promise<boolean>;
   receiveMessage: (message: Message) => void;
+  mergeHistory: (id: string, messages: Message[], oldest?: number) => void;
   setSelectedVisitorId: (id: string | null) => void;
   setIsChatFocused: (focused: boolean) => void;
   updateOnlineStatus: (id: string, online: boolean) => void;
@@ -44,10 +45,9 @@ interface ChatState {
   addPresenceNotice: (conversationId: string, kind: "left" | "returned") => void;
   clearChat: () => void;
 }
-const merge = (list: Message[], m: Message) =>
-  [...list.filter((x) => x.id !== m.id), m].sort(
-    (a, b) => (a.sequence || 0) - (b.sequence || 0),
-  );
+const merge = (existing: Message[], incoming: Message[]) =>
+  [...new Map([...existing, ...incoming].map((message) => [message.id, message])).values()]
+    .sort((a, b) => (a.sequence ?? 0) - (b.sequence ?? 0));
 export const useChatStore = create<ChatState>((set, get) => ({
   messages: [],
   user: null,
@@ -66,26 +66,36 @@ export const useChatStore = create<ChatState>((set, get) => ({
     get().setTypingUser(m.senderId, false);
     if (get().user?.role === UserRole.ADMIN)
       get().setTypingUser(m.conversationId, false);
-    if (get().user?.role === UserRole.ADMIN) {
-      set((s) => ({
-        conversations: {
-          ...s.conversations,
-          [m.conversationId]: merge(s.conversations[m.conversationId] || [], m),
-        },
-        conversationMeta: {
-          ...s.conversationMeta,
-          [m.conversationId]: {
-            ...(s.conversationMeta[m.conversationId] || { id: m.conversationId }),
-            id: m.conversationId,
-            lastActivityAt: m.timestamp,
-            lastPreview: m.content,
-            lastSenderId: m.senderId,
-            lastSequence: m.sequence,
-          },
-        },
-      }));
-    } else set((s) => ({ messages: merge(s.messages, m) }));
+    get().mergeHistory(m.conversationId, [m]);
   },
+  mergeHistory: (id, incoming, oldest) =>
+    set((s) => {
+      if (s.role !== UserRole.ADMIN)
+        return { messages: merge(s.messages, incoming) };
+      const existing = s.conversations[id] || [];
+      const messages = merge(
+        oldest === undefined ? existing : existing.filter((m) => (m.sequence ?? 0) >= oldest),
+        incoming,
+      );
+      const last = messages.at(-1);
+      const meta = s.conversationMeta[id];
+      return {
+        conversations: { ...s.conversations, [id]: messages },
+        conversationMeta: last && (last.sequence ?? 0) >= (meta?.lastSequence ?? 0)
+          ? {
+              ...s.conversationMeta,
+              [id]: {
+                ...meta,
+                id,
+                lastActivityAt: last.timestamp,
+                lastPreview: last.content,
+                lastSenderId: last.senderId,
+                lastSequence: last.sequence,
+              },
+            }
+          : s.conversationMeta,
+      };
+    }),
   setSelectedVisitorId: (selectedVisitorId) =>
     set({ selectedVisitorId, typingUserIds: new Set() }),
   setIsChatFocused: (isChatFocused) => set({ isChatFocused }),
@@ -105,12 +115,24 @@ export const useChatStore = create<ChatState>((set, get) => ({
       return { typingUserIds: ids };
     }),
   upsertConversationMeta: (meta) =>
-    set((s) => ({
-      conversationMeta: {
-        ...s.conversationMeta,
-        [meta.id]: { ...(s.conversationMeta[meta.id] || {}), ...meta },
-      },
-    })),
+    set((s) => {
+      const previous = s.conversationMeta[meta.id];
+      const latest = (previous?.lastSequence ?? 0) > (meta.lastSequence ?? 0)
+        ? { ...meta, ...previous }
+        : { ...previous, ...meta };
+      return {
+        conversationMeta: {
+          ...s.conversationMeta,
+          [meta.id]: {
+            ...latest,
+            operatorLastReadSequence: Math.max(
+              previous?.operatorLastReadSequence ?? 0,
+              meta.operatorLastReadSequence ?? 0,
+            ),
+          },
+        },
+      };
+    }),
   setOperatorLastRead: (id, sequence) =>
     set((s) => ({
       conversationMeta: {

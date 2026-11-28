@@ -9,11 +9,14 @@ import { PrismaService } from "../src/prisma.service";
 type Reply = {
   ok: boolean;
   code?: string;
+  retryAfterMs?: number;
   token: string;
   identity: { id: string; conversationId: string };
   history: { content: string; sequence: number }[];
   message: { id: string; senderId: string; sequence: number };
   operatorLastReadSequence?: number;
+  nextCursor: number | null;
+  hasMore: boolean;
 };
 const secret = "integration-only-secret-32-characters-long";
 let app: INestApplication, url: string, db: PrismaService;
@@ -342,7 +345,12 @@ test("visitor expiry disconnects the socket and removes conversation room access
 test("event abuse counts invalid payloads and prevents further writes", async () => {
   const a = await visitor();
   for (let i = 0; i < 120; i++) expect((await ack(a.s, "send_message", null)).ok).toBe(false);
-  expect((await ack(a.s, "send_message", { conversationId: a.r.identity.conversationId, clientMessageId: randomUUID(), content: "over limit" })).ok).toBe(false);
+  const rejected = await ack(a.s, "send_message", {
+    conversationId: a.r.identity.conversationId, clientMessageId: randomUUID(), content: "over limit",
+  });
+  expect(rejected).toMatchObject({ ok: false, code: "RATE_LIMITED", retryAfterMs: expect.any(Number) });
+  expect(rejected.retryAfterMs).toBeGreaterThan(0);
+  expect(rejected.retryAfterMs).toBeLessThanOrEqual(60000);
   expect(await db.message.count({ where: { conversationId: a.r.identity.conversationId } })).toBe(0);
 });
 
@@ -386,7 +394,7 @@ test("H3: history survives a full Nest process lifecycle and replies still work"
   expect((await received).content).toBe("reply after restart");
 });
 
-test("conversations list newest activity first; mark-read persists on select", async () => {
+test("conversation list sorts by activity; mark-read persists and syncs without history", async () => {
   const older = await visitor();
   await ack(older.s, "send_message", {
     conversationId: older.r.identity.conversationId,
@@ -409,14 +417,37 @@ test("conversations list newest activity first; mark-read persists on select", a
     ids.indexOf(older.r.identity.conversationId),
   );
   expect(list.find((c) => c.id === older.r.identity.conversationId)?.operatorLastReadSequence).toBeNull();
-  const selected = await ack(op, "select_conversation", {
-    conversationId: older.r.identity.conversationId,
-  });
+  const conversationId = older.r.identity.conversationId;
+  const otherOperator = await connect();
+  await ack(otherOperator, "user_join", { role: "admin", secret });
+  const readBroadcast = new Promise((resolve) => otherOperator.once("conversation_read", resolve));
+  const selected = await ack(op, "select_conversation", { conversationId });
   expect(selected.ok).toBe(true);
-  expect(typeof selected.operatorLastReadSequence).toBe("number");
-  const again = await app.get(ChatService).list();
-  const olderMeta = again.find((c) => c.id === older.r.identity.conversationId);
-  expect(olderMeta?.operatorLastReadSequence).toBe(selected.operatorLastReadSequence);
+  expect(selected.operatorLastReadSequence).toBeUndefined();
+  const sequence = selected.history[0].sequence;
+  expect((await ack(older.s, "mark_read", { conversationId, sequence })).code).toBe("UNAUTHORIZED");
+  const service = app.get(ChatService);
+  const history = jest.spyOn(service, "history");
+  try {
+    const unseen = await db.message.create({
+      data: { conversationId, senderId: older.r.identity.id, clientMessageId: randomUUID(), content: "not delivered" },
+    });
+    const mark = { conversationId, operatorLastReadSequence: sequence };
+    expect(await ack(op, "mark_read", { conversationId, sequence })).toEqual({ ok: true, ...mark });
+    expect(await readBroadcast).toEqual(mark);
+    expect(await ack(otherOperator, "mark_read", { conversationId, sequence: 0 })).toEqual({ ok: true, ...mark });
+    expect((await ack(op, "mark_read", { conversationId })).ok).toBe(false);
+    expect((await ack(op, "mark_read", { conversationId, sequence: unseen.sequence })).ok).toBe(false);
+    expect((await ack(otherOperator, "mark_read", { conversationId, sequence })).ok).toBe(false);
+    const foreign = list.find((c) => c.id === newer.r.identity.conversationId)!.lastMessage!.sequence;
+    expect((await ack(op, "mark_read", { conversationId, sequence: foreign })).ok).toBe(false);
+    expect(history).not.toHaveBeenCalled();
+    const again = await service.list();
+    expect(again.find((c) => c.id === conversationId)?.operatorLastReadSequence)
+      .toBe(mark.operatorLastReadSequence);
+  } finally {
+    history.mockRestore();
+  }
 });
 
 test("visitor_presence left when the last visitor socket disconnects", async () => {
@@ -429,4 +460,68 @@ test("visitor_presence left when the last visitor socket disconnects", async () 
   await delay();
   await delay();
   expect(events.some((e) => e.conversationId === v.r.identity.conversationId && e.online === false)).toBe(true);
+});
+
+test("history pages are isolated, ordered, and bounded in both directions of browsing", async () => {
+  const first = await visitor();
+  const second = await visitor();
+  const { conversationId, id: senderId } = first.r.identity;
+  const seed = (count: number, start: number) => db.message.createMany({
+    data: Array.from({ length: count }, (_, i) => ({
+      conversationId, senderId, clientMessageId: randomUUID(), content: `message ${start + i}`,
+    })),
+  });
+
+  await seed(15, 0);
+  const baseline = await ack(first.s, "select_conversation", { conversationId });
+  const after = baseline.history.at(-1)!.sequence;
+  first.s.disconnect();
+
+  await seed(50, 15);
+  await ack(second.s, "send_message", {
+    conversationId: second.r.identity.conversationId, clientMessageId: randomUUID(), content: "different thread",
+  });
+  await seed(56, 65);
+
+  const restored = await connect();
+  const latest = await ack(restored, "user_join", { role: "visitor", token: first.r.token });
+  expect(latest.history.map((m) => m.content)).toEqual(
+    Array.from({ length: 50 }, (_, i) => `message ${71 + i}`),
+  );
+  expect(latest.hasMore).toBe(true);
+  expect(latest.nextCursor).toBe(latest.history[0].sequence);
+
+  const fetchPages = async (page: Reply, after?: number) => {
+    let messages = page.history;
+    while (page.hasMore) {
+      page = await ack(restored, "select_conversation", { conversationId, cursor: page.nextCursor, after });
+      expect(page.ok).toBe(true);
+      expect(page.history.length).toBeLessThanOrEqual(50);
+      messages = [...page.history, ...messages];
+    }
+    expect(page.nextCursor).toBeNull();
+    return messages.map((m) => m.content);
+  };
+  expect(await fetchPages(latest)).toEqual(Array.from({ length: 121 }, (_, i) => `message ${i}`));
+  const missed = await ack(restored, "select_conversation", { conversationId, after });
+  expect(await fetchPages(missed, after)).toEqual(
+    Array.from({ length: 106 }, (_, i) => `message ${15 + i}`),
+  );
+  expect((await ack(second.s, "select_conversation", { conversationId, cursor: latest.nextCursor })).code)
+    .toBe("UNAUTHORIZED");
+});
+
+test("invalid history parameters are rejected", async () => {
+  const { s, r } = await visitor();
+  const conversationId = r.identity.conversationId;
+  for (const params of [
+    { cursor: 0 }, { cursor: -1 }, { cursor: null }, { cursor: 1.1 },
+    { cursor: "2" }, { cursor: 2147483648 }, { after: -1 }, { after: null },
+    { after: 2147483648 }, { after: "2" }, { after: false }, { after: 5, cursor: 5 },
+    { limit: 500 }, { cursor: [2] },
+  ]) {
+    const reply = await ack(s, "select_conversation", { conversationId, ...params });
+    expect(reply.ok).toBe(false);
+    expect(reply.history).toBeUndefined();
+  }
 });

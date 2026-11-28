@@ -2,5 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "installCommand": "cd .. && npm ci --include=dev",
-  "buildCommand": "cd .. && npm run build -w frontend"
+  "buildCommand": "cd .. && npm run build -w frontend",
+  "git": {
+    "deploymentEnabled": {
+      "feat/history-pagination": false
+    }
+  }
 }

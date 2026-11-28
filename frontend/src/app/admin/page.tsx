@@ -3,6 +3,7 @@
 import { useEffect, useState, useMemo, useRef } from "react";
 import { useChatStore } from "@/store/chatStore";
 import { MessageBubble } from "@/components/shared/MessageBubble";
+import { OlderMessagesButton } from "@/components/shared/OlderMessagesButton";
 import { MessageInput } from "@/components/shared/MessageInput";
 import { ChatHeader } from "@/components/admin/ChatHeader";
 import { DarkModeToggle } from "@/components/shared/DarkModeToggle";
@@ -19,6 +20,7 @@ import Image from "next/image";
 export default function AdminPage() {
   const {
     user,
+    selectedVisitorId: selectedVisitor,
     conversations,
     conversationMeta,
     presenceNotices,
@@ -27,8 +29,6 @@ export default function AdminPage() {
     onlineVisitors,
     typingUserIds,
   } = useChatStore();
-  const [selectedVisitor, setSelectedVisitor] = useState<string | null>(null);
-  const [loadingHistory, setLoadingHistory] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -40,18 +40,8 @@ export default function AdminPage() {
       ]),
     );
     return ids.sort((a, b) => {
-      const aMsgs = conversations[a] || [];
-      const bMsgs = conversations[b] || [];
-      const aLast = aMsgs.length
-        ? aMsgs[aMsgs.length - 1].timestamp
-        : conversationMeta[a]?.lastActivityAt ||
-          conversationMeta[a]?.createdAt ||
-          0;
-      const bLast = bMsgs.length
-        ? bMsgs[bMsgs.length - 1].timestamp
-        : conversationMeta[b]?.lastActivityAt ||
-          conversationMeta[b]?.createdAt ||
-          0;
+      const aLast = conversationMeta[a]?.lastActivityAt ?? conversationMeta[a]?.createdAt ?? 0;
+      const bLast = conversationMeta[b]?.lastActivityAt ?? conversationMeta[b]?.createdAt ?? 0;
       return bLast - aLast;
     });
   }, [conversations, conversationMeta]);
@@ -69,21 +59,20 @@ export default function AdminPage() {
     type Item =
       | { kind: "message"; key: string; timestamp: number; message: (typeof selectedConversation)[0] }
       | { kind: "notice"; key: string; timestamp: number; notice: (typeof selectedNotices)[0] };
-    const items: Item[] = [
-      ...selectedConversation.map((message) => ({
-        kind: "message" as const,
-        key: message.id,
-        timestamp: message.timestamp,
-        message,
-      })),
-      ...selectedNotices.map((notice) => ({
-        kind: "notice" as const,
-        key: notice.id,
-        timestamp: notice.timestamp,
-        notice,
-      })),
-    ];
-    return items.sort((a, b) => a.timestamp - b.timestamp);
+    const notices: Item[] = selectedNotices.map((notice) => ({
+      kind: "notice",
+      key: notice.id,
+      timestamp: notice.timestamp,
+      notice,
+    }));
+    const items: Item[] = [];
+    let nextNotice = 0;
+    for (const message of selectedConversation) {
+      while (notices[nextNotice]?.timestamp < message.timestamp)
+        items.push(notices[nextNotice++]);
+      items.push({ kind: "message", key: message.id, timestamp: message.timestamp, message });
+    }
+    return items.concat(notices.slice(nextNotice));
   }, [selectedVisitor, selectedConversation, selectedNotices]);
 
   const selectedVisitorIsTyping = Boolean(
@@ -124,15 +113,14 @@ export default function AdminPage() {
     }
   }, [selectedVisitor, resetUnreadCount]);
 
+  const latestMessageId = selectedConversation.at(-1)?.id;
+  const latestNoticeId = selectedNotices.at(-1)?.id;
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [threadItems, selectedVisitorIsTyping]);
+  }, [selectedVisitor, latestMessageId, latestNoticeId, selectedVisitorIsTyping]);
 
   const handleSelectVisitor = async (visitorId: string) => {
-    setSelectedVisitor(visitorId);
-    setLoadingHistory(true);
     await selectConversation(visitorId);
-    setLoadingHistory(false);
     setIsSidebarOpen(false);
   };
 
@@ -220,7 +208,6 @@ export default function AdminPage() {
             );
             const meta = conversationMeta[visitorId];
             const unreadFromMeta =
-              !conversation.length &&
               meta?.lastSenderId &&
               meta.lastSenderId !== "operator" &&
               meta.lastSenderId !== user?.id &&
@@ -231,9 +218,7 @@ export default function AdminPage() {
               (unreadFromLoaded || Boolean(unreadFromMeta));
             const isOnline = onlineVisitors.has(visitorId);
             const preview =
-              lastMessage?.content ||
-              conversationMeta[visitorId]?.lastPreview ||
-              "";
+              meta?.lastPreview ?? lastMessage?.content ?? "";
 
             return (
               <div
@@ -310,7 +295,7 @@ export default function AdminPage() {
               />
             </div>
             <div className="flex-1 overflow-y-auto p-4 bg-[#efeae2] dark:bg-gray-900">
-              {loadingHistory && <p role="status">Loading history…</p>}
+              <OlderMessagesButton conversationId={selectedVisitor} />
               {threadItems.map((item) =>
                 item.kind === "message" ? (
                   <MessageBubble

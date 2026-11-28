@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useChatStore } from "@/store/chatStore";
 import { MessageBubble } from "@/components/shared/MessageBubble";
+import { OlderMessagesButton } from "@/components/shared/OlderMessagesButton";
 import { MessageInput } from "@/components/shared/MessageInput";
 import { chatConfig } from "@/config/chat";
 import { startNewVisitorChat } from "@/lib/socket";
@@ -20,9 +21,10 @@ export function ChatWindow({ conversationId, onClose }: ChatWindowProps) {
     (msg) => msg.conversationId === conversationId,
   );
 
+  const latestMessageId = conversationMessages.at(-1)?.id;
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [conversationMessages, supportIsTyping]);
+  }, [conversationId, latestMessageId, supportIsTyping]);
 
   return (
     <div className="fixed bottom-0 right-0 w-full h-[calc(100vh-4rem)] sm:w-[380px] sm:h-[600px] sm:bottom-6 sm:right-6 bg-gray-100 dark:bg-gray-900 rounded-lg shadow-xl flex flex-col overflow-hidden transition-all duration-300 ease-in-out">
@@ -90,6 +92,7 @@ export function ChatWindow({ conversationId, onClose }: ChatWindowProps) {
 
       {/* Chat area - hidden on mobile when collapsed */}
       <div className="flex-1 overflow-y-auto p-4 bg-gray-50 dark:bg-gray-600 transition-all duration-300 ease-in-out max-h-[calc(100vh-12rem)]">
+        <OlderMessagesButton conversationId={conversationId} />
         {conversationMessages.map((message) => (
           <MessageBubble
             key={message.id}

@@ -1,6 +1,6 @@
 import { test, expect, Page, WebSocketRoute } from "@playwright/test";
 import { PrismaClient } from "@prisma/client";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 
 const composer = (page: Page) => page.getByPlaceholder("Type a message");
 async function send(page: Page, content: string) {
@@ -28,10 +28,30 @@ test("H3: ordered two-way display and reconnect without page reload", async ({ b
   try {
     let interrupted = false;
     let transport: WebSocketRoute | undefined;
+    let operatorTransport: WebSocketRoute | undefined;
+    let holdRecovery = false;
+    let releaseRecovery: (() => void) | undefined;
+    await operatorContext.routeWebSocket("ws://127.0.0.1:43101/**", (route) => {
+      if (interrupted) { void route.close(); return; }
+      operatorTransport = route;
+      route.connectToServer();
+    });
     await visitorContext.routeWebSocket("ws://127.0.0.1:43101/**", (route) => {
       if (interrupted) { void route.close(); return; }
       transport = route;
-      route.connectToServer();
+      const server = route.connectToServer();
+      let recoveryAck: string | undefined;
+      route.onMessage((message) => {
+        if (holdRecovery && recoveryAck === undefined && typeof message === "string")
+          recoveryAck = /^42(\d+)\["select_conversation",.*"after":/.exec(message)?.[1];
+        server.send(message);
+      });
+      server.onMessage((message) => {
+        if (recoveryAck !== undefined && typeof message === "string" &&
+            message.startsWith(`43${recoveryAck}[`) && !releaseRecovery) {
+          releaseRecovery = () => route.send(message);
+        } else route.send(message);
+      });
     });
     await visitor.goto("/visitor");
     await expect.poll(() => visitor.evaluate(() => localStorage.getItem("chat-token"))).toBeTruthy();
@@ -52,13 +72,36 @@ test("H3: ordered two-way display and reconnect without page reload", async ({ b
     for (const page of [visitor, operator]) {
       await expect(page.getByTestId("message-content")).toHaveText(["H3 first", "H3 second", "H3 third"]);
     }
-    await expect.poll(() => Boolean(transport)).toBe(true);
+    await expect.poll(() => Boolean(transport && operatorTransport)).toBe(true);
     interrupted = true;
-    await transport!.close({ code: 1012, reason: "E2E transport interruption" });
+    await Promise.all([transport!, operatorTransport!].map((route) =>
+      route.close({ code: 1012, reason: "E2E transport interruption" }),
+    ));
     await expect(composer(visitor)).toBeDisabled();
+    await expect(composer(operator)).toBeDisabled();
+    const missed = Array.from({ length: 106 }, (_, i) => `Missed while offline ${i + 1}`);
+    const db = new PrismaClient();
+    try {
+      const { id: conversationId } = await db.conversation.findUniqueOrThrow({
+        where: { tokenHash: createHash("sha256").update(token!).digest("hex") },
+      });
+      await db.message.createMany({
+        data: missed.map((content) => ({
+          conversationId, content, senderId: "operator", clientMessageId: randomUUID(),
+        })),
+      });
+    } finally { await db.$disconnect(); }
+    holdRecovery = true;
     interrupted = false;
-    await expect(composer(visitor)).toBeEnabled({ timeout: 20000 });
-    await expect(visitor.getByText("H3 first", { exact: true })).toHaveCount(1);
+    await expect.poll(() => Boolean(releaseRecovery), { timeout: 8000 }).toBe(true);
+    await send(visitor, "Sent during catch-up");
+    await expect(visitor.getByTestId("message-content").last()).toHaveText("Sent during catch-up");
+    releaseRecovery!();
+    for (const page of [visitor, operator])
+      await expect(page.getByTestId("message-content")).toHaveText(
+        ["H3 first", "H3 second", "H3 third", ...missed, "Sent during catch-up"],
+        { timeout: 20000 },
+      );
     await send(operator, "H3 after reconnect");
     await expect(visitor.getByText("H3 after reconnect", { exact: true })).toBeVisible();
     await send(visitor, "H3 reconnect reply");
@@ -94,6 +137,7 @@ test("admin sort, mark-read persists, leave notice, visitor localStorage return"
   const visitorContext = await browser.newContext({ baseURL: "http://127.0.0.1:43100" });
   const operatorContext = await browser.newContext({ baseURL: "http://127.0.0.1:43100" });
   const tokens: string[] = [];
+  const db = new PrismaClient();
   try {
     const visitorA = await visitorContext.newPage();
     await visitorA.goto("/visitor");
@@ -124,6 +168,11 @@ test("admin sort, mark-read persists, leave notice, visitor localStorage return"
     await rows.nth(1).click();
     await expect(composer(operator)).toBeEnabled();
     await expect(rows.nth(1).getByTestId("unread-badge")).toHaveCount(0);
+    const id = (await rows.nth(1).getAttribute("data-conversation-id"))!;
+    await expect.poll(async () => {
+      const row = await db.conversation.findUniqueOrThrow({ where: { id } });
+      return row.operatorLastReadSequence ?? 0;
+    }).toBeGreaterThan(0);
     await operator.reload();
     await loginOperator(operator);
     await expect(operator.getByTestId("conversation-row")).toHaveCount(2);
@@ -158,15 +207,145 @@ test("admin sort, mark-read persists, leave notice, visitor localStorage return"
   } finally {
     await visitorContext.close();
     await operatorContext.close();
-    if (tokens.length) {
-      const db = new PrismaClient();
-      try {
-        for (const token of tokens) {
-          await db.conversation.deleteMany({
-            where: { tokenHash: createHash("sha256").update(token).digest("hex") },
-          });
+    try {
+      for (const token of tokens) {
+        await db.conversation.deleteMany({
+          where: { tokenHash: createHash("sha256").update(token).digest("hex") },
+        });
+      }
+    } finally { await db.$disconnect(); }
+  }
+});
+
+test("both interfaces page older history while live messages keep arriving", async ({ browser }) => {
+  const visitorContext = await browser.newContext({ baseURL: "http://127.0.0.1:43100" });
+  const operatorContext = await browser.newContext({ baseURL: "http://127.0.0.1:43100" });
+  const token = randomUUID();
+  const db = new PrismaClient();
+  const conversation = await db.conversation.create({
+    data: { tokenHash: createHash("sha256").update(token).digest("hex") },
+  });
+  try {
+    const history = Array.from({ length: 121 }, (_, i) => `Paginated message ${i + 1}`);
+    await db.message.createMany({
+      data: history.map((content) => ({
+        conversationId: conversation.id, content,
+        senderId: conversation.visitorId, clientMessageId: randomUUID(),
+      })),
+    });
+    await visitorContext.addInitScript((value) => localStorage.setItem("chat-token", value), token);
+    let visitorUpgraded = false;
+    let operatorUpgraded = false;
+    let releaseOlder: (() => void) | undefined;
+    let olderAckId: string | undefined;
+    await visitorContext.routeWebSocket("ws://127.0.0.1:43101/**", (route) => {
+      const server = route.connectToServer();
+      route.onMessage((message) => {
+        if (message === "5") visitorUpgraded = true;
+        if (typeof message === "string") {
+          const historyRequest = /^42(\d+)\["select_conversation",.*"cursor":/.exec(message);
+          if (historyRequest && olderAckId === undefined) olderAckId = historyRequest[1];
         }
-      } finally { await db.$disconnect(); }
+        server.send(message);
+      });
+      server.onMessage((message) => {
+        if (olderAckId !== undefined && typeof message === "string" &&
+            message.startsWith(`43${olderAckId}[`) && releaseOlder === undefined) {
+          releaseOlder = () => route.send(message);
+        } else route.send(message);
+      });
+    });
+    const operatorEvents: string[] = [];
+    await operatorContext.routeWebSocket("ws://127.0.0.1:43101/**", (route) => {
+      const server = route.connectToServer();
+      route.onMessage((message) => {
+        if (message === "5") operatorUpgraded = true;
+        if (typeof message === "string") {
+          const event = /^42\d+\["([^"]+)"/.exec(message);
+          if (event) operatorEvents.push(event[1]);
+        }
+        server.send(message);
+      });
+    });
+
+    const visitor = await visitorContext.newPage();
+    const operator = await operatorContext.newPage();
+    await visitor.goto("/visitor");
+    await visitor.getByRole("button", { name: "Open chat" }).click();
+    await loginOperator(operator);
+    await expect.poll(() => visitorUpgraded && operatorUpgraded).toBe(true);
+    await operator.getByTestId("conversation-row").filter({ hasText: history.at(-1)! }).click();
+
+    const older = (page: Page) => page.getByRole("button", { name: "Load older messages" });
+    const thread = (page: Page) => page.getByTestId("message-content");
+    for (const page of [visitor, operator])
+      await expect(thread(page)).toHaveText(history.slice(-50));
+
+    await older(visitor).click();
+    await expect.poll(() => Boolean(releaseOlder)).toBe(true);
+    await send(visitor, "Live during pagination");
+    await expect(thread(visitor)).toHaveText([...history.slice(-50), "Live during pagination"]);
+    await expect(thread(operator)).toHaveText([...history.slice(-50), "Live during pagination"]);
+    await expect.poll(() => operatorEvents.filter((event) => event === "mark_read").length).toBe(2);
+    expect(operatorEvents.filter((event) => event === "select_conversation")).toHaveLength(1);
+
+    releaseOlder!();
+    await expect(thread(visitor)).toHaveText([...history.slice(-100), "Live during pagination"]);
+    await older(visitor).click();
+    await older(operator).click();
+    await expect(thread(operator)).toHaveText([...history.slice(-100), "Live during pagination"]);
+    await older(operator).click();
+    for (const page of [visitor, operator]) {
+      await expect(thread(page)).toHaveText([...history, "Live during pagination"]);
+      await expect(older(page)).toHaveCount(0);
     }
+  } finally {
+    await visitorContext.close();
+    await operatorContext.close();
+    try {
+      await db.conversation.delete({ where: { id: conversation.id } });
+    } finally { await db.$disconnect(); }
+  }
+});
+
+test("large reconnect gap pauses at the socket limit and resumes its remaining pages", async ({ context, page }) => {
+  test.setTimeout(90000);
+  let transport: WebSocketRoute | undefined;
+  let interrupted = false;
+  await context.routeWebSocket("ws://127.0.0.1:43101/**", (route) => {
+    if (interrupted) { void route.close(); return; }
+    transport = route;
+    route.connectToServer();
+  });
+
+  const token = randomUUID();
+  const db = new PrismaClient();
+  const conversation = await db.conversation.create({
+    data: { tokenHash: createHash("sha256").update(token).digest("hex") },
+  });
+  try {
+    await page.addInitScript((value) => localStorage.setItem("chat-token", value), token);
+    await page.goto("/visitor");
+    await page.getByRole("button", { name: "Open chat" }).click();
+    await send(page, "Before large gap");
+    await expect.poll(() => Boolean(transport)).toBe(true);
+    interrupted = true;
+    await transport!.close({ code: 1012, reason: "Large gap test" });
+    await expect(composer(page)).toBeDisabled();
+    await db.message.createMany({
+      data: Array.from({ length: 6001 }, (_, i) => ({
+        conversationId: conversation.id, clientMessageId: randomUUID(),
+        senderId: "operator", content: `Gap message ${i + 1}`,
+      })),
+    });
+    interrupted = false;
+    await expect(page.getByText("History recovery paused at the server rate limit. Resuming automatically."))
+      .toBeVisible({ timeout: 20000 });
+    await expect(page.getByTestId("message-content")).toHaveCount(6002, { timeout: 70000 });
+    await expect(page.getByTestId("message-content").nth(1)).toHaveText("Gap message 1");
+    await expect(page.getByTestId("message-content").last()).toHaveText("Gap message 6001");
+  } finally {
+    await db.conversation.delete({ where: { id: conversation.id } });
+    await db.$disconnect();
   }
 });
