@@ -16,17 +16,34 @@ import {
   SubscribeMessage,
   WebSocketGateway,
   WebSocketServer,
+  OnGatewayConnection,
   OnGatewayDisconnect,
 } from "@nestjs/websockets";
 import { plainToInstance } from "class-transformer";
 import { validateOrReject } from "class-validator";
 import { Server, Socket } from "socket.io";
 import { ChatService, Identity } from "./chat.service";
-import { ConversationDto, HistoryDto, JoinDto, MessageDto } from "./dto";
+import { ConversationDto, HistoryDto, JoinDto, MarkReadDto, MessageDto } from "./dto";
+class SocketRateLimited extends Error {
+  constructor(readonly retryAfterMs: number) {
+    super("Socket event rate limit exceeded");
+  }
+}
 @Catch()
 export class SocketErrors implements ExceptionFilter {
   private readonly logger = new Logger(SocketErrors.name);
   catch(error: unknown, host: ArgumentsHost) {
+    const ack = host.getArgByIndex(2);
+    if (error instanceof SocketRateLimited) {
+      if (typeof ack === "function")
+        ack({
+          ok: false,
+          code: "RATE_LIMITED",
+          error: "Socket event rate limit reached. Try again shortly.",
+          retryAfterMs: error.retryAfterMs,
+        });
+      return;
+    }
     // Do not log payloads, credentials, database URLs or raw exception messages.
     this.logger.error(
       `Socket request rejected (${error instanceof Error ? error.constructor.name : "validation or unknown error"})`,
@@ -41,7 +58,6 @@ export class SocketErrors implements ExceptionFilter {
       .switchToWs()
       .getClient<Socket>()
       .emit("error", "Request rejected. Check credentials and input.");
-    const ack = host.getArgByIndex(2);
     if (typeof ack === "function")
       ack({
         ok: false,
@@ -60,15 +76,17 @@ export class SocketRateLimit implements CanActivate {
     const limit = key === "joins" ? 5 : 120;
     const bucket = socket.data[key];
     if (!bucket || now >= bucket.reset) socket.data[key] = { count: 0, reset: now + 60000 };
-    if (++socket.data[key].count > limit) throw new Error("Rate limit exceeded");
+    if (++socket.data[key].count > limit)
+      throw new SocketRateLimited(socket.data[key].reset - now);
     return true;
   }
 }
 @UseGuards(SocketRateLimit)
 @UseFilters(new SocketErrors())
 @WebSocketGateway({ maxHttpBufferSize: 16384 })
-export class ChatGateway implements OnGatewayDisconnect {
+export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
   @WebSocketServer() server!: Server;
+  private offeredSequences = new WeakMap<Socket, Map<string, number>>();
   private pendingSends = new Map<string, Promise<unknown>>();
   private typingTimers = new Map<
     string,
@@ -90,6 +108,17 @@ export class ChatGateway implements OnGatewayDisconnect {
   }
   private user(s: Socket): Identity | undefined {
     return s.data.user;
+  }
+  handleConnection(s: Socket) {
+    s.onAnyOutgoing((event, message: ReturnType<ChatService["format"]>) => {
+      if (event === "receive_message" && this.user(s)?.role === "admin")
+        this.offerSequence(s, message.conversationId, message.sequence);
+    });
+  }
+  private offerSequence(s: Socket, id: string, sequence: number) {
+    const sequences = this.offeredSequences.get(s) ?? new Map<string, number>();
+    sequences.set(id, Math.max(sequences.get(id) ?? 0, sequence));
+    this.offeredSequences.set(s, sequences);
   }
   private online() {
     return [
@@ -156,13 +185,22 @@ export class ChatGateway implements OnGatewayDisconnect {
     const dto = await this.dto(HistoryDto, raw);
     if (dto.cursor !== undefined && dto.after !== undefined && dto.cursor <= dto.after)
       throw new Error("Invalid history range");
-    await this.chat.authorize(this.user(s), dto.conversationId);
-    return { ok: true, ...(await this.chat.history(dto)) };
+    const user = this.user(s);
+    await this.chat.authorize(user, dto.conversationId);
+    const page = await this.chat.history(dto);
+    const last = page.history.at(-1);
+    if (user?.role === "admin" && last)
+      this.offerSequence(s, dto.conversationId, last.sequence);
+    return { ok: true, ...page };
   }
   @SubscribeMessage("mark_read")
   async markRead(@ConnectedSocket() s: Socket, @MessageBody() raw: unknown) {
-    const { conversationId } = await this.dto(ConversationDto, raw);
-    const marked = await this.chat.markRead(this.user(s), conversationId);
+    const { conversationId, sequence } = await this.dto(MarkReadDto, raw);
+    const user = this.user(s);
+    // The client acknowledges receipt, bounded by messages offered on this connection.
+    if (user?.role === "admin" && sequence > (this.offeredSequences.get(s)?.get(conversationId) ?? 0))
+      throw new Error("Read sequence was not offered");
+    const marked = await this.chat.markRead(user, conversationId, sequence);
     this.server.to("operators").emit("conversation_read", marked);
     return { ok: true, ...marked };
   }

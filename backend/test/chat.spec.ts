@@ -9,6 +9,7 @@ import { PrismaService } from "../src/prisma.service";
 type Reply = {
   ok: boolean;
   code?: string;
+  retryAfterMs?: number;
   token: string;
   identity: { id: string; conversationId: string };
   history: { content: string; sequence: number }[];
@@ -139,7 +140,7 @@ test("H1: unauthorized roles, tokens, history, typing, sends and spoofing reject
   expect(
     (await ack(s, "user_join", { role: "visitor", token: "guess" })).ok,
   ).toBe(false);
-  for (const event of ["select_conversation", "mark_read", "typing_start", "typing_stop"])
+  for (const event of ["select_conversation", "typing_start", "typing_stop"])
     expect(
       (await ack(a.s, event, { conversationId: b.r.identity.conversationId }))
         .ok,
@@ -344,7 +345,12 @@ test("visitor expiry disconnects the socket and removes conversation room access
 test("event abuse counts invalid payloads and prevents further writes", async () => {
   const a = await visitor();
   for (let i = 0; i < 120; i++) expect((await ack(a.s, "send_message", null)).ok).toBe(false);
-  expect((await ack(a.s, "send_message", { conversationId: a.r.identity.conversationId, clientMessageId: randomUUID(), content: "over limit" })).ok).toBe(false);
+  const rejected = await ack(a.s, "send_message", {
+    conversationId: a.r.identity.conversationId, clientMessageId: randomUUID(), content: "over limit",
+  });
+  expect(rejected).toMatchObject({ ok: false, code: "RATE_LIMITED", retryAfterMs: expect.any(Number) });
+  expect(rejected.retryAfterMs).toBeGreaterThan(0);
+  expect(rejected.retryAfterMs).toBeLessThanOrEqual(60000);
   expect(await db.message.count({ where: { conversationId: a.r.identity.conversationId } })).toBe(0);
 });
 
@@ -418,13 +424,23 @@ test("conversation list sorts by activity; mark-read persists and syncs without 
   const selected = await ack(op, "select_conversation", { conversationId });
   expect(selected.ok).toBe(true);
   expect(selected.operatorLastReadSequence).toBeUndefined();
-  expect((await ack(older.s, "mark_read", { conversationId })).code).toBe("UNAUTHORIZED");
+  const sequence = selected.history[0].sequence;
+  expect((await ack(older.s, "mark_read", { conversationId, sequence })).code).toBe("UNAUTHORIZED");
   const service = app.get(ChatService);
   const history = jest.spyOn(service, "history");
   try {
-    const mark = { conversationId, operatorLastReadSequence: selected.history[0].sequence };
-    expect(await ack(op, "mark_read", { conversationId })).toEqual({ ok: true, ...mark });
+    const unseen = await db.message.create({
+      data: { conversationId, senderId: older.r.identity.id, clientMessageId: randomUUID(), content: "not delivered" },
+    });
+    const mark = { conversationId, operatorLastReadSequence: sequence };
+    expect(await ack(op, "mark_read", { conversationId, sequence })).toEqual({ ok: true, ...mark });
     expect(await readBroadcast).toEqual(mark);
+    expect(await ack(otherOperator, "mark_read", { conversationId, sequence: 0 })).toEqual({ ok: true, ...mark });
+    expect((await ack(op, "mark_read", { conversationId })).ok).toBe(false);
+    expect((await ack(op, "mark_read", { conversationId, sequence: unseen.sequence })).ok).toBe(false);
+    expect((await ack(otherOperator, "mark_read", { conversationId, sequence })).ok).toBe(false);
+    const foreign = list.find((c) => c.id === newer.r.identity.conversationId)!.lastMessage!.sequence;
+    expect((await ack(op, "mark_read", { conversationId, sequence: foreign })).ok).toBe(false);
     expect(history).not.toHaveBeenCalled();
     const again = await service.list();
     expect(again.find((c) => c.id === conversationId)?.operatorLastReadSequence)

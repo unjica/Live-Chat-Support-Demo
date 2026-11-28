@@ -16,6 +16,7 @@ type HistoryState = {
   nextCursor: number | null;
   loading: boolean;
   failed: boolean;
+  paused?: boolean;
   recovery?: { cursor: number; messages: Message[] };
 };
 const emptyHistory: HistoryState = { nextCursor: null, loading: false, failed: false };
@@ -52,6 +53,7 @@ type Reply = {
   ok: boolean;
   error?: string;
   code?: string;
+  retryAfterMs?: number;
   identity?: { id: string; role: "visitor" | "admin"; conversationId?: string };
   token?: string;
   history?: Message[];
@@ -168,7 +170,7 @@ export function initializeSocket() {
     synchronized.clear();
     useConnectionStore.setState((s) => ({
       history: Object.fromEntries(
-        Object.entries(s.history).map(([id, page]) => [id, { ...page, loading: false, recovery: undefined }]),
+        Object.entries(s.history).map(([id, page]) => [id, { ...page, loading: false, paused: false, recovery: undefined }]),
       ),
     }));
     useConnectionStore.setState({
@@ -289,7 +291,9 @@ export function disconnectSocket() {
 }
 async function persistRead(id: string) {
   const currentGeneration = generation;
-  const reply = await request("mark_read", { conversationId: id });
+  const sequence = checkpoints.get(id);
+  if (sequence === undefined) return;
+  const reply = await request("mark_read", { conversationId: id, sequence });
   if (currentGeneration !== generation || !reply.ok) return;
   if (typeof reply.operatorLastReadSequence === "number")
     useChatStore
@@ -334,10 +338,20 @@ async function synchronizeHistory(id: string, initial?: Reply) {
   // Keep the reconnect checkpoint fixed. New broadcasts must not advance it
   // until all missed pages in the range have been merged.
   do {
+    const payload = { conversationId: id, cursor, after };
     reply = after === undefined && initial
       ? initial
-      : await request("select_conversation", { conversationId: id, cursor, after });
+      : await request("select_conversation", payload);
     if (currentGeneration !== generation) return false;
+    while (after !== undefined && reply.code === "RATE_LIMITED" &&
+        typeof reply.retryAfterMs === "number" && reply.retryAfterMs > 0 && reply.retryAfterMs <= 60000) {
+      updateHistory(id, { paused: true });
+      await new Promise((resolve) => setTimeout(resolve, reply.retryAfterMs));
+      if (currentGeneration !== generation) return false;
+      updateHistory(id, { paused: false });
+      reply = await request("select_conversation", payload);
+      if (currentGeneration !== generation) return false;
+    }
     if (!reply.ok) {
       updateHistory(id, {
         loading: false,

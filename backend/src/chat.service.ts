@@ -115,15 +115,16 @@ export class ChatService {
           b.createdAt.getTime() - a.createdAt.getTime(),
       );
   }
-  async markRead(user: Identity | undefined, conversationId: string) {
+  async markRead(user: Identity | undefined, conversationId: string, sequence: number) {
     if (!user || user.role !== "admin") throw new UnauthorizedException();
     await this.authorize(user, conversationId);
-    const latest = await this.db.message.findFirst({
-      where: { conversationId },
-      orderBy: { sequence: "desc" },
-      select: { sequence: true },
-    });
-    const sequence = latest?.sequence ?? 0;
+    if (sequence > 0) {
+      const received = await this.db.message.findUnique({
+        where: { sequence, conversationId },
+        select: { sequence: true },
+      });
+      if (!received) throw new Error("Invalid read sequence");
+    }
     await this.db.conversation.updateMany({
       where: {
         id: conversationId,

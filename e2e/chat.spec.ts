@@ -29,6 +29,8 @@ test("H3: ordered two-way display and reconnect without page reload", async ({ b
     let interrupted = false;
     let transport: WebSocketRoute | undefined;
     let operatorTransport: WebSocketRoute | undefined;
+    let holdRecovery = false;
+    let releaseRecovery: (() => void) | undefined;
     await operatorContext.routeWebSocket("ws://127.0.0.1:43101/**", (route) => {
       if (interrupted) { void route.close(); return; }
       operatorTransport = route;
@@ -37,7 +39,19 @@ test("H3: ordered two-way display and reconnect without page reload", async ({ b
     await visitorContext.routeWebSocket("ws://127.0.0.1:43101/**", (route) => {
       if (interrupted) { void route.close(); return; }
       transport = route;
-      route.connectToServer();
+      const server = route.connectToServer();
+      let recoveryAck: string | undefined;
+      route.onMessage((message) => {
+        if (holdRecovery && recoveryAck === undefined && typeof message === "string")
+          recoveryAck = /^42(\d+)\["select_conversation",.*"after":/.exec(message)?.[1];
+        server.send(message);
+      });
+      server.onMessage((message) => {
+        if (recoveryAck !== undefined && typeof message === "string" &&
+            message.startsWith(`43${recoveryAck}[`) && !releaseRecovery) {
+          releaseRecovery = () => route.send(message);
+        } else route.send(message);
+      });
     });
     await visitor.goto("/visitor");
     await expect.poll(() => visitor.evaluate(() => localStorage.getItem("chat-token"))).toBeTruthy();
@@ -77,11 +91,15 @@ test("H3: ordered two-way display and reconnect without page reload", async ({ b
         })),
       });
     } finally { await db.$disconnect(); }
+    holdRecovery = true;
     interrupted = false;
-    await expect(composer(visitor)).toBeEnabled({ timeout: 20000 });
+    await expect.poll(() => Boolean(releaseRecovery), { timeout: 8000 }).toBe(true);
+    await send(visitor, "Sent during catch-up");
+    await expect(visitor.getByTestId("message-content").last()).toHaveText("Sent during catch-up");
+    releaseRecovery!();
     for (const page of [visitor, operator])
       await expect(page.getByTestId("message-content")).toHaveText(
-        ["H3 first", "H3 second", "H3 third", ...missed],
+        ["H3 first", "H3 second", "H3 third", ...missed, "Sent during catch-up"],
         { timeout: 20000 },
       );
     await send(operator, "H3 after reconnect");
@@ -287,5 +305,47 @@ test("both interfaces page older history while live messages keep arriving", asy
     try {
       await db.conversation.delete({ where: { id: conversation.id } });
     } finally { await db.$disconnect(); }
+  }
+});
+
+test("large reconnect gap pauses at the socket limit and resumes its remaining pages", async ({ context, page }) => {
+  test.setTimeout(90000);
+  let transport: WebSocketRoute | undefined;
+  let interrupted = false;
+  await context.routeWebSocket("ws://127.0.0.1:43101/**", (route) => {
+    if (interrupted) { void route.close(); return; }
+    transport = route;
+    route.connectToServer();
+  });
+
+  const token = randomUUID();
+  const db = new PrismaClient();
+  const conversation = await db.conversation.create({
+    data: { tokenHash: createHash("sha256").update(token).digest("hex") },
+  });
+  try {
+    await page.addInitScript((value) => localStorage.setItem("chat-token", value), token);
+    await page.goto("/visitor");
+    await page.getByRole("button", { name: "Open chat" }).click();
+    await send(page, "Before large gap");
+    await expect.poll(() => Boolean(transport)).toBe(true);
+    interrupted = true;
+    await transport!.close({ code: 1012, reason: "Large gap test" });
+    await expect(composer(page)).toBeDisabled();
+    await db.message.createMany({
+      data: Array.from({ length: 6001 }, (_, i) => ({
+        conversationId: conversation.id, clientMessageId: randomUUID(),
+        senderId: "operator", content: `Gap message ${i + 1}`,
+      })),
+    });
+    interrupted = false;
+    await expect(page.getByText("History recovery paused at the server rate limit. Resuming automatically."))
+      .toBeVisible({ timeout: 20000 });
+    await expect(page.getByTestId("message-content")).toHaveCount(6002, { timeout: 70000 });
+    await expect(page.getByTestId("message-content").nth(1)).toHaveText("Gap message 1");
+    await expect(page.getByTestId("message-content").last()).toHaveText("Gap message 6001");
+  } finally {
+    await db.conversation.delete({ where: { id: conversation.id } });
+    await db.$disconnect();
   }
 });

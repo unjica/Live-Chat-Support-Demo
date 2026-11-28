@@ -7,6 +7,10 @@ export class JoinDto {
 export class ConversationDto {
   @IsUUID() conversationId!: string;
 }
+export class MarkReadDto extends ConversationDto {
+  @IsInt() @Min(0) @Max(2147483647)
+  sequence!: number;
+}
 export class HistoryDto extends ConversationDto {
   @ValidateIf((_: HistoryDto, value: unknown) => value !== undefined)
   @IsInt() @Min(1) @Max(2147483647)
