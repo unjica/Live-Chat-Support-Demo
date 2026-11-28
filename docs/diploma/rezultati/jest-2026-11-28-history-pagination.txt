@@ -1,0 +1,62 @@
+Sat Nov 28 00:45:24 UTC 2026
+f7e5c08f53b9f318c717c2e1dad12256f7e645cf
+v22.21.1
+
+> live-chat-support-demo-backend@2.0.0 pretest
+> prisma generate
+
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to ./../node_modules/@prisma/client in 36ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+
+
+> live-chat-support-demo-backend@2.0.0 test
+> jest --runInBand --verbose
+
+PASS test/chat.spec.ts
+  ✓ H2: Nest HTTP health and Socket.IO exchange (30 ms)
+  ✓ H1: concurrent visitors isolated; operator replies and typing scoped (120 ms)
+  ✓ H1: unauthorized roles, tokens, history, typing, sends and spoofing rejected (21 ms)
+  ✓ H3: ordered messages, duplicate prevention, reconnect history and communication (159 ms)
+  ✓ validation rejects malformed, oversized and empty messages (5 ms)
+  ✓ WebSocket handshake rejects disallowed browser origin (1 ms)
+  ✓ H1: one disconnected tab does not mark another authorized tab offline (9 ms)
+  ✓ join failure clears identity/rooms and permits retry on the same socket (112 ms)
+  ✓ authentication code is distinct from validation and concurrent first retries broadcast once (119 ms)
+  ✓ expired and inactive visitor credentials cannot join or access history (13 ms)
+  ✓ join abuse is rejected before authentication and DB work (12 ms)
+  ✓ health returns a generic 503 when the database query fails (1 ms)
+  ✓ visitor expiry disconnects the socket and removes conversation room access (1514 ms)
+  ✓ event abuse counts invalid payloads and prevents further writes (38 ms)
+  ✓ H3: history survives a full Nest process lifecycle and replies still work (23 ms)
+  ✓ conversation list sorts by activity; mark-read persists and syncs without history (121 ms)
+  ✓ visitor_presence left when the last visitor socket disconnects (209 ms)
+  ✓ history pages are isolated, ordered, and bounded in both directions of browsing (40 ms)
+  ✓ invalid history parameters are rejected (7 ms)
+
+PASS test/security.spec.ts
+  clientIp
+    ✓ ignores spoofed X-Forwarded-For when hops=0 (1 ms)
+    ✓ picks the right-most entry with hops=1
+    ✓ picks the entry left of the trusted proxies with hops=2
+    ✓ falls back to the peer for invalid or missing entries
+    ✓ normalizes IPv4-mapped IPv6 and accepts IPv6
+    ✓ validates TRUST_PROXY_HOPS (3 ms)
+    ✓ prefers a configured trusted client IP header (1 ms)
+    ✓ adds HSTS only in production
+  connection rate limit and headers (integration)
+    ✓ hops=1 limits per forwarded client and rejects the 61st connection (96 ms)
+    ✓ CLIENT_IP_HEADER=x-real-ip limits per header value despite rotating XFF (32 ms)
+    ✓ hops=0 ignores rotating spoofed X-Forwarded-For (32 ms)
+    ✓ accepts every configured cross-origin frontend and rejects unlisted preview origins (9 ms)
+    ✓ sends security headers without x-powered-by on HTTP and Engine.IO (8 ms)
+
+Test Suites: 2 passed, 2 total
+Tests:       32 passed, 32 total
+Snapshots:   0 total
+Time:        4.023 s
+Ran all test suites.
