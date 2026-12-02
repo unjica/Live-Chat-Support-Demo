@@ -1,0 +1,902 @@
+[
+  {
+    "size": 5,
+    "comparison": "AB",
+    "metric": "elapsed_ms",
+    "paired_repetitions": 6,
+    "first": 2.3014164999999984,
+    "second": 3.1535414999999993,
+    "delta": 0.8521250000000009,
+    "percent": 37.02610978934067
+  },
+  {
+    "size": 5,
+    "comparison": "AB",
+    "metric": "active_ack_ms",
+    "paired_repetitions": 6,
+    "first": 2.257895999999999,
+    "second": 3.1176870000000036,
+    "delta": 0.8597910000000049,
+    "percent": 38.07930037521681
+  },
+  {
+    "size": 5,
+    "comparison": "AB",
+    "metric": "wait_ms",
+    "paired_repetitions": 6,
+    "first": 0.0,
+    "second": 0.0,
+    "delta": 0.0,
+    "percent": null
+  },
+  {
+    "size": 5,
+    "comparison": "AB",
+    "metric": "pages",
+    "paired_repetitions": 6,
+    "first": 1.0,
+    "second": 1.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 5,
+    "comparison": "AB",
+    "metric": "history_rows",
+    "paired_repetitions": 6,
+    "first": 5.0,
+    "second": 5.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 5,
+    "comparison": "AB",
+    "metric": "ack_bytes",
+    "paired_repetitions": 6,
+    "first": 1411.0,
+    "second": 1478.0,
+    "delta": 67.0,
+    "percent": 4.7484053862508855
+  },
+  {
+    "size": 5,
+    "comparison": "BC",
+    "metric": "elapsed_ms",
+    "paired_repetitions": 6,
+    "first": 3.1535414999999993,
+    "second": 3.3161035000000005,
+    "delta": 0.1625620000000012,
+    "percent": 5.154902829089176
+  },
+  {
+    "size": 5,
+    "comparison": "BC",
+    "metric": "active_ack_ms",
+    "paired_repetitions": 6,
+    "first": 3.1176870000000036,
+    "second": 3.2786665000000035,
+    "delta": 0.16097949999999983,
+    "percent": 5.163427245903763
+  },
+  {
+    "size": 5,
+    "comparison": "BC",
+    "metric": "wait_ms",
+    "paired_repetitions": 6,
+    "first": 0.0,
+    "second": 0.0,
+    "delta": 0.0,
+    "percent": null
+  },
+  {
+    "size": 5,
+    "comparison": "BC",
+    "metric": "pages",
+    "paired_repetitions": 6,
+    "first": 1.0,
+    "second": 1.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 5,
+    "comparison": "BC",
+    "metric": "history_rows",
+    "paired_repetitions": 6,
+    "first": 5.0,
+    "second": 5.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 5,
+    "comparison": "BC",
+    "metric": "ack_bytes",
+    "paired_repetitions": 6,
+    "first": 1478.0,
+    "second": 1478.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 5,
+    "comparison": "AC",
+    "metric": "elapsed_ms",
+    "paired_repetitions": 6,
+    "first": 2.3014164999999984,
+    "second": 3.3161035000000005,
+    "delta": 1.0146870000000021,
+    "percent": 44.08967259946223
+  },
+  {
+    "size": 5,
+    "comparison": "AC",
+    "metric": "active_ack_ms",
+    "paired_repetitions": 6,
+    "first": 2.257895999999999,
+    "second": 3.2786665000000035,
+    "delta": 1.0207705000000047,
+    "percent": 45.20892459174405
+  },
+  {
+    "size": 5,
+    "comparison": "AC",
+    "metric": "wait_ms",
+    "paired_repetitions": 6,
+    "first": 0.0,
+    "second": 0.0,
+    "delta": 0.0,
+    "percent": null
+  },
+  {
+    "size": 5,
+    "comparison": "AC",
+    "metric": "pages",
+    "paired_repetitions": 6,
+    "first": 1.0,
+    "second": 1.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 5,
+    "comparison": "AC",
+    "metric": "history_rows",
+    "paired_repetitions": 6,
+    "first": 5.0,
+    "second": 5.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 5,
+    "comparison": "AC",
+    "metric": "ack_bytes",
+    "paired_repetitions": 6,
+    "first": 1411.0,
+    "second": 1478.0,
+    "delta": 67.0,
+    "percent": 4.7484053862508855
+  },
+  {
+    "size": 50,
+    "comparison": "AB",
+    "metric": "elapsed_ms",
+    "paired_repetitions": 6,
+    "first": 2.307000000000002,
+    "second": 3.3438129999999973,
+    "delta": 1.036812999999995,
+    "percent": 44.942045947117215
+  },
+  {
+    "size": 50,
+    "comparison": "AB",
+    "metric": "active_ack_ms",
+    "paired_repetitions": 6,
+    "first": 2.242624499999998,
+    "second": 3.279458500000004,
+    "delta": 1.036834000000006,
+    "percent": 46.23306309192676
+  },
+  {
+    "size": 50,
+    "comparison": "AB",
+    "metric": "wait_ms",
+    "paired_repetitions": 6,
+    "first": 0.0,
+    "second": 0.0,
+    "delta": 0.0,
+    "percent": null
+  },
+  {
+    "size": 50,
+    "comparison": "AB",
+    "metric": "pages",
+    "paired_repetitions": 6,
+    "first": 1.0,
+    "second": 1.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 50,
+    "comparison": "AB",
+    "metric": "history_rows",
+    "paired_repetitions": 6,
+    "first": 50.0,
+    "second": 50.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 50,
+    "comparison": "AB",
+    "metric": "ack_bytes",
+    "paired_repetitions": 6,
+    "first": 13418.0,
+    "second": 13485.0,
+    "delta": 67.0,
+    "percent": 0.49932925920405424
+  },
+  {
+    "size": 50,
+    "comparison": "BC",
+    "metric": "elapsed_ms",
+    "paired_repetitions": 6,
+    "first": 3.3438129999999973,
+    "second": 3.428750500000003,
+    "delta": 0.08493750000000588,
+    "percent": 2.5401390568194437
+  },
+  {
+    "size": 50,
+    "comparison": "BC",
+    "metric": "active_ack_ms",
+    "paired_repetitions": 6,
+    "first": 3.279458500000004,
+    "second": 3.3626875,
+    "delta": 0.08322899999999578,
+    "percent": 2.537888495920765
+  },
+  {
+    "size": 50,
+    "comparison": "BC",
+    "metric": "wait_ms",
+    "paired_repetitions": 6,
+    "first": 0.0,
+    "second": 0.0,
+    "delta": 0.0,
+    "percent": null
+  },
+  {
+    "size": 50,
+    "comparison": "BC",
+    "metric": "pages",
+    "paired_repetitions": 6,
+    "first": 1.0,
+    "second": 1.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 50,
+    "comparison": "BC",
+    "metric": "history_rows",
+    "paired_repetitions": 6,
+    "first": 50.0,
+    "second": 50.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 50,
+    "comparison": "BC",
+    "metric": "ack_bytes",
+    "paired_repetitions": 6,
+    "first": 13485.0,
+    "second": 13485.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 50,
+    "comparison": "AC",
+    "metric": "elapsed_ms",
+    "paired_repetitions": 6,
+    "first": 2.307000000000002,
+    "second": 3.428750500000003,
+    "delta": 1.121750500000001,
+    "percent": 48.623775465973125
+  },
+  {
+    "size": 50,
+    "comparison": "AC",
+    "metric": "active_ack_ms",
+    "paired_repetitions": 6,
+    "first": 2.242624499999998,
+    "second": 3.3626875,
+    "delta": 1.1200630000000018,
+    "percent": 49.94429517736932
+  },
+  {
+    "size": 50,
+    "comparison": "AC",
+    "metric": "wait_ms",
+    "paired_repetitions": 6,
+    "first": 0.0,
+    "second": 0.0,
+    "delta": 0.0,
+    "percent": null
+  },
+  {
+    "size": 50,
+    "comparison": "AC",
+    "metric": "pages",
+    "paired_repetitions": 6,
+    "first": 1.0,
+    "second": 1.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 50,
+    "comparison": "AC",
+    "metric": "history_rows",
+    "paired_repetitions": 6,
+    "first": 50.0,
+    "second": 50.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 50,
+    "comparison": "AC",
+    "metric": "ack_bytes",
+    "paired_repetitions": 6,
+    "first": 13418.0,
+    "second": 13485.0,
+    "delta": 67.0,
+    "percent": 0.49932925920405424
+  },
+  {
+    "size": 500,
+    "comparison": "AB",
+    "metric": "elapsed_ms",
+    "paired_repetitions": 6,
+    "first": 4.496395499999998,
+    "second": 5.72175,
+    "delta": 1.2253545000000017,
+    "percent": 27.251928794964815
+  },
+  {
+    "size": 500,
+    "comparison": "AB",
+    "metric": "active_ack_ms",
+    "paired_repetitions": 6,
+    "first": 4.189937500000006,
+    "second": 5.4278745000000015,
+    "delta": 1.2379369999999952,
+    "percent": 29.545476513670987
+  },
+  {
+    "size": 500,
+    "comparison": "AB",
+    "metric": "wait_ms",
+    "paired_repetitions": 6,
+    "first": 0.0,
+    "second": 0.0,
+    "delta": 0.0,
+    "percent": null
+  },
+  {
+    "size": 500,
+    "comparison": "AB",
+    "metric": "pages",
+    "paired_repetitions": 6,
+    "first": 1.0,
+    "second": 1.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 500,
+    "comparison": "AB",
+    "metric": "history_rows",
+    "paired_repetitions": 6,
+    "first": 500.0,
+    "second": 500.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 500,
+    "comparison": "AB",
+    "metric": "ack_bytes",
+    "paired_repetitions": 6,
+    "first": 134370.0,
+    "second": 134437.0,
+    "delta": 67.0,
+    "percent": 0.049862320458435666
+  },
+  {
+    "size": 500,
+    "comparison": "BC",
+    "metric": "elapsed_ms",
+    "paired_repetitions": 6,
+    "first": 5.72175,
+    "second": 12.032625000000003,
+    "delta": 6.310875000000003,
+    "percent": 110.29623803906154
+  },
+  {
+    "size": 500,
+    "comparison": "BC",
+    "metric": "active_ack_ms",
+    "paired_repetitions": 6,
+    "first": 5.4278745000000015,
+    "second": 11.550417000000003,
+    "delta": 6.1225425000000016,
+    "percent": 112.79815883731284
+  },
+  {
+    "size": 500,
+    "comparison": "BC",
+    "metric": "wait_ms",
+    "paired_repetitions": 6,
+    "first": 0.0,
+    "second": 0.0,
+    "delta": 0.0,
+    "percent": null
+  },
+  {
+    "size": 500,
+    "comparison": "BC",
+    "metric": "pages",
+    "paired_repetitions": 6,
+    "first": 1.0,
+    "second": 10.0,
+    "delta": 9.0,
+    "percent": 900.0
+  },
+  {
+    "size": 500,
+    "comparison": "BC",
+    "metric": "history_rows",
+    "paired_repetitions": 6,
+    "first": 500.0,
+    "second": 509.0,
+    "delta": 9.0,
+    "percent": 1.8
+  },
+  {
+    "size": 500,
+    "comparison": "BC",
+    "metric": "ack_bytes",
+    "paired_repetitions": 6,
+    "first": 134437.0,
+    "second": 134931.0,
+    "delta": 494.0,
+    "percent": 0.3674583633969815
+  },
+  {
+    "size": 500,
+    "comparison": "AC",
+    "metric": "elapsed_ms",
+    "paired_repetitions": 6,
+    "first": 4.496395499999998,
+    "second": 12.032625000000003,
+    "delta": 7.536229500000005,
+    "percent": 167.60601908795627
+  },
+  {
+    "size": 500,
+    "comparison": "AC",
+    "metric": "active_ack_ms",
+    "paired_repetitions": 6,
+    "first": 4.189937500000006,
+    "second": 11.550417000000003,
+    "delta": 7.360479499999997,
+    "percent": 175.67038887811538
+  },
+  {
+    "size": 500,
+    "comparison": "AC",
+    "metric": "wait_ms",
+    "paired_repetitions": 6,
+    "first": 0.0,
+    "second": 0.0,
+    "delta": 0.0,
+    "percent": null
+  },
+  {
+    "size": 500,
+    "comparison": "AC",
+    "metric": "pages",
+    "paired_repetitions": 6,
+    "first": 1.0,
+    "second": 10.0,
+    "delta": 9.0,
+    "percent": 900.0
+  },
+  {
+    "size": 500,
+    "comparison": "AC",
+    "metric": "history_rows",
+    "paired_repetitions": 6,
+    "first": 500.0,
+    "second": 509.0,
+    "delta": 9.0,
+    "percent": 1.8
+  },
+  {
+    "size": 500,
+    "comparison": "AC",
+    "metric": "ack_bytes",
+    "paired_repetitions": 6,
+    "first": 134370.0,
+    "second": 134931.0,
+    "delta": 561.0,
+    "percent": 0.4175039071221255
+  },
+  {
+    "size": 5000,
+    "comparison": "AB",
+    "metric": "elapsed_ms",
+    "paired_repetitions": 6,
+    "first": 20.627229,
+    "second": 22.6995625,
+    "delta": 2.072333499999999,
+    "percent": 10.046591813180525
+  },
+  {
+    "size": 5000,
+    "comparison": "AB",
+    "metric": "active_ack_ms",
+    "paired_repetitions": 6,
+    "first": 18.497916500000002,
+    "second": 20.454375500000012,
+    "delta": 1.9564590000000095,
+    "percent": 10.576645212989307
+  },
+  {
+    "size": 5000,
+    "comparison": "AB",
+    "metric": "wait_ms",
+    "paired_repetitions": 6,
+    "first": 0.0,
+    "second": 0.0,
+    "delta": 0.0,
+    "percent": null
+  },
+  {
+    "size": 5000,
+    "comparison": "AB",
+    "metric": "pages",
+    "paired_repetitions": 6,
+    "first": 1.0,
+    "second": 1.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 5000,
+    "comparison": "AB",
+    "metric": "history_rows",
+    "paired_repetitions": 6,
+    "first": 5000.0,
+    "second": 5000.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 5000,
+    "comparison": "AB",
+    "metric": "ack_bytes",
+    "paired_repetitions": 6,
+    "first": 1352872.0,
+    "second": 1352939.0,
+    "delta": 67.0,
+    "percent": 0.004952427132796007
+  },
+  {
+    "size": 5000,
+    "comparison": "BC",
+    "metric": "elapsed_ms",
+    "paired_repetitions": 6,
+    "first": 22.6995625,
+    "second": 82.83870850000001,
+    "delta": 60.13914600000001,
+    "percent": 264.93526472151177
+  },
+  {
+    "size": 5000,
+    "comparison": "BC",
+    "metric": "active_ack_ms",
+    "paired_repetitions": 6,
+    "first": 20.454375500000012,
+    "second": 77.47716650000002,
+    "delta": 57.02279100000001,
+    "percent": 278.7804056887485
+  },
+  {
+    "size": 5000,
+    "comparison": "BC",
+    "metric": "wait_ms",
+    "paired_repetitions": 6,
+    "first": 0.0,
+    "second": 0.0,
+    "delta": 0.0,
+    "percent": null
+  },
+  {
+    "size": 5000,
+    "comparison": "BC",
+    "metric": "pages",
+    "paired_repetitions": 6,
+    "first": 1.0,
+    "second": 100.0,
+    "delta": 99.0,
+    "percent": 9900.0
+  },
+  {
+    "size": 5000,
+    "comparison": "BC",
+    "metric": "history_rows",
+    "paired_repetitions": 6,
+    "first": 5000.0,
+    "second": 5099.0,
+    "delta": 99.0,
+    "percent": 1.98
+  },
+  {
+    "size": 5000,
+    "comparison": "BC",
+    "metric": "ack_bytes",
+    "paired_repetitions": 6,
+    "first": 1352939.0,
+    "second": 1358463.0,
+    "delta": 5524.0,
+    "percent": 0.40829630899841013
+  },
+  {
+    "size": 5000,
+    "comparison": "AC",
+    "metric": "elapsed_ms",
+    "paired_repetitions": 6,
+    "first": 20.627229,
+    "second": 82.83870850000001,
+    "delta": 62.21147950000001,
+    "percent": 301.5988211504319
+  },
+  {
+    "size": 5000,
+    "comparison": "AC",
+    "metric": "active_ack_ms",
+    "paired_repetitions": 6,
+    "first": 18.497916500000002,
+    "second": 77.47716650000002,
+    "delta": 58.97925000000002,
+    "percent": 318.842665334769
+  },
+  {
+    "size": 5000,
+    "comparison": "AC",
+    "metric": "wait_ms",
+    "paired_repetitions": 6,
+    "first": 0.0,
+    "second": 0.0,
+    "delta": 0.0,
+    "percent": null
+  },
+  {
+    "size": 5000,
+    "comparison": "AC",
+    "metric": "pages",
+    "paired_repetitions": 6,
+    "first": 1.0,
+    "second": 100.0,
+    "delta": 99.0,
+    "percent": 9900.0
+  },
+  {
+    "size": 5000,
+    "comparison": "AC",
+    "metric": "history_rows",
+    "paired_repetitions": 6,
+    "first": 5000.0,
+    "second": 5099.0,
+    "delta": 99.0,
+    "percent": 1.98
+  },
+  {
+    "size": 5000,
+    "comparison": "AC",
+    "metric": "ack_bytes",
+    "paired_repetitions": 6,
+    "first": 1352872.0,
+    "second": 1358463.0,
+    "delta": 5591.0,
+    "percent": 0.4132689567083952
+  },
+  {
+    "size": 10000,
+    "comparison": "AB",
+    "metric": "elapsed_ms",
+    "paired_repetitions": 6,
+    "first": 38.960958500000004,
+    "second": 40.88262500000002,
+    "delta": 1.9216665000000148,
+    "percent": 4.932287535995847
+  },
+  {
+    "size": 10000,
+    "comparison": "AB",
+    "metric": "active_ack_ms",
+    "paired_repetitions": 6,
+    "first": 34.648562500000025,
+    "second": 36.32820850000002,
+    "delta": 1.679645999999991,
+    "percent": 4.847664315077977
+  },
+  {
+    "size": 10000,
+    "comparison": "AB",
+    "metric": "wait_ms",
+    "paired_repetitions": 6,
+    "first": 0.0,
+    "second": 0.0,
+    "delta": 0.0,
+    "percent": null
+  },
+  {
+    "size": 10000,
+    "comparison": "AB",
+    "metric": "pages",
+    "paired_repetitions": 6,
+    "first": 1.0,
+    "second": 1.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 10000,
+    "comparison": "AB",
+    "metric": "history_rows",
+    "paired_repetitions": 6,
+    "first": 10000.0,
+    "second": 10000.0,
+    "delta": 0.0,
+    "percent": 0.0
+  },
+  {
+    "size": 10000,
+    "comparison": "AB",
+    "metric": "ack_bytes",
+    "paired_repetitions": 6,
+    "first": 2707874.0,
+    "second": 2707941.0,
+    "delta": 67.0,
+    "percent": 0.002474265789324023
+  },
+  {
+    "size": 10000,
+    "comparison": "BC",
+    "metric": "elapsed_ms",
+    "paired_repetitions": 6,
+    "first": 40.88262500000002,
+    "second": 60135.9285835,
+    "delta": 60095.0459585,
+    "percent": 146994.0982471159
+  },
+  {
+    "size": 10000,
+    "comparison": "BC",
+    "metric": "active_ack_ms",
+    "paired_repetitions": 6,
+    "first": 36.32820850000002,
+    "second": 172.800856500001,
+    "delta": 136.472648000001,
+    "percent": 375.66578049121506
+  },
+  {
+    "size": 10000,
+    "comparison": "BC",
+    "metric": "wait_ms",
+    "paired_repetitions": 6,
+    "first": 0.0,
+    "second": 59950.6591245,
+    "delta": 59950.6591245,
+    "percent": null
+  },
+  {
+    "size": 10000,
+    "comparison": "BC",
+    "metric": "pages",
+    "paired_repetitions": 6,
+    "first": 1.0,
+    "second": 200.0,
+    "delta": 199.0,
+    "percent": 19900.0
+  },
+  {
+    "size": 10000,
+    "comparison": "BC",
+    "metric": "history_rows",
+    "paired_repetitions": 6,
+    "first": 10000.0,
+    "second": 10199.0,
+    "delta": 199.0,
+    "percent": 1.99
+  },
+  {
+    "size": 10000,
+    "comparison": "BC",
+    "metric": "ack_bytes",
+    "paired_repetitions": 6,
+    "first": 2707941.0,
+    "second": 2719065.0,
+    "delta": 11124.0,
+    "percent": 0.4107918156267068
+  },
+  {
+    "size": 10000,
+    "comparison": "AC",
+    "metric": "elapsed_ms",
+    "paired_repetitions": 6,
+    "first": 38.960958500000004,
+    "second": 60135.9285835,
+    "delta": 60096.967625,
+    "percent": 154249.2021211439
+  },
+  {
+    "size": 10000,
+    "comparison": "AC",
+    "metric": "active_ack_ms",
+    "paired_repetitions": 6,
+    "first": 34.648562500000025,
+    "second": 172.800856500001,
+    "delta": 138.15229400000098,
+    "percent": 398.72446079112484
+  },
+  {
+    "size": 10000,
+    "comparison": "AC",
+    "metric": "wait_ms",
+    "paired_repetitions": 6,
+    "first": 0.0,
+    "second": 59950.6591245,
+    "delta": 59950.6591245,
+    "percent": null
+  },
+  {
+    "size": 10000,
+    "comparison": "AC",
+    "metric": "pages",
+    "paired_repetitions": 6,
+    "first": 1.0,
+    "second": 200.0,
+    "delta": 199.0,
+    "percent": 19900.0
+  },
+  {
+    "size": 10000,
+    "comparison": "AC",
+    "metric": "history_rows",
+    "paired_repetitions": 6,
+    "first": 10000.0,
+    "second": 10199.0,
+    "delta": 199.0,
+    "percent": 1.99
+  },
+  {
+    "size": 10000,
+    "comparison": "AC",
+    "metric": "ack_bytes",
+    "paired_repetitions": 6,
+    "first": 2707874.0,
+    "second": 2719065.0,
+    "delta": 11191.0,
+    "percent": 0.4132762454973902
+  }
+]

@@ -1,0 +1,238 @@
+ Image postgres:18.6-alpine Pulling 
+ 85f0bdc54780 Pulling fs layer 0B
+ 8d8e256c4dbb Pulling fs layer 0B
+ 4dabfc2d1ead Pulling fs layer 0B
+ 1636401909fe Pulling fs layer 0B
+ bd55ea5c71cd Pulling fs layer 0B
+ fed66866fab0 Pulling fs layer 0B
+ 284a2c96f7d3 Pulling fs layer 0B
+ 8a9967ff79bf Pulling fs layer 0B
+ 85f0bdc54780 Download complete 0B
+ 8d8e256c4dbb Download complete 0B
+ 4dabfc2d1ead Download complete 0B
+ 8a9967ff79bf Downloading 2.097MB
+ 4dabfc2d1ead Extracting 1B
+ fed66866fab0 Download complete 0B
+ 8a9967ff79bf Downloading 7.34MB
+ 4dabfc2d1ead Extracting 1B
+ bd55ea5c71cd Download complete 0B
+ 8a9967ff79bf Downloading 13.63MB
+ 4dabfc2d1ead Pull complete 0B
+ 284a2c96f7d3 Download complete 0B
+ 8a9967ff79bf Downloading 19.92MB
+ 8a9967ff79bf Downloading 23.07MB
+ 362fea9ff8b4 Download complete 0B
+ 8a9967ff79bf Downloading 30.41MB
+ 8a9967ff79bf Downloading 35.65MB
+ 1636401909fe Download complete 0B
+ 1636401909fe Pull complete 0B
+ bd5cc639d962 Download complete 0B
+ 8a9967ff79bf Downloading 41.94MB
+ 8d8e256c4dbb Pull complete 0B
+ 8a9967ff79bf Downloading 48.23MB
+ 8a9967ff79bf Downloading 54.53MB
+ 8a9967ff79bf Downloading 60.82MB
+ 8a9967ff79bf Downloading 66.06MB
+ 8a9967ff79bf Downloading 71.3MB
+ 8a9967ff79bf Downloading 75.5MB
+ 8a9967ff79bf Downloading 80.76MB
+ 8a9967ff79bf Downloading 88.08MB
+ 8a9967ff79bf Downloading 94.37MB
+ 8a9967ff79bf Downloading 100.7MB
+ 8a9967ff79bf Downloading 107MB
+ 8a9967ff79bf Downloading 112.8MB
+ 8a9967ff79bf Download complete 0B
+ 8a9967ff79bf Extracting 1B
+ 8a9967ff79bf Extracting 1B
+ 8a9967ff79bf Extracting 1B
+ 8a9967ff79bf Extracting 1B
+ 8a9967ff79bf Extracting 1B
+ 8a9967ff79bf Extracting 1B
+ 8a9967ff79bf Extracting 1B
+ 8a9967ff79bf Extracting 1B
+ 85f0bdc54780 Pull complete 0B
+ fed66866fab0 Pull complete 0B
+ bd55ea5c71cd Pull complete 0B
+ 284a2c96f7d3 Pull complete 0B
+ 8a9967ff79bf Pull complete 0B
+ Image postgres:18.6-alpine Pulled 
+ Image audit18-20261202-bwju-migrate Building 
+ Image audit18-20261202-bwju-backend Building 
+ Image audit18-20261202-bwju-frontend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.65kB done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.07kB done
+#2 DONE 0.0s
+
+#3 [frontend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 820B done
+#3 DONE 0.0s
+
+#4 [migrate internal] load metadata for docker.io/library/node:22-bookworm-slim
+#4 DONE 0.6s
+
+#5 [backend internal] load .dockerignore
+#5 transferring context: 152B done
+#5 DONE 0.0s
+
+#6 [migrate base 1/3] FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#6 resolve docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb done
+#6 DONE 0.0s
+
+#7 [backend internal] load build context
+#7 transferring context: 1.34kB done
+#7 DONE 0.0s
+
+#8 [frontend internal] load build context
+#8 transferring context: 3.26kB done
+#8 DONE 0.0s
+
+#9 [frontend build 6/8] RUN npm ci
+#9 CACHED
+
+#10 [frontend build 3/8] COPY package.json package-lock.json ./
+#10 CACHED
+
+#11 [frontend build 5/8] COPY frontend/package.json frontend/package.json
+#11 CACHED
+
+#12 [frontend build 2/8] WORKDIR /app
+#12 CACHED
+
+#13 [frontend build 7/8] COPY frontend frontend
+#13 CACHED
+
+#14 [frontend build 8/8] RUN npm run build -w frontend
+#14 CACHED
+
+#15 [frontend build 4/8] COPY backend/package.json backend/package.json
+#15 CACHED
+
+#16 [frontend runner 3/5] COPY --from=build --chown=node:node /app/frontend/.next/standalone ./
+#16 CACHED
+
+#17 [frontend runner 4/5] COPY --from=build --chown=node:node /app/frontend/.next/static ./frontend/.next/static
+#17 CACHED
+
+#18 [frontend runner 5/5] COPY --from=build --chown=node:node /app/frontend/public ./frontend/public
+#18 CACHED
+
+#19 [backend build 4/6] RUN npm ci
+#19 CACHED
+
+#20 [backend build 1/6] COPY package.json package-lock.json ./
+#20 CACHED
+
+#21 [backend build 3/6] COPY frontend/package.json frontend/package.json
+#21 CACHED
+
+#22 [backend build 2/6] COPY backend/package.json backend/package.json
+#22 CACHED
+
+#23 [backend build 6/6] RUN npm run build -w backend
+#23 CACHED
+
+#24 [backend base 2/3] RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
+#24 CACHED
+
+#25 [backend dependencies 5/5] RUN npm ci --omit=dev --workspace backend --include-workspace-root=false && npm run prisma:generate -w backend
+#25 CACHED
+
+#26 [backend runner 2/3] COPY --from=build --chown=node:node /app/backend/dist ./backend/dist
+#26 CACHED
+
+#27 [backend runner 1/3] COPY --from=dependencies --chown=node:node /app/node_modules ./node_modules
+#27 CACHED
+
+#28 [backend build 5/6] COPY backend backend
+#28 CACHED
+
+#29 [backend base 3/3] WORKDIR /app
+#29 CACHED
+
+#30 [backend dependencies 4/5] COPY backend/prisma backend/prisma
+#30 CACHED
+
+#31 [backend runner 3/3] COPY --from=build --chown=node:node /app/backend/prisma ./backend/prisma
+#31 CACHED
+
+#32 [frontend] exporting to image
+#32 exporting layers done
+#32 exporting manifest sha256:0d6320bd2b2169ef8fa3378589620e51e5965ffa025af9a7f6e1f9e703f3be21 0.0s done
+#32 exporting config sha256:d5bd38a0c63a2cd03ec12376b498783275ff7ebd42c913ca89acee9428907a09 0.0s done
+#32 exporting attestation manifest sha256:1291aad9bb82cb76e2aff19c2695d6c4636537c2b2a441311f13de3b42981ff9 0.0s done
+#32 exporting manifest list sha256:f8e92085640d62e07efc1602220891e66a5738b8fce119e9417e312c6ab7464b done
+#32 naming to docker.io/library/audit18-20261202-bwju-frontend:latest done
+#32 unpacking to docker.io/library/audit18-20261202-bwju-frontend:latest done
+#32 DONE 0.1s
+
+#33 [backend] exporting to image
+#33 exporting layers done
+#33 exporting manifest sha256:0fbfa445ac371f08d0b066110599bbddeb37a1b00f7f1c45df927b1dd9b6d205 0.0s done
+#33 exporting config sha256:d4e75560a59db4af9265700a2d35c7a0cbc7dab8eadfe54dacf5db9a078ba548 0.0s done
+#33 exporting attestation manifest sha256:772dec85748cf25154aa686f771102c138b1cdd9d3a6aeeb58bf0dd7848595f6 0.0s done
+#33 exporting manifest list sha256:08ec09f54c25558055b8a84f16fd9efc1cdf3b9328d3198543843e0853cd594d done
+#33 naming to docker.io/library/audit18-20261202-bwju-backend:latest done
+#33 unpacking to docker.io/library/audit18-20261202-bwju-backend:latest done
+#33 DONE 0.1s
+
+#34 [migrate] exporting to image
+#34 exporting layers done
+#34 exporting manifest sha256:d8e89a7f992de3778f785574db6a94c49bfe26510fb9dc40f4ce12f8894da570 0.0s done
+#34 exporting config sha256:349cf0ae78d3334c7e633c11f42c58d9dbc8ab6ca273d3192e7dbab822105dfe done
+#34 exporting attestation manifest sha256:16ef732c4451faf5990ee82e2493baaa3f6584c69d3919ba5c471476cf7e1ce5 0.0s done
+#34 exporting manifest list sha256:073a2239b956b1ef6d9afb1bf73085bcf8e5d532dab9bf2ced7228b9903e6934 0.0s done
+#34 naming to docker.io/library/audit18-20261202-bwju-migrate:latest done
+#34 unpacking to docker.io/library/audit18-20261202-bwju-migrate:latest done
+#34 DONE 0.1s
+
+#35 [frontend] resolving provenance for metadata file
+#35 DONE 0.0s
+
+#36 [backend] resolving provenance for metadata file
+#36 DONE 0.0s
+
+#37 [migrate] resolving provenance for metadata file
+#37 DONE 0.0s
+ Image audit18-20261202-bwju-migrate Built 
+ Image audit18-20261202-bwju-backend Built 
+ Image audit18-20261202-bwju-frontend Built 
+ Network audit18-20261202-bwju_default Creating 
+ Network audit18-20261202-bwju_default Created 
+ Volume audit18-20261202-bwju_audit-postgres18 Creating 
+ Volume audit18-20261202-bwju_audit-postgres18 Created 
+ Container audit18-20261202-bwju-postgres-1 Creating 
+ Container audit18-20261202-bwju-postgres-1 Created 
+ Container audit18-20261202-bwju-migrate-1 Creating 
+ Container audit18-20261202-bwju-migrate-1 Created 
+ Container audit18-20261202-bwju-backend-1 Creating 
+ Container audit18-20261202-bwju-backend-1 Created 
+ Container audit18-20261202-bwju-frontend-1 Creating 
+ Container audit18-20261202-bwju-frontend-1 Created 
+ Container audit18-20261202-bwju-postgres-1 Starting 
+ Container audit18-20261202-bwju-postgres-1 Started 
+ Container audit18-20261202-bwju-postgres-1 Waiting 
+ Container audit18-20261202-bwju-postgres-1 Healthy 
+ Container audit18-20261202-bwju-migrate-1 Starting 
+ Container audit18-20261202-bwju-migrate-1 Started 
+ Container audit18-20261202-bwju-postgres-1 Waiting 
+ Container audit18-20261202-bwju-migrate-1 Waiting 
+ Container audit18-20261202-bwju-postgres-1 Healthy 
+ Container audit18-20261202-bwju-migrate-1 Exited 
+ Container audit18-20261202-bwju-backend-1 Starting 
+ Container audit18-20261202-bwju-backend-1 Started 
+ Container audit18-20261202-bwju-backend-1 Waiting 
+ Container audit18-20261202-bwju-backend-1 Healthy 
+ Container audit18-20261202-bwju-frontend-1 Starting 
+ Container audit18-20261202-bwju-frontend-1 Started 
+ Container audit18-20261202-bwju-postgres-1 Waiting 
+ Container audit18-20261202-bwju-migrate-1 Waiting 
+ Container audit18-20261202-bwju-backend-1 Waiting 
+ Container audit18-20261202-bwju-frontend-1 Waiting 
+ Container audit18-20261202-bwju-migrate-1 Exited 
+ Container audit18-20261202-bwju-postgres-1 Healthy 
+ Container audit18-20261202-bwju-backend-1 Healthy 
+ Container audit18-20261202-bwju-frontend-1 Healthy 

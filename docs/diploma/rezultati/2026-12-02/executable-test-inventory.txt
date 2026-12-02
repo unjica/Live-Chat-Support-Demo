@@ -1,0 +1,39 @@
+e2e/chat.spec.ts:22:test("H3: ordered two-way display and reconnect without page reload", async ({ browser }) => {
+e2e/chat.spec.ts:123:test("expired visitor token recovers with a new conversation", async ({ page }) => {
+e2e/chat.spec.ts:136:test("admin sort, mark-read persists, leave notice, visitor localStorage return", async ({ browser }) => {
+e2e/chat.spec.ts:220:test("both interfaces page older history while live messages keep arriving", async ({ browser }) => {
+e2e/chat.spec.ts:311:test("large reconnect gap pauses at the socket limit and resumes its remaining pages", async ({ context, page }) => {
+backend/test/chat.spec.ts:66:test("H2: Nest HTTP health and Socket.IO exchange", async () => {
+backend/test/chat.spec.ts:77:test("H1: concurrent visitors isolated; operator replies and typing scoped", async () => {
+backend/test/chat.spec.ts:133:test("H1: unauthorized roles, tokens, history, typing, sends and spoofing rejected", async () => {
+backend/test/chat.spec.ts:168:test("H3: ordered messages, duplicate prevention, reconnect history and communication", async () => {
+backend/test/chat.spec.ts:226:test("validation rejects malformed, oversized and empty messages", async () => {
+backend/test/chat.spec.ts:240:test("WebSocket handshake rejects disallowed browser origin", async () => {
+backend/test/chat.spec.ts:244:test("H1: one disconnected tab does not mark another authorized tab offline", async () => {
+backend/test/chat.spec.ts:261:test("join failure clears identity/rooms and permits retry on the same socket", async () => {
+backend/test/chat.spec.ts:287:test("authentication code is distinct from validation and concurrent first retries broadcast once", async () => {
+backend/test/chat.spec.ts:302:test("expired and inactive visitor credentials cannot join or access history", async () => {
+backend/test/chat.spec.ts:312:test("join abuse is rejected before authentication and DB work", async () => {
+backend/test/chat.spec.ts:318:test("health returns a generic 503 when the database query fails", async () => {
+backend/test/chat.spec.ts:327:test("visitor expiry disconnects the socket and removes conversation room access", async () => {
+backend/test/chat.spec.ts:345:test("event abuse counts invalid payloads and prevents further writes", async () => {
+backend/test/chat.spec.ts:357:test("H3: history survives a full Nest process lifecycle and replies still work", async () => {
+backend/test/chat.spec.ts:397:test("conversation list sorts by activity; mark-read persists and syncs without history", async () => {
+backend/test/chat.spec.ts:453:test("visitor_presence left when the last visitor socket disconnects", async () => {
+backend/test/chat.spec.ts:465:test("history pages are isolated, ordered, and bounded in both directions of browsing", async () => {
+backend/test/chat.spec.ts:514:test("invalid history parameters are rejected", async () => {
+backend/test/security.spec.ts:6:describe("clientIp", () => {
+backend/test/security.spec.ts:7:  it("ignores spoofed X-Forwarded-For when hops=0", () => {
+backend/test/security.spec.ts:10:  it("picks the right-most entry with hops=1", () => {
+backend/test/security.spec.ts:13:  it("picks the entry left of the trusted proxies with hops=2", () => {
+backend/test/security.spec.ts:16:  it("falls back to the peer for invalid or missing entries", () => {
+backend/test/security.spec.ts:21:  it("normalizes IPv4-mapped IPv6 and accepts IPv6", () => {
+backend/test/security.spec.ts:25:  it("validates TRUST_PROXY_HOPS", () => {
+backend/test/security.spec.ts:31:  it("prefers a configured trusted client IP header", () => {
+backend/test/security.spec.ts:40:  it("adds HSTS only in production", () => {
+backend/test/security.spec.ts:46:describe("connection rate limit and headers (integration)", () => {
+backend/test/security.spec.ts:89:  it("hops=1 limits per forwarded client and rejects the 61st connection", async () => {
+backend/test/security.spec.ts:100:  it("CLIENT_IP_HEADER=x-real-ip limits per header value despite rotating XFF", async () => {
+backend/test/security.spec.ts:109:  it("hops=0 ignores rotating spoofed X-Forwarded-For", async () => {
+backend/test/security.spec.ts:116:  it("accepts every configured cross-origin frontend and rejects unlisted preview origins", async () => {
+backend/test/security.spec.ts:138:  it("sends security headers without x-powered-by on HTTP and Engine.IO", async () => {

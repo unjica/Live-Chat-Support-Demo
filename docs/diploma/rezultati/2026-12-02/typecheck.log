@@ -1,0 +1,34 @@
+
+> live-chat-support-demo-monorepo@2.0.0 typecheck
+> npm run typecheck --workspaces
+
+
+> live-chat-support-demo-frontend@2.0.0 typecheck
+> tsc --noEmit
+
+
+> live-chat-support-demo-backend@2.0.0 pretypecheck
+> prisma generate
+
+Prisma schema loaded from prisma/schema.prisma
+┌─────────────────────────────────────────────────────────┐
+│  Update available 6.19.3 -> 8.0.0-rc.36                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+
+✔ Generated Prisma Client (v6.19.3) to ./../node_modules/@prisma/client in 38ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+
+> live-chat-support-demo-backend@2.0.0 typecheck
+> tsc --noEmit
+

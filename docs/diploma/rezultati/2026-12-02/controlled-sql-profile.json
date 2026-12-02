@@ -1,0 +1,1106 @@
+[
+  {
+    "size": 10000,
+    "variant": "A",
+    "count": 41,
+    "statement": "BEGIN"
+  },
+  {
+    "size": 10000,
+    "variant": "A",
+    "count": 41,
+    "statement": "COMMIT"
+  },
+  {
+    "size": 10000,
+    "variant": "A",
+    "count": 1,
+    "statement": "INSERT INTO \"public\".\"Conversation\" (\"id\",\"visitorId\",\"tokenHash\",\"status\",\"createdAt\") VALUES ($1,$2,$3,$4,$5) RETURNING \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\""
+  },
+  {
+    "size": 10000,
+    "variant": "A",
+    "count": 32,
+    "statement": "INSERT INTO \"public\".\"Message\" (\"id\",\"conversationId\",\"clientMessageId\",\"senderId\",\"content\",\"createdAt\") VALUES ($1,$2,$3,$4,$5,$6) RETURNING \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\""
+  },
+  {
+    "size": 10000,
+    "variant": "A",
+    "count": 41,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 10000,
+    "variant": "A",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE 1=1 OFFSET $1"
+  },
+  {
+    "size": 10000,
+    "variant": "A",
+    "count": 146,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 10000,
+    "variant": "A",
+    "count": 41,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\" FROM \"public\".\"Message\" WHERE (\"public\".\"Message\".\"sequence\" = $1 AND \"public\".\"Message\".\"conversationId\" = $2) LIMIT $3 OFFSET $4"
+  },
+  {
+    "size": 10000,
+    "variant": "A",
+    "count": 42,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" = $1 ORDER BY \"public\".\"Message\".\"sequence\" DESC OFFSET $2"
+  },
+  {
+    "size": 10000,
+    "variant": "A",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"createdAt\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"conversationId\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" IN ($1) ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 10000,
+    "variant": "A",
+    "count": 1,
+    "statement": "SELECT 1"
+  },
+  {
+    "size": 10000,
+    "variant": "A",
+    "count": 41,
+    "statement": "UPDATE \"public\".\"Conversation\" SET \"operatorLastReadSequence\" = $1 WHERE (\"public\".\"Conversation\".\"id\" = $2 AND (\"public\".\"Conversation\".\"operatorLastReadSequence\" IS NULL OR \"public\".\"Conversation\".\"operatorLastReadSequence\" < $3))"
+  },
+  {
+    "size": 10000,
+    "variant": "B",
+    "count": 40,
+    "statement": "BEGIN"
+  },
+  {
+    "size": 10000,
+    "variant": "B",
+    "count": 40,
+    "statement": "COMMIT"
+  },
+  {
+    "size": 10000,
+    "variant": "B",
+    "count": 1,
+    "statement": "INSERT INTO \"public\".\"Conversation\" (\"id\",\"visitorId\",\"tokenHash\",\"status\",\"createdAt\") VALUES ($1,$2,$3,$4,$5) RETURNING \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\""
+  },
+  {
+    "size": 10000,
+    "variant": "B",
+    "count": 32,
+    "statement": "INSERT INTO \"public\".\"Message\" (\"id\",\"conversationId\",\"clientMessageId\",\"senderId\",\"content\",\"createdAt\") VALUES ($1,$2,$3,$4,$5,$6) RETURNING \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\""
+  },
+  {
+    "size": 10000,
+    "variant": "B",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 10000,
+    "variant": "B",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE 1=1 OFFSET $1"
+  },
+  {
+    "size": 10000,
+    "variant": "B",
+    "count": 113,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 10000,
+    "variant": "B",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\" FROM \"public\".\"Message\" WHERE (\"public\".\"Message\".\"sequence\" = $1 AND \"public\".\"Message\".\"conversationId\" = $2) LIMIT $3 OFFSET $4"
+  },
+  {
+    "size": 10000,
+    "variant": "B",
+    "count": 10,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" = $1 ORDER BY \"public\".\"Message\".\"sequence\" DESC OFFSET $2"
+  },
+  {
+    "size": 10000,
+    "variant": "B",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"createdAt\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"conversationId\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" IN ($1) ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 10000,
+    "variant": "B",
+    "count": 1,
+    "statement": "SELECT 1"
+  },
+  {
+    "size": 10000,
+    "variant": "B",
+    "count": 40,
+    "statement": "UPDATE \"public\".\"Conversation\" SET \"operatorLastReadSequence\" = $1 WHERE (\"public\".\"Conversation\".\"id\" = $2 AND (\"public\".\"Conversation\".\"operatorLastReadSequence\" IS NULL OR \"public\".\"Conversation\".\"operatorLastReadSequence\" < $3))"
+  },
+  {
+    "size": 10000,
+    "variant": "C",
+    "count": 40,
+    "statement": "BEGIN"
+  },
+  {
+    "size": 10000,
+    "variant": "C",
+    "count": 40,
+    "statement": "COMMIT"
+  },
+  {
+    "size": 10000,
+    "variant": "C",
+    "count": 1,
+    "statement": "INSERT INTO \"public\".\"Conversation\" (\"id\",\"visitorId\",\"tokenHash\",\"status\",\"createdAt\") VALUES ($1,$2,$3,$4,$5) RETURNING \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\""
+  },
+  {
+    "size": 10000,
+    "variant": "C",
+    "count": 32,
+    "statement": "INSERT INTO \"public\".\"Message\" (\"id\",\"conversationId\",\"clientMessageId\",\"senderId\",\"content\",\"createdAt\") VALUES ($1,$2,$3,$4,$5,$6) RETURNING \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\""
+  },
+  {
+    "size": 10000,
+    "variant": "C",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 10000,
+    "variant": "C",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE 1=1 OFFSET $1"
+  },
+  {
+    "size": 10000,
+    "variant": "C",
+    "count": 313,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 10000,
+    "variant": "C",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\" FROM \"public\".\"Message\" WHERE (\"public\".\"Message\".\"sequence\" = $1 AND \"public\".\"Message\".\"conversationId\" = $2) LIMIT $3 OFFSET $4"
+  },
+  {
+    "size": 10000,
+    "variant": "C",
+    "count": 10,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" = $1 ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 10000,
+    "variant": "C",
+    "count": 200,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE (\"public\".\"Message\".\"conversationId\" = $1 AND \"public\".\"Message\".\"sequence\" < $2) ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $3 OFFSET $4"
+  },
+  {
+    "size": 10000,
+    "variant": "C",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"createdAt\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"conversationId\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" IN ($1) ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 10000,
+    "variant": "C",
+    "count": 2,
+    "statement": "SELECT 1"
+  },
+  {
+    "size": 10000,
+    "variant": "C",
+    "count": 40,
+    "statement": "UPDATE \"public\".\"Conversation\" SET \"operatorLastReadSequence\" = $1 WHERE (\"public\".\"Conversation\".\"id\" = $2 AND (\"public\".\"Conversation\".\"operatorLastReadSequence\" IS NULL OR \"public\".\"Conversation\".\"operatorLastReadSequence\" < $3))"
+  },
+  {
+    "size": 5,
+    "variant": "A",
+    "count": 41,
+    "statement": "BEGIN"
+  },
+  {
+    "size": 5,
+    "variant": "A",
+    "count": 41,
+    "statement": "COMMIT"
+  },
+  {
+    "size": 5,
+    "variant": "A",
+    "count": 1,
+    "statement": "INSERT INTO \"public\".\"Conversation\" (\"id\",\"visitorId\",\"tokenHash\",\"status\",\"createdAt\") VALUES ($1,$2,$3,$4,$5) RETURNING \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\""
+  },
+  {
+    "size": 5,
+    "variant": "A",
+    "count": 32,
+    "statement": "INSERT INTO \"public\".\"Message\" (\"id\",\"conversationId\",\"clientMessageId\",\"senderId\",\"content\",\"createdAt\") VALUES ($1,$2,$3,$4,$5,$6) RETURNING \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\""
+  },
+  {
+    "size": 5,
+    "variant": "A",
+    "count": 41,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5,
+    "variant": "A",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE 1=1 OFFSET $1"
+  },
+  {
+    "size": 5,
+    "variant": "A",
+    "count": 146,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5,
+    "variant": "A",
+    "count": 41,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\" FROM \"public\".\"Message\" WHERE (\"public\".\"Message\".\"sequence\" = $1 AND \"public\".\"Message\".\"conversationId\" = $2) LIMIT $3 OFFSET $4"
+  },
+  {
+    "size": 5,
+    "variant": "A",
+    "count": 42,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" = $1 ORDER BY \"public\".\"Message\".\"sequence\" DESC OFFSET $2"
+  },
+  {
+    "size": 5,
+    "variant": "A",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"createdAt\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"conversationId\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" IN ($1) ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5,
+    "variant": "A",
+    "count": 1,
+    "statement": "SELECT 1"
+  },
+  {
+    "size": 5,
+    "variant": "A",
+    "count": 41,
+    "statement": "UPDATE \"public\".\"Conversation\" SET \"operatorLastReadSequence\" = $1 WHERE (\"public\".\"Conversation\".\"id\" = $2 AND (\"public\".\"Conversation\".\"operatorLastReadSequence\" IS NULL OR \"public\".\"Conversation\".\"operatorLastReadSequence\" < $3))"
+  },
+  {
+    "size": 5,
+    "variant": "B",
+    "count": 40,
+    "statement": "BEGIN"
+  },
+  {
+    "size": 5,
+    "variant": "B",
+    "count": 40,
+    "statement": "COMMIT"
+  },
+  {
+    "size": 5,
+    "variant": "B",
+    "count": 1,
+    "statement": "INSERT INTO \"public\".\"Conversation\" (\"id\",\"visitorId\",\"tokenHash\",\"status\",\"createdAt\") VALUES ($1,$2,$3,$4,$5) RETURNING \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\""
+  },
+  {
+    "size": 5,
+    "variant": "B",
+    "count": 32,
+    "statement": "INSERT INTO \"public\".\"Message\" (\"id\",\"conversationId\",\"clientMessageId\",\"senderId\",\"content\",\"createdAt\") VALUES ($1,$2,$3,$4,$5,$6) RETURNING \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\""
+  },
+  {
+    "size": 5,
+    "variant": "B",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5,
+    "variant": "B",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE 1=1 OFFSET $1"
+  },
+  {
+    "size": 5,
+    "variant": "B",
+    "count": 113,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5,
+    "variant": "B",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\" FROM \"public\".\"Message\" WHERE (\"public\".\"Message\".\"sequence\" = $1 AND \"public\".\"Message\".\"conversationId\" = $2) LIMIT $3 OFFSET $4"
+  },
+  {
+    "size": 5,
+    "variant": "B",
+    "count": 10,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" = $1 ORDER BY \"public\".\"Message\".\"sequence\" DESC OFFSET $2"
+  },
+  {
+    "size": 5,
+    "variant": "B",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"createdAt\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"conversationId\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" IN ($1) ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5,
+    "variant": "B",
+    "count": 1,
+    "statement": "SELECT 1"
+  },
+  {
+    "size": 5,
+    "variant": "B",
+    "count": 40,
+    "statement": "UPDATE \"public\".\"Conversation\" SET \"operatorLastReadSequence\" = $1 WHERE (\"public\".\"Conversation\".\"id\" = $2 AND (\"public\".\"Conversation\".\"operatorLastReadSequence\" IS NULL OR \"public\".\"Conversation\".\"operatorLastReadSequence\" < $3))"
+  },
+  {
+    "size": 5,
+    "variant": "C",
+    "count": 40,
+    "statement": "BEGIN"
+  },
+  {
+    "size": 5,
+    "variant": "C",
+    "count": 40,
+    "statement": "COMMIT"
+  },
+  {
+    "size": 5,
+    "variant": "C",
+    "count": 1,
+    "statement": "INSERT INTO \"public\".\"Conversation\" (\"id\",\"visitorId\",\"tokenHash\",\"status\",\"createdAt\") VALUES ($1,$2,$3,$4,$5) RETURNING \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\""
+  },
+  {
+    "size": 5,
+    "variant": "C",
+    "count": 32,
+    "statement": "INSERT INTO \"public\".\"Message\" (\"id\",\"conversationId\",\"clientMessageId\",\"senderId\",\"content\",\"createdAt\") VALUES ($1,$2,$3,$4,$5,$6) RETURNING \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\""
+  },
+  {
+    "size": 5,
+    "variant": "C",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5,
+    "variant": "C",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE 1=1 OFFSET $1"
+  },
+  {
+    "size": 5,
+    "variant": "C",
+    "count": 113,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5,
+    "variant": "C",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\" FROM \"public\".\"Message\" WHERE (\"public\".\"Message\".\"sequence\" = $1 AND \"public\".\"Message\".\"conversationId\" = $2) LIMIT $3 OFFSET $4"
+  },
+  {
+    "size": 5,
+    "variant": "C",
+    "count": 10,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" = $1 ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5,
+    "variant": "C",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"createdAt\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"conversationId\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" IN ($1) ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5,
+    "variant": "C",
+    "count": 1,
+    "statement": "SELECT 1"
+  },
+  {
+    "size": 5,
+    "variant": "C",
+    "count": 40,
+    "statement": "UPDATE \"public\".\"Conversation\" SET \"operatorLastReadSequence\" = $1 WHERE (\"public\".\"Conversation\".\"id\" = $2 AND (\"public\".\"Conversation\".\"operatorLastReadSequence\" IS NULL OR \"public\".\"Conversation\".\"operatorLastReadSequence\" < $3))"
+  },
+  {
+    "size": 50,
+    "variant": "A",
+    "count": 41,
+    "statement": "BEGIN"
+  },
+  {
+    "size": 50,
+    "variant": "A",
+    "count": 41,
+    "statement": "COMMIT"
+  },
+  {
+    "size": 50,
+    "variant": "A",
+    "count": 1,
+    "statement": "INSERT INTO \"public\".\"Conversation\" (\"id\",\"visitorId\",\"tokenHash\",\"status\",\"createdAt\") VALUES ($1,$2,$3,$4,$5) RETURNING \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\""
+  },
+  {
+    "size": 50,
+    "variant": "A",
+    "count": 32,
+    "statement": "INSERT INTO \"public\".\"Message\" (\"id\",\"conversationId\",\"clientMessageId\",\"senderId\",\"content\",\"createdAt\") VALUES ($1,$2,$3,$4,$5,$6) RETURNING \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\""
+  },
+  {
+    "size": 50,
+    "variant": "A",
+    "count": 41,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 50,
+    "variant": "A",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE 1=1 OFFSET $1"
+  },
+  {
+    "size": 50,
+    "variant": "A",
+    "count": 146,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 50,
+    "variant": "A",
+    "count": 41,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\" FROM \"public\".\"Message\" WHERE (\"public\".\"Message\".\"sequence\" = $1 AND \"public\".\"Message\".\"conversationId\" = $2) LIMIT $3 OFFSET $4"
+  },
+  {
+    "size": 50,
+    "variant": "A",
+    "count": 42,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" = $1 ORDER BY \"public\".\"Message\".\"sequence\" DESC OFFSET $2"
+  },
+  {
+    "size": 50,
+    "variant": "A",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"createdAt\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"conversationId\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" IN ($1) ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 50,
+    "variant": "A",
+    "count": 1,
+    "statement": "SELECT 1"
+  },
+  {
+    "size": 50,
+    "variant": "A",
+    "count": 41,
+    "statement": "UPDATE \"public\".\"Conversation\" SET \"operatorLastReadSequence\" = $1 WHERE (\"public\".\"Conversation\".\"id\" = $2 AND (\"public\".\"Conversation\".\"operatorLastReadSequence\" IS NULL OR \"public\".\"Conversation\".\"operatorLastReadSequence\" < $3))"
+  },
+  {
+    "size": 50,
+    "variant": "B",
+    "count": 40,
+    "statement": "BEGIN"
+  },
+  {
+    "size": 50,
+    "variant": "B",
+    "count": 40,
+    "statement": "COMMIT"
+  },
+  {
+    "size": 50,
+    "variant": "B",
+    "count": 1,
+    "statement": "INSERT INTO \"public\".\"Conversation\" (\"id\",\"visitorId\",\"tokenHash\",\"status\",\"createdAt\") VALUES ($1,$2,$3,$4,$5) RETURNING \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\""
+  },
+  {
+    "size": 50,
+    "variant": "B",
+    "count": 32,
+    "statement": "INSERT INTO \"public\".\"Message\" (\"id\",\"conversationId\",\"clientMessageId\",\"senderId\",\"content\",\"createdAt\") VALUES ($1,$2,$3,$4,$5,$6) RETURNING \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\""
+  },
+  {
+    "size": 50,
+    "variant": "B",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 50,
+    "variant": "B",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE 1=1 OFFSET $1"
+  },
+  {
+    "size": 50,
+    "variant": "B",
+    "count": 113,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 50,
+    "variant": "B",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\" FROM \"public\".\"Message\" WHERE (\"public\".\"Message\".\"sequence\" = $1 AND \"public\".\"Message\".\"conversationId\" = $2) LIMIT $3 OFFSET $4"
+  },
+  {
+    "size": 50,
+    "variant": "B",
+    "count": 10,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" = $1 ORDER BY \"public\".\"Message\".\"sequence\" DESC OFFSET $2"
+  },
+  {
+    "size": 50,
+    "variant": "B",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"createdAt\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"conversationId\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" IN ($1) ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 50,
+    "variant": "B",
+    "count": 1,
+    "statement": "SELECT 1"
+  },
+  {
+    "size": 50,
+    "variant": "B",
+    "count": 40,
+    "statement": "UPDATE \"public\".\"Conversation\" SET \"operatorLastReadSequence\" = $1 WHERE (\"public\".\"Conversation\".\"id\" = $2 AND (\"public\".\"Conversation\".\"operatorLastReadSequence\" IS NULL OR \"public\".\"Conversation\".\"operatorLastReadSequence\" < $3))"
+  },
+  {
+    "size": 50,
+    "variant": "C",
+    "count": 40,
+    "statement": "BEGIN"
+  },
+  {
+    "size": 50,
+    "variant": "C",
+    "count": 40,
+    "statement": "COMMIT"
+  },
+  {
+    "size": 50,
+    "variant": "C",
+    "count": 1,
+    "statement": "INSERT INTO \"public\".\"Conversation\" (\"id\",\"visitorId\",\"tokenHash\",\"status\",\"createdAt\") VALUES ($1,$2,$3,$4,$5) RETURNING \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\""
+  },
+  {
+    "size": 50,
+    "variant": "C",
+    "count": 32,
+    "statement": "INSERT INTO \"public\".\"Message\" (\"id\",\"conversationId\",\"clientMessageId\",\"senderId\",\"content\",\"createdAt\") VALUES ($1,$2,$3,$4,$5,$6) RETURNING \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\""
+  },
+  {
+    "size": 50,
+    "variant": "C",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 50,
+    "variant": "C",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE 1=1 OFFSET $1"
+  },
+  {
+    "size": 50,
+    "variant": "C",
+    "count": 114,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 50,
+    "variant": "C",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\" FROM \"public\".\"Message\" WHERE (\"public\".\"Message\".\"sequence\" = $1 AND \"public\".\"Message\".\"conversationId\" = $2) LIMIT $3 OFFSET $4"
+  },
+  {
+    "size": 50,
+    "variant": "C",
+    "count": 10,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" = $1 ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 50,
+    "variant": "C",
+    "count": 1,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE (\"public\".\"Message\".\"conversationId\" = $1 AND \"public\".\"Message\".\"sequence\" < $2) ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $3 OFFSET $4"
+  },
+  {
+    "size": 50,
+    "variant": "C",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"createdAt\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"conversationId\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" IN ($1) ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 50,
+    "variant": "C",
+    "count": 1,
+    "statement": "SELECT 1"
+  },
+  {
+    "size": 50,
+    "variant": "C",
+    "count": 40,
+    "statement": "UPDATE \"public\".\"Conversation\" SET \"operatorLastReadSequence\" = $1 WHERE (\"public\".\"Conversation\".\"id\" = $2 AND (\"public\".\"Conversation\".\"operatorLastReadSequence\" IS NULL OR \"public\".\"Conversation\".\"operatorLastReadSequence\" < $3))"
+  },
+  {
+    "size": 500,
+    "variant": "A",
+    "count": 41,
+    "statement": "BEGIN"
+  },
+  {
+    "size": 500,
+    "variant": "A",
+    "count": 41,
+    "statement": "COMMIT"
+  },
+  {
+    "size": 500,
+    "variant": "A",
+    "count": 1,
+    "statement": "INSERT INTO \"public\".\"Conversation\" (\"id\",\"visitorId\",\"tokenHash\",\"status\",\"createdAt\") VALUES ($1,$2,$3,$4,$5) RETURNING \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\""
+  },
+  {
+    "size": 500,
+    "variant": "A",
+    "count": 32,
+    "statement": "INSERT INTO \"public\".\"Message\" (\"id\",\"conversationId\",\"clientMessageId\",\"senderId\",\"content\",\"createdAt\") VALUES ($1,$2,$3,$4,$5,$6) RETURNING \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\""
+  },
+  {
+    "size": 500,
+    "variant": "A",
+    "count": 41,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 500,
+    "variant": "A",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE 1=1 OFFSET $1"
+  },
+  {
+    "size": 500,
+    "variant": "A",
+    "count": 146,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 500,
+    "variant": "A",
+    "count": 41,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\" FROM \"public\".\"Message\" WHERE (\"public\".\"Message\".\"sequence\" = $1 AND \"public\".\"Message\".\"conversationId\" = $2) LIMIT $3 OFFSET $4"
+  },
+  {
+    "size": 500,
+    "variant": "A",
+    "count": 42,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" = $1 ORDER BY \"public\".\"Message\".\"sequence\" DESC OFFSET $2"
+  },
+  {
+    "size": 500,
+    "variant": "A",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"createdAt\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"conversationId\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" IN ($1) ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 500,
+    "variant": "A",
+    "count": 1,
+    "statement": "SELECT 1"
+  },
+  {
+    "size": 500,
+    "variant": "A",
+    "count": 41,
+    "statement": "UPDATE \"public\".\"Conversation\" SET \"operatorLastReadSequence\" = $1 WHERE (\"public\".\"Conversation\".\"id\" = $2 AND (\"public\".\"Conversation\".\"operatorLastReadSequence\" IS NULL OR \"public\".\"Conversation\".\"operatorLastReadSequence\" < $3))"
+  },
+  {
+    "size": 500,
+    "variant": "B",
+    "count": 40,
+    "statement": "BEGIN"
+  },
+  {
+    "size": 500,
+    "variant": "B",
+    "count": 40,
+    "statement": "COMMIT"
+  },
+  {
+    "size": 500,
+    "variant": "B",
+    "count": 1,
+    "statement": "INSERT INTO \"public\".\"Conversation\" (\"id\",\"visitorId\",\"tokenHash\",\"status\",\"createdAt\") VALUES ($1,$2,$3,$4,$5) RETURNING \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\""
+  },
+  {
+    "size": 500,
+    "variant": "B",
+    "count": 32,
+    "statement": "INSERT INTO \"public\".\"Message\" (\"id\",\"conversationId\",\"clientMessageId\",\"senderId\",\"content\",\"createdAt\") VALUES ($1,$2,$3,$4,$5,$6) RETURNING \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\""
+  },
+  {
+    "size": 500,
+    "variant": "B",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 500,
+    "variant": "B",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE 1=1 OFFSET $1"
+  },
+  {
+    "size": 500,
+    "variant": "B",
+    "count": 113,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 500,
+    "variant": "B",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\" FROM \"public\".\"Message\" WHERE (\"public\".\"Message\".\"sequence\" = $1 AND \"public\".\"Message\".\"conversationId\" = $2) LIMIT $3 OFFSET $4"
+  },
+  {
+    "size": 500,
+    "variant": "B",
+    "count": 10,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" = $1 ORDER BY \"public\".\"Message\".\"sequence\" DESC OFFSET $2"
+  },
+  {
+    "size": 500,
+    "variant": "B",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"createdAt\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"conversationId\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" IN ($1) ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 500,
+    "variant": "B",
+    "count": 1,
+    "statement": "SELECT 1"
+  },
+  {
+    "size": 500,
+    "variant": "B",
+    "count": 40,
+    "statement": "UPDATE \"public\".\"Conversation\" SET \"operatorLastReadSequence\" = $1 WHERE (\"public\".\"Conversation\".\"id\" = $2 AND (\"public\".\"Conversation\".\"operatorLastReadSequence\" IS NULL OR \"public\".\"Conversation\".\"operatorLastReadSequence\" < $3))"
+  },
+  {
+    "size": 500,
+    "variant": "C",
+    "count": 40,
+    "statement": "BEGIN"
+  },
+  {
+    "size": 500,
+    "variant": "C",
+    "count": 40,
+    "statement": "COMMIT"
+  },
+  {
+    "size": 500,
+    "variant": "C",
+    "count": 1,
+    "statement": "INSERT INTO \"public\".\"Conversation\" (\"id\",\"visitorId\",\"tokenHash\",\"status\",\"createdAt\") VALUES ($1,$2,$3,$4,$5) RETURNING \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\""
+  },
+  {
+    "size": 500,
+    "variant": "C",
+    "count": 32,
+    "statement": "INSERT INTO \"public\".\"Message\" (\"id\",\"conversationId\",\"clientMessageId\",\"senderId\",\"content\",\"createdAt\") VALUES ($1,$2,$3,$4,$5,$6) RETURNING \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\""
+  },
+  {
+    "size": 500,
+    "variant": "C",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 500,
+    "variant": "C",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE 1=1 OFFSET $1"
+  },
+  {
+    "size": 500,
+    "variant": "C",
+    "count": 123,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 500,
+    "variant": "C",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\" FROM \"public\".\"Message\" WHERE (\"public\".\"Message\".\"sequence\" = $1 AND \"public\".\"Message\".\"conversationId\" = $2) LIMIT $3 OFFSET $4"
+  },
+  {
+    "size": 500,
+    "variant": "C",
+    "count": 10,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" = $1 ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 500,
+    "variant": "C",
+    "count": 10,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE (\"public\".\"Message\".\"conversationId\" = $1 AND \"public\".\"Message\".\"sequence\" < $2) ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $3 OFFSET $4"
+  },
+  {
+    "size": 500,
+    "variant": "C",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"createdAt\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"conversationId\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" IN ($1) ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 500,
+    "variant": "C",
+    "count": 1,
+    "statement": "SELECT 1"
+  },
+  {
+    "size": 500,
+    "variant": "C",
+    "count": 40,
+    "statement": "UPDATE \"public\".\"Conversation\" SET \"operatorLastReadSequence\" = $1 WHERE (\"public\".\"Conversation\".\"id\" = $2 AND (\"public\".\"Conversation\".\"operatorLastReadSequence\" IS NULL OR \"public\".\"Conversation\".\"operatorLastReadSequence\" < $3))"
+  },
+  {
+    "size": 5000,
+    "variant": "A",
+    "count": 41,
+    "statement": "BEGIN"
+  },
+  {
+    "size": 5000,
+    "variant": "A",
+    "count": 41,
+    "statement": "COMMIT"
+  },
+  {
+    "size": 5000,
+    "variant": "A",
+    "count": 1,
+    "statement": "INSERT INTO \"public\".\"Conversation\" (\"id\",\"visitorId\",\"tokenHash\",\"status\",\"createdAt\") VALUES ($1,$2,$3,$4,$5) RETURNING \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\""
+  },
+  {
+    "size": 5000,
+    "variant": "A",
+    "count": 32,
+    "statement": "INSERT INTO \"public\".\"Message\" (\"id\",\"conversationId\",\"clientMessageId\",\"senderId\",\"content\",\"createdAt\") VALUES ($1,$2,$3,$4,$5,$6) RETURNING \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\""
+  },
+  {
+    "size": 5000,
+    "variant": "A",
+    "count": 41,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5000,
+    "variant": "A",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE 1=1 OFFSET $1"
+  },
+  {
+    "size": 5000,
+    "variant": "A",
+    "count": 146,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5000,
+    "variant": "A",
+    "count": 41,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\" FROM \"public\".\"Message\" WHERE (\"public\".\"Message\".\"sequence\" = $1 AND \"public\".\"Message\".\"conversationId\" = $2) LIMIT $3 OFFSET $4"
+  },
+  {
+    "size": 5000,
+    "variant": "A",
+    "count": 42,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" = $1 ORDER BY \"public\".\"Message\".\"sequence\" DESC OFFSET $2"
+  },
+  {
+    "size": 5000,
+    "variant": "A",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"createdAt\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"conversationId\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" IN ($1) ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5000,
+    "variant": "A",
+    "count": 1,
+    "statement": "SELECT 1"
+  },
+  {
+    "size": 5000,
+    "variant": "A",
+    "count": 41,
+    "statement": "UPDATE \"public\".\"Conversation\" SET \"operatorLastReadSequence\" = $1 WHERE (\"public\".\"Conversation\".\"id\" = $2 AND (\"public\".\"Conversation\".\"operatorLastReadSequence\" IS NULL OR \"public\".\"Conversation\".\"operatorLastReadSequence\" < $3))"
+  },
+  {
+    "size": 5000,
+    "variant": "B",
+    "count": 40,
+    "statement": "BEGIN"
+  },
+  {
+    "size": 5000,
+    "variant": "B",
+    "count": 40,
+    "statement": "COMMIT"
+  },
+  {
+    "size": 5000,
+    "variant": "B",
+    "count": 1,
+    "statement": "INSERT INTO \"public\".\"Conversation\" (\"id\",\"visitorId\",\"tokenHash\",\"status\",\"createdAt\") VALUES ($1,$2,$3,$4,$5) RETURNING \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\""
+  },
+  {
+    "size": 5000,
+    "variant": "B",
+    "count": 32,
+    "statement": "INSERT INTO \"public\".\"Message\" (\"id\",\"conversationId\",\"clientMessageId\",\"senderId\",\"content\",\"createdAt\") VALUES ($1,$2,$3,$4,$5,$6) RETURNING \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\""
+  },
+  {
+    "size": 5000,
+    "variant": "B",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5000,
+    "variant": "B",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE 1=1 OFFSET $1"
+  },
+  {
+    "size": 5000,
+    "variant": "B",
+    "count": 113,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5000,
+    "variant": "B",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\" FROM \"public\".\"Message\" WHERE (\"public\".\"Message\".\"sequence\" = $1 AND \"public\".\"Message\".\"conversationId\" = $2) LIMIT $3 OFFSET $4"
+  },
+  {
+    "size": 5000,
+    "variant": "B",
+    "count": 10,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" = $1 ORDER BY \"public\".\"Message\".\"sequence\" DESC OFFSET $2"
+  },
+  {
+    "size": 5000,
+    "variant": "B",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"createdAt\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"conversationId\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" IN ($1) ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5000,
+    "variant": "B",
+    "count": 1,
+    "statement": "SELECT 1"
+  },
+  {
+    "size": 5000,
+    "variant": "B",
+    "count": 40,
+    "statement": "UPDATE \"public\".\"Conversation\" SET \"operatorLastReadSequence\" = $1 WHERE (\"public\".\"Conversation\".\"id\" = $2 AND (\"public\".\"Conversation\".\"operatorLastReadSequence\" IS NULL OR \"public\".\"Conversation\".\"operatorLastReadSequence\" < $3))"
+  },
+  {
+    "size": 5000,
+    "variant": "C",
+    "count": 40,
+    "statement": "BEGIN"
+  },
+  {
+    "size": 5000,
+    "variant": "C",
+    "count": 40,
+    "statement": "COMMIT"
+  },
+  {
+    "size": 5000,
+    "variant": "C",
+    "count": 1,
+    "statement": "INSERT INTO \"public\".\"Conversation\" (\"id\",\"visitorId\",\"tokenHash\",\"status\",\"createdAt\") VALUES ($1,$2,$3,$4,$5) RETURNING \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\""
+  },
+  {
+    "size": 5000,
+    "variant": "C",
+    "count": 32,
+    "statement": "INSERT INTO \"public\".\"Message\" (\"id\",\"conversationId\",\"clientMessageId\",\"senderId\",\"content\",\"createdAt\") VALUES ($1,$2,$3,$4,$5,$6) RETURNING \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\""
+  },
+  {
+    "size": 5000,
+    "variant": "C",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5000,
+    "variant": "C",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE 1=1 OFFSET $1"
+  },
+  {
+    "size": 5000,
+    "variant": "C",
+    "count": 213,
+    "statement": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5000,
+    "variant": "C",
+    "count": 40,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\" FROM \"public\".\"Message\" WHERE (\"public\".\"Message\".\"sequence\" = $1 AND \"public\".\"Message\".\"conversationId\" = $2) LIMIT $3 OFFSET $4"
+  },
+  {
+    "size": 5000,
+    "variant": "C",
+    "count": 10,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" = $1 ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5000,
+    "variant": "C",
+    "count": 100,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE (\"public\".\"Message\".\"conversationId\" = $1 AND \"public\".\"Message\".\"sequence\" < $2) ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $3 OFFSET $4"
+  },
+  {
+    "size": 5000,
+    "variant": "C",
+    "count": 5,
+    "statement": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"createdAt\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"conversationId\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" IN ($1) ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3"
+  },
+  {
+    "size": 5000,
+    "variant": "C",
+    "count": 1,
+    "statement": "SELECT 1"
+  },
+  {
+    "size": 5000,
+    "variant": "C",
+    "count": 40,
+    "statement": "UPDATE \"public\".\"Conversation\" SET \"operatorLastReadSequence\" = $1 WHERE (\"public\".\"Conversation\".\"id\" = $2 AND (\"public\".\"Conversation\".\"operatorLastReadSequence\" IS NULL OR \"public\".\"Conversation\".\"operatorLastReadSequence\" < $3))"
+  }
+]

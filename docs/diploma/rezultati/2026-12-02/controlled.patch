@@ -1,0 +1,53 @@
+diff --git a/backend/src/chat.gateway.ts b/backend/src/chat.gateway.ts
+index b364fdc..eec0473 100644
+--- a/backend/src/chat.gateway.ts
++++ b/backend/src/chat.gateway.ts
+@@ -191,6 +191,12 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
+     const last = page.history.at(-1);
+     if (user?.role === "admin" && last)
+       this.offerSequence(s, dto.conversationId, last.sequence);
++    if (process.env.AUDIT_VARIANT === "A" && user?.role === "admin" && last) {
++      const start = performance.now();
++      const marked = await this.markRead(s, { conversationId: dto.conversationId, sequence: last.sequence });
++      return { ok: true, ...page, operatorLastReadSequence: marked.operatorLastReadSequence,
++        auditReadMs: performance.now() - start };
++    }
+     return { ok: true, ...page };
+   }
+   @SubscribeMessage("mark_read")
+diff --git a/backend/src/chat.service.ts b/backend/src/chat.service.ts
+index 0fd686b..020de5d 100644
+--- a/backend/src/chat.service.ts
++++ b/backend/src/chat.service.ts
+@@ -61,13 +61,14 @@ export class ChatService {
+   }
+   async history({ conversationId, cursor, after }: HistoryDto) {
+     const pageSize = 50;
++    const full = process.env.AUDIT_VARIANT !== "C";
+     const rows = await this.db.message.findMany({
+       where: { conversationId, sequence: { lt: cursor, gt: after } },
+       orderBy: { sequence: "desc" },
+-      take: pageSize + 1,
++      take: full ? undefined : pageSize + 1,
+     });
+-    const hasMore = rows.length > pageSize;
+-    const page = rows.slice(0, pageSize).reverse();
++    const hasMore = !full && rows.length > pageSize;
++    const page = (full ? rows : rows.slice(0, pageSize)).reverse();
+     return {
+       history: page.map((message) => this.format(message)),
+       nextCursor: hasMore ? page[0].sequence : null,
+diff --git a/backend/src/prisma.service.ts b/backend/src/prisma.service.ts
+index fa98896..af2d4d9 100644
+--- a/backend/src/prisma.service.ts
++++ b/backend/src/prisma.service.ts
+@@ -5,6 +5,9 @@ export class PrismaService
+   extends PrismaClient
+   implements OnModuleInit, OnModuleDestroy
+ {
++  constructor() {
++    super({ log: process.env.AUDIT_SQL === "1" ? ["query"] : [] });
++  }
+   async onModuleInit() {
+     await this.$connect();
+   }

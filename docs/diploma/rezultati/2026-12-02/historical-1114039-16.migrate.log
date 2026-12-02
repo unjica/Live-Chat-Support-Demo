@@ -1,0 +1,18 @@
+
+> live-chat-support-demo-backend@2.0.0 db:migrate
+> prisma migrate deploy
+
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "bench_1114039_16_historical", schema "public" at "127.0.0.1:55486"
+
+1 migration found in prisma/migrations
+
+Applying migration `202610230001_init`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 202610230001_init/
+    └─ migration.sql
+      
+All migrations have been successfully applied.

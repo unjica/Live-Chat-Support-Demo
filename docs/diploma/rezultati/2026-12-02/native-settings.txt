@@ -1,0 +1,33 @@
+Wed Dec  2 11:51:32 UTC 2026
+ server_version  
+-----------------
+ 18.6 (Homebrew)
+(1 row)
+
+ shared_buffers 
+----------------
+ 128MB
+(1 row)
+
+ fsync 
+-------
+ on
+(1 row)
+
+ synchronous_commit 
+--------------------
+ on
+(1 row)
+
+ jit 
+-----
+ on
+(1 row)
+
+6b97bec521a5b09f519faf5f3e6fc534081130dd9f3e5b2e3da2aca41ae065d2  package-lock.json
+eca7ce593cbeb00433a7833cf3370a705bf1aac447466b7fe81496c83f240236  scripts/bench/latency-and-concurrency.cjs
+ datcollate | datctype 
+------------+----------
+ C.UTF-8    | C.UTF-8
+(1 row)
+

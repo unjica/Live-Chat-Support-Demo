@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-02T11:55:28.656Z",
+  "node": "v22.21.1",
+  "api": "http://127.0.0.1:43201",
+  "latency_ms": {
+    "visitor_ack": {
+      "n": 100,
+      "min": 0.54,
+      "p50": 0.62,
+      "p95": 1.05,
+      "p99": 2.61,
+      "max": 2.61,
+      "mean": 0.67
+    },
+    "visitor_to_operator": {
+      "n": 100,
+      "min": 0.54,
+      "p50": 0.6,
+      "p95": 1.07,
+      "p99": 2.58,
+      "max": 2.58,
+      "mean": 0.66
+    },
+    "operator_to_visitor": {
+      "n": 100,
+      "min": 0.52,
+      "p50": 0.58,
+      "p95": 0.97,
+      "p99": 1.92,
+      "max": 1.92,
+      "mean": 0.63
+    }
+  },
+  "concurrency": {
+    "visitors": 100,
+    "messages_per_visitor": 5,
+    "connect_and_join_ms": 75.2,
+    "send_acks_ok": 500,
+    "sends_total": 500,
+    "replies_ok": 100,
+    "operator_received": 600,
+    "expected_operator_received": 600,
+    "visitors_with_foreign_messages": 0,
+    "visitors_receiving_all_own": 100,
+    "history_ordered_by_sequence": true,
+    "burst_total_ms": 1595.1
+  }
+}

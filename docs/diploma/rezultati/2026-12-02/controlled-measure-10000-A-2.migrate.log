@@ -1,0 +1,21 @@
+
+> live-chat-support-demo-backend@2.0.0 db:migrate
+> prisma migrate deploy
+
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "controlled_measure_10000_A_2", schema "public" at "127.0.0.1:55486"
+
+2 migrations found in prisma/migrations
+
+Applying migration `202610230001_init`
+Applying migration `202610270001_operator_last_read`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 202610230001_init/
+    └─ migration.sql
+  └─ 202610270001_operator_last_read/
+    └─ migration.sql
+      
+All migrations have been successfully applied.

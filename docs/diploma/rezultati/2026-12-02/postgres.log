@@ -1,0 +1,42 @@
+2026-12-02 12:45:40.079 CET [98185] LOG:  starting PostgreSQL 18.6 (Homebrew) on aarch64-apple-darwin25.6.0, compiled by Apple clang version 21.0.0 (clang-2100.1.1.101), 64-bit
+2026-12-02 12:45:40.080 CET [98185] LOG:  listening on IPv4 address "127.0.0.1", port 55486
+2026-12-02 12:45:40.080 CET [98185] LOG:  listening on Unix socket "AUDIT_ROOT/socket/.s.PGSQL.55486"
+2026-12-02 12:45:40.085 CET [98191] LOG:  database system was shut down at 2026-12-02 12:45:40 CET
+2026-12-02 12:45:40.086 CET [98185] LOG:  database system is ready to accept connections
+2026-12-02 12:46:34.942 CET [98832] ERROR:  duplicate key value violates unique constraint "Message_conversationId_senderId_clientMessageId_key"
+2026-12-02 12:46:34.942 CET [98832] DETAIL:  Key ("conversationId", "senderId", "clientMessageId")=(efc0fd47-397c-469a-bf55-cc7a216fb862, 8dd0af56-d4ef-4cb4-999e-7c584fef8083, 67d55590-8f6b-476f-8a76-51546861fc13) already exists.
+2026-12-02 12:46:34.942 CET [98832] STATEMENT:  INSERT INTO "public"."Message" ("id","conversationId","clientMessageId","senderId","content","createdAt") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Message"."id", "public"."Message"."sequence", "public"."Message"."conversationId", "public"."Message"."clientMessageId", "public"."Message"."senderId", "public"."Message"."content", "public"."Message"."createdAt"
+2026-12-02 12:46:34.976 CET [98832] ERROR:  duplicate key value violates unique constraint "Message_conversationId_senderId_clientMessageId_key"
+2026-12-02 12:46:34.976 CET [98832] DETAIL:  Key ("conversationId", "senderId", "clientMessageId")=(efc0fd47-397c-469a-bf55-cc7a216fb862, 8dd0af56-d4ef-4cb4-999e-7c584fef8083, 67d55590-8f6b-476f-8a76-51546861fc13) already exists.
+2026-12-02 12:46:34.976 CET [98832] STATEMENT:  INSERT INTO "public"."Message" ("id","conversationId","clientMessageId","senderId","content","createdAt") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Message"."id", "public"."Message"."sequence", "public"."Message"."conversationId", "public"."Message"."clientMessageId", "public"."Message"."senderId", "public"."Message"."content", "public"."Message"."createdAt"
+2026-12-02 12:46:34.978 CET [98832] ERROR:  duplicate key value violates unique constraint "Message_conversationId_senderId_clientMessageId_key"
+2026-12-02 12:46:34.978 CET [98832] DETAIL:  Key ("conversationId", "senderId", "clientMessageId")=(efc0fd47-397c-469a-bf55-cc7a216fb862, 8dd0af56-d4ef-4cb4-999e-7c584fef8083, 67d55590-8f6b-476f-8a76-51546861fc13) already exists.
+2026-12-02 12:46:34.978 CET [98832] STATEMENT:  INSERT INTO "public"."Message" ("id","conversationId","clientMessageId","senderId","content","createdAt") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Message"."id", "public"."Message"."sequence", "public"."Message"."conversationId", "public"."Message"."clientMessageId", "public"."Message"."senderId", "public"."Message"."content", "public"."Message"."createdAt"
+2026-12-02 12:46:35.226 CET [98832] ERROR:  duplicate key value violates unique constraint "Message_conversationId_senderId_clientMessageId_key"
+2026-12-02 12:46:35.226 CET [98832] DETAIL:  Key ("conversationId", "senderId", "clientMessageId")=(1291f7cf-c9e7-4bd9-88d8-d3ddb5d9dd4d, 484b6a73-8dd7-4ca1-93a7-3ff96e995c90, 50cda894-b2c6-48e3-b88b-962b4af33409) already exists.
+2026-12-02 12:46:35.226 CET [98832] STATEMENT:  INSERT INTO "public"."Message" ("id","conversationId","clientMessageId","senderId","content","createdAt") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Message"."id", "public"."Message"."sequence", "public"."Message"."conversationId", "public"."Message"."clientMessageId", "public"."Message"."senderId", "public"."Message"."content", "public"."Message"."createdAt"
+2026-12-02 12:46:35.227 CET [98832] ERROR:  duplicate key value violates unique constraint "Message_conversationId_senderId_clientMessageId_key"
+2026-12-02 12:46:35.227 CET [98832] DETAIL:  Key ("conversationId", "senderId", "clientMessageId")=(1291f7cf-c9e7-4bd9-88d8-d3ddb5d9dd4d, 484b6a73-8dd7-4ca1-93a7-3ff96e995c90, 50cda894-b2c6-48e3-b88b-962b4af33409) already exists.
+2026-12-02 12:46:35.227 CET [98832] STATEMENT:  INSERT INTO "public"."Message" ("id","conversationId","clientMessageId","senderId","content","createdAt") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Message"."id", "public"."Message"."sequence", "public"."Message"."conversationId", "public"."Message"."clientMessageId", "public"."Message"."senderId", "public"."Message"."content", "public"."Message"."createdAt"
+2026-12-02 12:46:35.229 CET [98832] ERROR:  duplicate key value violates unique constraint "Message_conversationId_senderId_clientMessageId_key"
+2026-12-02 12:46:35.229 CET [98832] DETAIL:  Key ("conversationId", "senderId", "clientMessageId")=(1291f7cf-c9e7-4bd9-88d8-d3ddb5d9dd4d, 484b6a73-8dd7-4ca1-93a7-3ff96e995c90, 50cda894-b2c6-48e3-b88b-962b4af33409) already exists.
+2026-12-02 12:46:35.229 CET [98832] STATEMENT:  INSERT INTO "public"."Message" ("id","conversationId","clientMessageId","senderId","content","createdAt") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Message"."id", "public"."Message"."sequence", "public"."Message"."conversationId", "public"."Message"."clientMessageId", "public"."Message"."senderId", "public"."Message"."content", "public"."Message"."createdAt"
+2026-12-02 12:50:40.479 CET [98189] LOG:  checkpoint starting: time
+2026-12-02 12:51:32.451 CET [1041] ERROR:  unrecognized configuration parameter "lc_collate"
+2026-12-02 12:51:32.451 CET [1041] STATEMENT:  SHOW lc_collate
+2026-12-02 12:52:09.662 CET [1817] ERROR:  database "bench_f7e5c08_2_historical" already exists
+2026-12-02 12:52:09.662 CET [1817] STATEMENT:  CREATE DATABASE bench_f7e5c08_2_historical;
+2026-12-02 12:53:25.260 CET [98189] LOG:  checkpoint complete: wrote 3728 buffers (22.8%), wrote 3 SLRU buffers; 0 WAL file(s) added, 7 removed, 0 recycled; write=164.231 s, sync=0.548 s, total=164.781 s; sync files=27283, longest=0.008 s, average=0.001 s; distance=118709 kB, estimate=118709 kB; lsn=0/268FEEE8, redo lsn=0/8B7A7A8
+2026-12-02 12:53:32.838 CET [98189] LOG:  checkpoint starting: wal
+2026-12-02 12:57:40.306 CET [98189] LOG:  checkpoint complete: wrote 1473 buffers (9.0%), wrote 6 SLRU buffers; 0 WAL file(s) added, 0 removed, 33 recycled; write=246.904 s, sync=0.549 s, total=247.469 s; sync files=28332, longest=0.001 s, average=0.001 s; distance=531233 kB, estimate=531233 kB; lsn=0/460FA7C8, redo lsn=0/29242C80
+2026-12-02 12:58:07.169 CET [98189] LOG:  checkpoint starting: wal
+2026-12-02 13:02:37.420 CET [98189] LOG:  checkpoint complete: wrote 2335 buffers (14.3%), wrote 8 SLRU buffers; 0 WAL file(s) added, 0 removed, 33 recycled; write=269.911 s, sync=0.325 s, total=270.252 s; sync files=16731, longest=0.001 s, average=0.001 s; distance=539613 kB, estimate=539613 kB; lsn=0/5AE12BD8, redo lsn=0/4A13A390
+2026-12-02 13:03:07.813 CET [98189] LOG:  checkpoint starting: time
+2026-12-02 13:04:31.421 CET [98185] LOG:  received fast shutdown request
+2026-12-02 13:04:31.421 CET [98185] LOG:  aborting any active transactions
+2026-12-02 13:04:31.423 CET [98185] LOG:  background worker "logical replication launcher" (PID 98194) exited with exit code 1
+2026-12-02 13:04:31.808 CET [98189] LOG:  checkpoint complete: wrote 7240 buffers (44.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 28 recycled; write=83.798 s, sync=0.193 s, total=83.995 s; sync files=10281, longest=0.001 s, average=0.001 s; distance=457854 kB, estimate=531437 kB; lsn=0/67072DF8, redo lsn=0/66059CF8
+2026-12-02 13:04:31.810 CET [98189] LOG:  shutting down
+2026-12-02 13:04:31.810 CET [98189] LOG:  checkpoint starting: shutdown immediate
+2026-12-02 13:04:31.816 CET [98189] LOG:  checkpoint complete: wrote 240 buffers (1.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.004 s, sync=0.003 s, total=0.006 s; sync files=88, longest=0.001 s, average=0.001 s; distance=16484 kB, estimate=479942 kB; lsn=0/67072E70, redo lsn=0/67072E70
+2026-12-02 13:04:31.830 CET [98185] LOG:  database system is shut down
