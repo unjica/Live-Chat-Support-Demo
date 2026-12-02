@@ -1,0 +1,1643 @@
+validate	UNKNOWN STEP	﻿2026-10-24T11:44:20.1203297Z Current runner version: '2.338.0'
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1238574Z ##[group]Runner Image Provisioner
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1239880Z Hosted Compute Agent
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1240904Z Version: 20261012.601
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1242259Z Commit: f3dc54e1fb89da6852db922499a0233137369e1d
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1243572Z Build Date: 2026-10-12T17:48:21Z
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1244821Z Worker ID: {fb51074d-f606-4f24-83cd-097cd2b2bd3a}
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1245973Z Region: eastus
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1246988Z Cloud: Azure
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1248008Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1250398Z ##[group]Operating System
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1251498Z Ubuntu
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1252616Z 24.04.5
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1253521Z LTS
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1254405Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1255316Z ##[group]Runner Image
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1256390Z Image: ubuntu-24.04
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1257355Z Version: 20261012.334.1
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1259512Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261012.334/images/ubuntu/Ubuntu2404-Readme.md
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1262658Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261012.334
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1264361Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1266061Z ##[group]GITHUB_TOKEN Permissions
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1268711Z Contents: read
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1269645Z Metadata: read
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1270707Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1273847Z Secret source: Actions
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1275474Z Cache mode: write
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1276540Z Prepare workflow directory
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1896740Z Prepare all required actions
+validate	UNKNOWN STEP	2026-10-24T11:44:20.1966775Z Getting action download info
+validate	UNKNOWN STEP	2026-10-24T11:44:20.3982440Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+validate	UNKNOWN STEP	2026-10-24T11:44:20.5160999Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+validate	UNKNOWN STEP	2026-10-24T11:44:20.7130459Z Complete job name: validate
+validate	UNKNOWN STEP	2026-10-24T11:44:20.7755856Z ##[group]Checking docker version
+validate	UNKNOWN STEP	2026-10-24T11:44:20.7768792Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+validate	UNKNOWN STEP	2026-10-24T11:44:20.8652699Z '1.48'
+validate	UNKNOWN STEP	2026-10-24T11:44:20.8669906Z Docker daemon API version: '1.48'
+validate	UNKNOWN STEP	2026-10-24T11:44:20.8670674Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+validate	UNKNOWN STEP	2026-10-24T11:44:20.8833400Z '1.48'
+validate	UNKNOWN STEP	2026-10-24T11:44:20.8846481Z Docker client API version: '1.48'
+validate	UNKNOWN STEP	2026-10-24T11:44:20.8851106Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:20.8854399Z ##[group]Clean up resources from previous jobs
+validate	UNKNOWN STEP	2026-10-24T11:44:20.8860041Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=2717b1"
+validate	UNKNOWN STEP	2026-10-24T11:44:20.9005870Z ##[command]/usr/bin/docker network prune --force --filter "label=2717b1"
+validate	UNKNOWN STEP	2026-10-24T11:44:20.9129396Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:20.9129921Z ##[group]Create local container network
+validate	UNKNOWN STEP	2026-10-24T11:44:20.9139615Z ##[command]/usr/bin/docker network create --label 2717b1 github_network_e4ad6193dfec43c89e04b33217291d2e
+validate	UNKNOWN STEP	2026-10-24T11:44:20.9625085Z b420bd8c56d1157621441e4aeedb3fbd109fc101844febcf43ea4cb55487d037
+validate	UNKNOWN STEP	2026-10-24T11:44:20.9639724Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:20.9663825Z ##[group]Starting postgres service container
+validate	UNKNOWN STEP	2026-10-24T11:44:20.9685054Z ##[command]/usr/bin/docker pull postgres:16-alpine
+validate	UNKNOWN STEP	2026-10-24T11:44:21.2951026Z 16-alpine: Pulling from library/postgres
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3659901Z 7b229517ed22: Pulling fs layer
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3660935Z 768bbab50810: Pulling fs layer
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3662555Z d982e6c592c4: Pulling fs layer
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3663517Z a735dce41235: Pulling fs layer
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3664243Z 42065dcfea93: Pulling fs layer
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3664901Z f121f7f3dec1: Pulling fs layer
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3665794Z 7ea8819886f9: Pulling fs layer
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3666656Z d3f6cab92edc: Pulling fs layer
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3667453Z 911527e7800c: Pulling fs layer
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3668171Z 22df74fd5323: Pulling fs layer
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3668665Z a735dce41235: Waiting
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3669145Z 9f477227db48: Pulling fs layer
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3669904Z 42065dcfea93: Waiting
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3670349Z f121f7f3dec1: Waiting
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3670789Z 7ea8819886f9: Waiting
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3671233Z d3f6cab92edc: Waiting
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3671966Z 911527e7800c: Waiting
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3672511Z 22df74fd5323: Waiting
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3672942Z 9f477227db48: Waiting
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3967657Z 768bbab50810: Verifying Checksum
+validate	UNKNOWN STEP	2026-10-24T11:44:21.3972256Z 768bbab50810: Download complete
+validate	UNKNOWN STEP	2026-10-24T11:44:21.4108973Z d982e6c592c4: Verifying Checksum
+validate	UNKNOWN STEP	2026-10-24T11:44:21.4112140Z d982e6c592c4: Download complete
+validate	UNKNOWN STEP	2026-10-24T11:44:21.4237344Z a735dce41235: Download complete
+validate	UNKNOWN STEP	2026-10-24T11:44:21.4361488Z 7b229517ed22: Verifying Checksum
+validate	UNKNOWN STEP	2026-10-24T11:44:21.4362737Z 7b229517ed22: Download complete
+validate	UNKNOWN STEP	2026-10-24T11:44:21.4396118Z 42065dcfea93: Verifying Checksum
+validate	UNKNOWN STEP	2026-10-24T11:44:21.4397305Z 42065dcfea93: Download complete
+validate	UNKNOWN STEP	2026-10-24T11:44:21.4646123Z 7ea8819886f9: Verifying Checksum
+validate	UNKNOWN STEP	2026-10-24T11:44:21.4647538Z 7ea8819886f9: Download complete
+validate	UNKNOWN STEP	2026-10-24T11:44:21.4657736Z d3f6cab92edc: Verifying Checksum
+validate	UNKNOWN STEP	2026-10-24T11:44:21.4658539Z d3f6cab92edc: Download complete
+validate	UNKNOWN STEP	2026-10-24T11:44:21.4927131Z 911527e7800c: Download complete
+validate	UNKNOWN STEP	2026-10-24T11:44:21.4950174Z 22df74fd5323: Download complete
+validate	UNKNOWN STEP	2026-10-24T11:44:21.5203874Z 9f477227db48: Verifying Checksum
+validate	UNKNOWN STEP	2026-10-24T11:44:21.5204785Z 9f477227db48: Download complete
+validate	UNKNOWN STEP	2026-10-24T11:44:21.5794415Z 7b229517ed22: Pull complete
+validate	UNKNOWN STEP	2026-10-24T11:44:21.6246499Z 768bbab50810: Pull complete
+validate	UNKNOWN STEP	2026-10-24T11:44:21.6708579Z d982e6c592c4: Pull complete
+validate	UNKNOWN STEP	2026-10-24T11:44:21.6851053Z a735dce41235: Pull complete
+validate	UNKNOWN STEP	2026-10-24T11:44:21.7023520Z 42065dcfea93: Pull complete
+validate	UNKNOWN STEP	2026-10-24T11:44:21.8232880Z f121f7f3dec1: Verifying Checksum
+validate	UNKNOWN STEP	2026-10-24T11:44:21.8234481Z f121f7f3dec1: Download complete
+validate	UNKNOWN STEP	2026-10-24T11:44:24.2669334Z f121f7f3dec1: Pull complete
+validate	UNKNOWN STEP	2026-10-24T11:44:24.2814719Z 7ea8819886f9: Pull complete
+validate	UNKNOWN STEP	2026-10-24T11:44:24.2924225Z d3f6cab92edc: Pull complete
+validate	UNKNOWN STEP	2026-10-24T11:44:24.3011962Z 911527e7800c: Pull complete
+validate	UNKNOWN STEP	2026-10-24T11:44:24.3119855Z 22df74fd5323: Pull complete
+validate	UNKNOWN STEP	2026-10-24T11:44:24.3204744Z 9f477227db48: Pull complete
+validate	UNKNOWN STEP	2026-10-24T11:44:24.3246056Z Digest: sha256:f4610795587492cd4fb887c2dc3de301b813278bb6f616992061141b5f15ac36
+validate	UNKNOWN STEP	2026-10-24T11:44:24.3259837Z Status: Downloaded newer image for postgres:16-alpine
+validate	UNKNOWN STEP	2026-10-24T11:44:24.3269494Z docker.io/library/postgres:16-alpine
+validate	UNKNOWN STEP	2026-10-24T11:44:24.3328900Z ##[command]/usr/bin/docker create --name c5b461f8507a4b0fa878a139ef339ee1_postgres16alpine_2e7efc --label 2717b1 --network github_network_e4ad6193dfec43c89e04b33217291d2e --network-alias postgres -p 5432:5432 --health-cmd "pg_isready -U chat -d chat_test" --health-interval 5s --health-timeout 5s --health-retries 10 -e "POSTGRES_USER=chat" -e "POSTGRES_PASSWORD=chat" -e "POSTGRES_DB=chat_test" -e GITHUB_ACTIONS=true -e CI=true postgres:16-alpine
+validate	UNKNOWN STEP	2026-10-24T11:44:24.3587877Z 60477e4c5f6fda1fd551bb30de68c82868add7a042a11b05a556b5f9bbbda3df
+validate	UNKNOWN STEP	2026-10-24T11:44:24.3610097Z ##[command]/usr/bin/docker start 60477e4c5f6fda1fd551bb30de68c82868add7a042a11b05a556b5f9bbbda3df
+validate	UNKNOWN STEP	2026-10-24T11:44:24.6678222Z 60477e4c5f6fda1fd551bb30de68c82868add7a042a11b05a556b5f9bbbda3df
+validate	UNKNOWN STEP	2026-10-24T11:44:24.6713047Z ##[command]/usr/bin/docker ps --all --filter id=60477e4c5f6fda1fd551bb30de68c82868add7a042a11b05a556b5f9bbbda3df --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+validate	UNKNOWN STEP	2026-10-24T11:44:24.6843220Z 60477e4c5f6fda1fd551bb30de68c82868add7a042a11b05a556b5f9bbbda3df Up Less than a second (health: starting)
+validate	UNKNOWN STEP	2026-10-24T11:44:24.6862485Z ##[command]/usr/bin/docker port 60477e4c5f6fda1fd551bb30de68c82868add7a042a11b05a556b5f9bbbda3df
+validate	UNKNOWN STEP	2026-10-24T11:44:24.6989605Z 5432/tcp -> 0.0.0.0:5432
+validate	UNKNOWN STEP	2026-10-24T11:44:24.6990552Z 5432/tcp -> [::]:5432
+validate	UNKNOWN STEP	2026-10-24T11:44:24.7041107Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:24.7049970Z ##[group]Waiting for all services to be ready
+validate	UNKNOWN STEP	2026-10-24T11:44:24.7063923Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 60477e4c5f6fda1fd551bb30de68c82868add7a042a11b05a556b5f9bbbda3df
+validate	UNKNOWN STEP	2026-10-24T11:44:24.7203623Z starting
+validate	UNKNOWN STEP	2026-10-24T11:44:24.7229624Z postgres service is starting, waiting 2 seconds before checking again.
+validate	UNKNOWN STEP	2026-10-24T11:44:26.7229296Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 60477e4c5f6fda1fd551bb30de68c82868add7a042a11b05a556b5f9bbbda3df
+validate	UNKNOWN STEP	2026-10-24T11:44:26.7353902Z starting
+validate	UNKNOWN STEP	2026-10-24T11:44:26.7366734Z postgres service is starting, waiting 4 seconds before checking again.
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9235934Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 60477e4c5f6fda1fd551bb30de68c82868add7a042a11b05a556b5f9bbbda3df
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9359781Z healthy
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9375287Z postgres service is healthy.
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9376056Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9734042Z ##[group]Run actions/checkout@v4
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9734623Z with:
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9734848Z   persist-credentials: false
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9735143Z   repository: unjica/Live-Chat-Support-Demo
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9737712Z   token: ***
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9737919Z   ssh-strict: true
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9738128Z   ssh-user: git
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9738320Z   clean: true
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9738531Z   sparse-checkout-cone-mode: true
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9738785Z   fetch-depth: 1
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9738980Z   fetch-tags: false
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9739185Z   show-progress: true
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9739390Z   lfs: false
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9739572Z   submodules: false
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9739775Z   set-safe-directory: true
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9740018Z   allow-unsafe-pr-checkout: false
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9740586Z env:
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9740981Z   DATABASE_URL: ***127.0.0.1:5432/chat_test
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9741393Z   OPERATOR_SECRET: ci-only-operator-secret-at-least-32-characters
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9742073Z   NEXT_PUBLIC_API_URL: http://127.0.0.1:43101
+validate	UNKNOWN STEP	2026-10-24T11:44:30.9742373Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:31.0727305Z Syncing repository: unjica/Live-Chat-Support-Demo
+validate	UNKNOWN STEP	2026-10-24T11:44:31.0729160Z ##[group]Getting Git version info
+validate	UNKNOWN STEP	2026-10-24T11:44:31.0729676Z Working directory is 'CI_HOME/work/Live-Chat-Support-Demo/Live-Chat-Support-Demo'
+validate	UNKNOWN STEP	2026-10-24T11:44:31.0730406Z [command]/usr/bin/git version
+validate	UNKNOWN STEP	2026-10-24T11:44:31.0803429Z git version 2.55.0
+validate	UNKNOWN STEP	2026-10-24T11:44:31.0825646Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:31.0840145Z Temporarily overriding HOME='CI_HOME/work/_temp/a62ef3ed-ecc3-408e-aa47-7469dd6ace18' before making global git config changes
+validate	UNKNOWN STEP	2026-10-24T11:44:31.0841483Z Adding repository directory to the temporary git global config as a safe directory
+validate	UNKNOWN STEP	2026-10-24T11:44:31.0846212Z [command]/usr/bin/git config --global --add safe.directory CI_HOME/work/Live-Chat-Support-Demo/Live-Chat-Support-Demo
+validate	UNKNOWN STEP	2026-10-24T11:44:31.0897789Z Deleting the contents of 'CI_HOME/work/Live-Chat-Support-Demo/Live-Chat-Support-Demo'
+validate	UNKNOWN STEP	2026-10-24T11:44:31.0901967Z ##[group]Initializing the repository
+validate	UNKNOWN STEP	2026-10-24T11:44:31.0906278Z [command]/usr/bin/git init CI_HOME/work/Live-Chat-Support-Demo/Live-Chat-Support-Demo
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1016295Z hint: Using 'master' as the name for the initial branch. This default branch name
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1017301Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1018095Z hint: to use in all of your new repositories, which will suppress this warning,
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1018530Z hint: call:
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1018732Z hint:
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1019066Z hint: 	git config --global init.defaultBranch <name>
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1019579Z hint:
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1020103Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1020969Z hint: 'development'. The just-created branch can be renamed via this command:
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1021839Z hint:
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1022209Z hint: 	git branch -m <name>
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1022605Z hint:
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1023202Z hint: Disable this message with "git config set advice.defaultBranchName false"
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1024070Z Initialized empty Git repository in CI_HOME/work/Live-Chat-Support-Demo/Live-Chat-Support-Demo/.git/
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1030398Z [command]/usr/bin/git remote add origin https://github.com/unjica/Live-Chat-Support-Demo
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1075921Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1076348Z ##[group]Disabling automatic garbage collection
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1079739Z [command]/usr/bin/git config --local gc.auto 0
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1108561Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1108964Z ##[group]Setting up auth
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1115861Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1145473Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1475868Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1505895Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1721115Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1750642Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+validate	UNKNOWN STEP	2026-10-24T11:44:31.1966884Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: [REDACTED_AUTHORIZATION]
+validate	UNKNOWN STEP	2026-10-24T11:44:31.2003406Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:31.2003866Z ##[group]Fetching the repository
+validate	UNKNOWN STEP	2026-10-24T11:44:31.2012338Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +111403902bd7d1c344358fc5fcd4968c0ad6e3ab:refs/remotes/origin/main
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4001758Z From https://github.com/unjica/Live-Chat-Support-Demo
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4002853Z  * [new ref]         111403902bd7d1c344358fc5fcd4968c0ad6e3ab -> origin/main
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4007348Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4008093Z ##[group]Determining the checkout info
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4010915Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4016953Z [command]/usr/bin/git sparse-checkout disable
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4062684Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4088713Z ##[group]Checking out the ref
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4093093Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4225715Z Switched to a new branch 'main'
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4231106Z branch 'main' set up to track 'origin/main'.
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4236448Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4274694Z [command]/usr/bin/git log -1 --format=%H
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4297137Z 111403902bd7d1c344358fc5fcd4968c0ad6e3ab
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4306873Z ##[group]Removing auth
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4311224Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4339970Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4573060Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4600009Z http.https://github.com/.extraheader
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4608421Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4640312Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4874260Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+validate	UNKNOWN STEP	2026-10-24T11:44:31.4907014Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+validate	UNKNOWN STEP	2026-10-24T11:44:31.5136134Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:31.5372433Z ##[group]Run actions/setup-node@v4
+validate	UNKNOWN STEP	2026-10-24T11:44:31.5372751Z with:
+validate	UNKNOWN STEP	2026-10-24T11:44:31.5372942Z   node-version: 22
+validate	UNKNOWN STEP	2026-10-24T11:44:31.5373151Z   cache: npm
+validate	UNKNOWN STEP	2026-10-24T11:44:31.5373348Z   always-auth: false
+validate	UNKNOWN STEP	2026-10-24T11:44:31.5373567Z   check-latest: false
+validate	UNKNOWN STEP	2026-10-24T11:44:31.5375978Z   token: ***
+validate	UNKNOWN STEP	2026-10-24T11:44:31.5376173Z env:
+validate	UNKNOWN STEP	2026-10-24T11:44:31.5376486Z   DATABASE_URL: ***127.0.0.1:5432/chat_test
+validate	UNKNOWN STEP	2026-10-24T11:44:31.5376863Z   OPERATOR_SECRET: ci-only-operator-secret-at-least-32-characters
+validate	UNKNOWN STEP	2026-10-24T11:44:31.5377266Z   NEXT_PUBLIC_API_URL: http://127.0.0.1:43101
+validate	UNKNOWN STEP	2026-10-24T11:44:31.5377549Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:31.6762385Z Found in cache @ /opt/hostedtoolcache/node/22.23.3/x64
+validate	UNKNOWN STEP	2026-10-24T11:44:31.6765690Z (node:2757) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+validate	UNKNOWN STEP	2026-10-24T11:44:31.6766467Z (Use `node --trace-deprecation ...` to show where the warning was created)
+validate	UNKNOWN STEP	2026-10-24T11:44:31.6769051Z ##[group]Environment details
+validate	UNKNOWN STEP	2026-10-24T11:44:33.9281145Z node: v22.23.3
+validate	UNKNOWN STEP	2026-10-24T11:44:33.9281936Z npm: 10.9.9
+validate	UNKNOWN STEP	2026-10-24T11:44:33.9282440Z yarn: 1.22.22
+validate	UNKNOWN STEP	2026-10-24T11:44:33.9283606Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:33.9322665Z [command]/opt/hostedtoolcache/node/22.23.3/x64/bin/npm config get cache
+validate	UNKNOWN STEP	2026-10-24T11:44:34.2013542Z CI_HOME/.npm
+validate	UNKNOWN STEP	2026-10-24T11:44:34.2763866Z Cache hit for: node-cache-Linux-x64-npm-ecfec2ab5dd9dc0fb9f0e5f1fea0be66b476e2e60888035d2ba11c9ab1956f4c
+validate	UNKNOWN STEP	2026-10-24T11:44:34.2869644Z (node:2757) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+validate	UNKNOWN STEP	2026-10-24T11:44:35.2422770Z Received 192479890 of 192479890 (100.0%), 197.2 MBs/sec
+validate	UNKNOWN STEP	2026-10-24T11:44:35.2424697Z Cache Size: ~184 MB (192479890 B)
+validate	UNKNOWN STEP	2026-10-24T11:44:35.2458520Z [command]/usr/bin/tar -xf CI_HOME/work/_temp/f735c65e-02cc-4972-8f4d-5bc4cd3270d3/cache.tzst -P -C CI_HOME/work/Live-Chat-Support-Demo/Live-Chat-Support-Demo --use-compress-program unzstd
+validate	UNKNOWN STEP	2026-10-24T11:44:35.6877603Z Cache restored successfully
+validate	UNKNOWN STEP	2026-10-24T11:44:35.6968375Z Cache restored from key: node-cache-Linux-x64-npm-ecfec2ab5dd9dc0fb9f0e5f1fea0be66b476e2e60888035d2ba11c9ab1956f4c
+validate	UNKNOWN STEP	2026-10-24T11:44:35.7203188Z ##[group]Run npm ci
+validate	UNKNOWN STEP	2026-10-24T11:44:35.7203482Z ^[[36;1mnpm ci^[[0m
+validate	UNKNOWN STEP	2026-10-24T11:44:35.7450759Z shell: /usr/bin/bash -e {0}
+validate	UNKNOWN STEP	2026-10-24T11:44:35.7451056Z env:
+validate	UNKNOWN STEP	2026-10-24T11:44:35.7451894Z   DATABASE_URL: ***127.0.0.1:5432/chat_test
+validate	UNKNOWN STEP	2026-10-24T11:44:35.7452573Z   OPERATOR_SECRET: ci-only-operator-secret-at-least-32-characters
+validate	UNKNOWN STEP	2026-10-24T11:44:35.7453271Z   NEXT_PUBLIC_API_URL: http://127.0.0.1:43101
+validate	UNKNOWN STEP	2026-10-24T11:44:35.7453682Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:40.8575370Z npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+validate	UNKNOWN STEP	2026-10-24T11:44:41.0809278Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+validate	UNKNOWN STEP	2026-10-24T11:44:41.0813151Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+validate	UNKNOWN STEP	2026-10-24T11:44:41.0816905Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+validate	UNKNOWN STEP	2026-10-24T11:44:41.0826366Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+validate	UNKNOWN STEP	2026-10-24T11:44:42.8566682Z npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+validate	UNKNOWN STEP	2026-10-24T11:44:45.0985100Z npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+validate	UNKNOWN STEP	2026-10-24T11:44:52.6915920Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:52.6916728Z added 783 packages, and audited 786 packages in 17s
+validate	UNKNOWN STEP	2026-10-24T11:44:52.6917193Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:52.6917543Z 216 packages are looking for funding
+validate	UNKNOWN STEP	2026-10-24T11:44:52.6918121Z   run `npm fund` for details
+validate	UNKNOWN STEP	2026-10-24T11:44:52.8233090Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:52.8234590Z 8 vulnerabilities (3 moderate, 5 high)
+validate	UNKNOWN STEP	2026-10-24T11:44:52.8235051Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:52.8235532Z To address issues that do not require attention, run:
+validate	UNKNOWN STEP	2026-10-24T11:44:52.8236200Z   npm audit fix
+validate	UNKNOWN STEP	2026-10-24T11:44:52.8236447Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:52.8236912Z To address all issues (including breaking changes), run:
+validate	UNKNOWN STEP	2026-10-24T11:44:52.8237614Z   npm audit fix --force
+validate	UNKNOWN STEP	2026-10-24T11:44:52.8237895Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:52.8238149Z Run `npm audit` for details.
+validate	UNKNOWN STEP	2026-10-24T11:44:52.9306528Z ##[group]Run npm run prisma:generate -w backend
+validate	UNKNOWN STEP	2026-10-24T11:44:52.9306944Z ^[[36;1mnpm run prisma:generate -w backend^[[0m
+validate	UNKNOWN STEP	2026-10-24T11:44:52.9368648Z shell: /usr/bin/bash -e {0}
+validate	UNKNOWN STEP	2026-10-24T11:44:52.9368917Z env:
+validate	UNKNOWN STEP	2026-10-24T11:44:52.9369383Z   DATABASE_URL: ***127.0.0.1:5432/chat_test
+validate	UNKNOWN STEP	2026-10-24T11:44:52.9369800Z   OPERATOR_SECRET: ci-only-operator-secret-at-least-32-characters
+validate	UNKNOWN STEP	2026-10-24T11:44:52.9370243Z   NEXT_PUBLIC_API_URL: http://127.0.0.1:43101
+validate	UNKNOWN STEP	2026-10-24T11:44:52.9370557Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:53.0575166Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:53.0575932Z > live-chat-support-demo-backend@2.0.0 prisma:generate
+validate	UNKNOWN STEP	2026-10-24T11:44:53.0576429Z > prisma generate
+validate	UNKNOWN STEP	2026-10-24T11:44:53.0576582Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:53.8701006Z Prisma schema loaded from prisma/schema.prisma
+validate	UNKNOWN STEP	2026-10-24T11:44:54.0066382Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:54.0068034Z ✔ Generated Prisma Client (v6.19.3) to ./../node_modules/@prisma/client in 54ms
+validate	UNKNOWN STEP	2026-10-24T11:44:54.0068703Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:54.0069453Z Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+validate	UNKNOWN STEP	2026-10-24T11:44:54.0070087Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:54.0071024Z Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+validate	UNKNOWN STEP	2026-10-24T11:44:54.0071924Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:54.0357387Z ##[group]Run npm run db:migrate -w backend
+validate	UNKNOWN STEP	2026-10-24T11:44:54.0357759Z ^[[36;1mnpm run db:migrate -w backend^[[0m
+validate	UNKNOWN STEP	2026-10-24T11:44:54.0418433Z shell: /usr/bin/bash -e {0}
+validate	UNKNOWN STEP	2026-10-24T11:44:54.0418682Z env:
+validate	UNKNOWN STEP	2026-10-24T11:44:54.0419163Z   DATABASE_URL: ***127.0.0.1:5432/chat_test
+validate	UNKNOWN STEP	2026-10-24T11:44:54.0419584Z   OPERATOR_SECRET: ci-only-operator-secret-at-least-32-characters
+validate	UNKNOWN STEP	2026-10-24T11:44:54.0420010Z   NEXT_PUBLIC_API_URL: http://127.0.0.1:43101
+validate	UNKNOWN STEP	2026-10-24T11:44:54.0420320Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:54.1583240Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:54.1583827Z > live-chat-support-demo-backend@2.0.0 db:migrate
+validate	UNKNOWN STEP	2026-10-24T11:44:54.1584482Z > prisma migrate deploy
+validate	UNKNOWN STEP	2026-10-24T11:44:54.1584689Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:55.0126860Z Prisma schema loaded from prisma/schema.prisma
+validate	UNKNOWN STEP	2026-10-24T11:44:55.0145738Z Datasource "db": PostgreSQL database "chat_test", schema "public" at "127.0.0.1:5432"
+validate	UNKNOWN STEP	2026-10-24T11:44:55.0779604Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:55.0780297Z 1 migration found in prisma/migrations
+validate	UNKNOWN STEP	2026-10-24T11:44:55.0780919Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:55.1873560Z Applying migration `202610230001_init`
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2077402Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2108919Z ┌─────────────────────────────────────────────────────────┐
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2110007Z │  Update available 6.19.3 -> 8.0.0-rc.27                 │
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2111350Z │                                                         │
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2112461Z │  This is a major update - please follow the guide at    │
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2113403Z │  https://pris.ly/d/major-version-upgrade                │
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2114235Z │                                                         │
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2114771Z │  Run the following to update                            │
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2115326Z │    npm i --save-dev prisma@latest                       │
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2115859Z │    npm i @prisma/client@latest                          │
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2116394Z └─────────────────────────────────────────────────────────┘
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2116885Z The following migration(s) have been applied:
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2117138Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2117244Z migrations/
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2117512Z   └─ 202610230001_init/
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2117802Z     └─ migration.sql
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2118037Z       
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2118376Z All migrations have been successfully applied.
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2387640Z ##[group]Run npm run lint
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2388157Z ^[[36;1mnpm run lint^[[0m
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2480521Z shell: /usr/bin/bash -e {0}
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2480941Z env:
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2482024Z   DATABASE_URL: ***127.0.0.1:5432/chat_test
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2482748Z   OPERATOR_SECRET: ci-only-operator-secret-at-least-32-characters
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2483484Z   NEXT_PUBLIC_API_URL: http://127.0.0.1:43101
+validate	UNKNOWN STEP	2026-10-24T11:44:55.2484011Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:55.3481929Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:55.3483544Z > live-chat-support-demo-monorepo@2.0.0 lint
+validate	UNKNOWN STEP	2026-10-24T11:44:55.3484285Z > npm run lint --workspaces
+validate	UNKNOWN STEP	2026-10-24T11:44:55.3484500Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:55.4638680Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:55.4639489Z > live-chat-support-demo-frontend@2.0.0 lint
+validate	UNKNOWN STEP	2026-10-24T11:44:55.4640253Z > eslint .
+validate	UNKNOWN STEP	2026-10-24T11:44:55.4640613Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:57.5935848Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:57.5936696Z > live-chat-support-demo-backend@2.0.0 lint
+validate	UNKNOWN STEP	2026-10-24T11:44:57.5937358Z > eslint src test
+validate	UNKNOWN STEP	2026-10-24T11:44:57.5937674Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:58.3662413Z ##[group]Run npm run typecheck
+validate	UNKNOWN STEP	2026-10-24T11:44:58.3662760Z ^[[36;1mnpm run typecheck^[[0m
+validate	UNKNOWN STEP	2026-10-24T11:44:58.3722270Z shell: /usr/bin/bash -e {0}
+validate	UNKNOWN STEP	2026-10-24T11:44:58.3722547Z env:
+validate	UNKNOWN STEP	2026-10-24T11:44:58.3723156Z   DATABASE_URL: ***127.0.0.1:5432/chat_test
+validate	UNKNOWN STEP	2026-10-24T11:44:58.3723596Z   OPERATOR_SECRET: ci-only-operator-secret-at-least-32-characters
+validate	UNKNOWN STEP	2026-10-24T11:44:58.3724053Z   NEXT_PUBLIC_API_URL: http://127.0.0.1:43101
+validate	UNKNOWN STEP	2026-10-24T11:44:58.3724364Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:44:58.4728214Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:58.4729001Z > live-chat-support-demo-monorepo@2.0.0 typecheck
+validate	UNKNOWN STEP	2026-10-24T11:44:58.4729615Z > npm run typecheck --workspaces
+validate	UNKNOWN STEP	2026-10-24T11:44:58.4729862Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:58.5827920Z 
+validate	UNKNOWN STEP	2026-10-24T11:44:58.5828703Z > live-chat-support-demo-frontend@2.0.0 typecheck
+validate	UNKNOWN STEP	2026-10-24T11:44:58.5829239Z > tsc --noEmit
+validate	UNKNOWN STEP	2026-10-24T11:44:58.5829420Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:01.0659313Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:01.0660113Z > live-chat-support-demo-backend@2.0.0 pretypecheck
+validate	UNKNOWN STEP	2026-10-24T11:45:01.0660945Z > prisma generate
+validate	UNKNOWN STEP	2026-10-24T11:45:01.0661192Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:01.8722131Z Prisma schema loaded from prisma/schema.prisma
+validate	UNKNOWN STEP	2026-10-24T11:45:01.9996527Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:01.9998214Z ✔ Generated Prisma Client (v6.19.3) to ./../node_modules/@prisma/client in 55ms
+validate	UNKNOWN STEP	2026-10-24T11:45:01.9999203Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:02.0000157Z Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+validate	UNKNOWN STEP	2026-10-24T11:45:02.0001059Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:02.0002144Z Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+validate	UNKNOWN STEP	2026-10-24T11:45:02.0002918Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:02.0152701Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:02.0153283Z > live-chat-support-demo-backend@2.0.0 typecheck
+validate	UNKNOWN STEP	2026-10-24T11:45:02.0154111Z > tsc --noEmit
+validate	UNKNOWN STEP	2026-10-24T11:45:02.0154324Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:03.8830326Z ##[group]Run npm run build
+validate	UNKNOWN STEP	2026-10-24T11:45:03.8830831Z ^[[36;1mnpm run build^[[0m
+validate	UNKNOWN STEP	2026-10-24T11:45:03.8915947Z shell: /usr/bin/bash -e {0}
+validate	UNKNOWN STEP	2026-10-24T11:45:03.8916395Z env:
+validate	UNKNOWN STEP	2026-10-24T11:45:03.8916835Z   DATABASE_URL: ***127.0.0.1:5432/chat_test
+validate	UNKNOWN STEP	2026-10-24T11:45:03.8917251Z   OPERATOR_SECRET: ci-only-operator-secret-at-least-32-characters
+validate	UNKNOWN STEP	2026-10-24T11:45:03.8917683Z   NEXT_PUBLIC_API_URL: http://127.0.0.1:43101
+validate	UNKNOWN STEP	2026-10-24T11:45:03.8917991Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:45:03.9911399Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:03.9912372Z > live-chat-support-demo-monorepo@2.0.0 build
+validate	UNKNOWN STEP	2026-10-24T11:45:03.9913234Z > npm run build --workspaces
+validate	UNKNOWN STEP	2026-10-24T11:45:03.9913619Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:04.1064539Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:04.1065176Z > live-chat-support-demo-frontend@2.0.0 build
+validate	UNKNOWN STEP	2026-10-24T11:45:04.1065677Z > next build
+validate	UNKNOWN STEP	2026-10-24T11:45:04.1065859Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:04.8267017Z ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+validate	UNKNOWN STEP	2026-10-24T11:45:04.8353902Z Attention: Next.js now collects completely anonymous telemetry regarding usage.
+validate	UNKNOWN STEP	2026-10-24T11:45:04.8354765Z This information is used to shape Next.js' roadmap and prioritize features.
+validate	UNKNOWN STEP	2026-10-24T11:45:04.8355868Z You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+validate	UNKNOWN STEP	2026-10-24T11:45:04.8356653Z https://nextjs.org/telemetry
+validate	UNKNOWN STEP	2026-10-24T11:45:04.8356876Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:04.9139710Z    ▲ Next.js 15.5.28
+validate	UNKNOWN STEP	2026-10-24T11:45:04.9140055Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:04.9714552Z    Creating an optimized production build ...
+validate	UNKNOWN STEP	2026-10-24T11:45:14.0329064Z  ✓ Compiled successfully in 6.8s
+validate	UNKNOWN STEP	2026-10-24T11:45:14.0368868Z    Linting and checking validity of types ...
+validate	UNKNOWN STEP	2026-10-24T11:45:17.6049653Z    Collecting page data ...
+validate	UNKNOWN STEP	2026-10-24T11:45:18.9998963Z    Generating static pages (0/6) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:19.5101390Z  ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+validate	UNKNOWN STEP	2026-10-24T11:45:19.6072166Z    Generating static pages (1/6) 
+validate	UNKNOWN STEP	2026-10-24T11:45:19.6072809Z    Generating static pages (2/6) 
+validate	UNKNOWN STEP	2026-10-24T11:45:19.6073313Z    Generating static pages (4/6) 
+validate	UNKNOWN STEP	2026-10-24T11:45:19.6073863Z  ✓ Generating static pages (6/6)
+validate	UNKNOWN STEP	2026-10-24T11:45:20.3720475Z    Finalizing page optimization ...
+validate	UNKNOWN STEP	2026-10-24T11:45:20.3721216Z    Collecting build traces ...
+validate	UNKNOWN STEP	2026-10-24T11:45:36.0208190Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:36.0235619Z Route (app)                                 Size  First Load JS
+validate	UNKNOWN STEP	2026-10-24T11:45:36.0236884Z ┌ ○ /                                     3.3 kB         110 kB
+validate	UNKNOWN STEP	2026-10-24T11:45:36.0237857Z ├ ○ /_not-found                            995 B         103 kB
+validate	UNKNOWN STEP	2026-10-24T11:45:36.0238798Z ├ ○ /admin                               2.61 kB         128 kB
+validate	UNKNOWN STEP	2026-10-24T11:45:36.0239628Z └ ○ /visitor                             2.76 kB         128 kB
+validate	UNKNOWN STEP	2026-10-24T11:45:36.0240437Z + First Load JS shared by all             102 kB
+validate	UNKNOWN STEP	2026-10-24T11:45:36.0241263Z   ├ chunks/131-445671fb2fcaaadf.js       45.7 kB
+validate	UNKNOWN STEP	2026-10-24T11:45:36.0242337Z   ├ chunks/c7879cf7-b5ab1053c1d9a2e7.js  54.2 kB
+validate	UNKNOWN STEP	2026-10-24T11:45:36.0243168Z   └ other shared chunks (total)          1.92 kB
+validate	UNKNOWN STEP	2026-10-24T11:45:36.0243562Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:36.0243574Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:36.0244022Z ○  (Static)  prerendered as static content
+validate	UNKNOWN STEP	2026-10-24T11:45:36.0246544Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:36.0842471Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:36.0843197Z > live-chat-support-demo-backend@2.0.0 prebuild
+validate	UNKNOWN STEP	2026-10-24T11:45:36.0843668Z > prisma generate
+validate	UNKNOWN STEP	2026-10-24T11:45:36.0843830Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:36.8960577Z Prisma schema loaded from prisma/schema.prisma
+validate	UNKNOWN STEP	2026-10-24T11:45:37.0234357Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:37.0235680Z ✔ Generated Prisma Client (v6.19.3) to ./../node_modules/@prisma/client in 55ms
+validate	UNKNOWN STEP	2026-10-24T11:45:37.0236321Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:37.0236876Z Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+validate	UNKNOWN STEP	2026-10-24T11:45:37.0237421Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:37.0238557Z Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+validate	UNKNOWN STEP	2026-10-24T11:45:37.0239263Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:37.0405624Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:37.0406082Z > live-chat-support-demo-backend@2.0.0 build
+validate	UNKNOWN STEP	2026-10-24T11:45:37.0406872Z > tsc -p tsconfig.json
+validate	UNKNOWN STEP	2026-10-24T11:45:37.0407122Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9519065Z ##[group]Run test -d frontend/.next/static
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9519464Z ^[[36;1mtest -d frontend/.next/static^[[0m
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9519843Z ^[[36;1m! grep -rqF "$OPERATOR_SECRET" frontend/.next/static^[[0m
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9520263Z ^[[36;1m! grep -rqF "$DATABASE_URL" frontend/.next/static^[[0m
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9520753Z ^[[36;1m! grep -rqE "postgres(ql)?://|OPERATOR_SECRET|DATABASE_URL" frontend/.next/static^[[0m
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9521315Z ^[[36;1mgrep -rqF "$NEXT_PUBLIC_API_URL" frontend/.next/static^[[0m
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9522187Z ^[[36;1m# The localhost fallback must never ship: it means NEXT_PUBLIC_API_URL was missing at build time.^[[0m
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9522777Z ^[[36;1m! grep -rqF "localhost:3001" frontend/.next/static^[[0m
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9583007Z shell: /usr/bin/bash -e {0}
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9583282Z env:
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9583752Z   DATABASE_URL: ***127.0.0.1:5432/chat_test
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9584235Z   OPERATOR_SECRET: ci-only-operator-secret-at-least-32-characters
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9584728Z   NEXT_PUBLIC_API_URL: http://127.0.0.1:43101
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9585075Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9833052Z ##[group]Run npm test
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9833315Z ^[[36;1mnpm test^[[0m
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9890723Z shell: /usr/bin/bash -e {0}
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9891025Z env:
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9891487Z   DATABASE_URL: ***127.0.0.1:5432/chat_test
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9892293Z   OPERATOR_SECRET: ci-only-operator-secret-at-least-32-characters
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9892790Z   NEXT_PUBLIC_API_URL: http://127.0.0.1:43101
+validate	UNKNOWN STEP	2026-10-24T11:45:38.9893143Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:45:39.1007329Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:39.1007859Z > live-chat-support-demo-monorepo@2.0.0 test
+validate	UNKNOWN STEP	2026-10-24T11:45:39.1008534Z > npm test -w backend
+validate	UNKNOWN STEP	2026-10-24T11:45:39.1008816Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:39.2140563Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:39.2141114Z > live-chat-support-demo-backend@2.0.0 pretest
+validate	UNKNOWN STEP	2026-10-24T11:45:39.2141904Z > prisma generate
+validate	UNKNOWN STEP	2026-10-24T11:45:39.2142104Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:40.0422340Z Prisma schema loaded from prisma/schema.prisma
+validate	UNKNOWN STEP	2026-10-24T11:45:40.1743847Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:40.1745041Z ✔ Generated Prisma Client (v6.19.3) to ./../node_modules/@prisma/client in 54ms
+validate	UNKNOWN STEP	2026-10-24T11:45:40.1745572Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:40.1746090Z Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+validate	UNKNOWN STEP	2026-10-24T11:45:40.1746597Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:40.1747041Z Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+validate	UNKNOWN STEP	2026-10-24T11:45:40.1747496Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:40.1924763Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:40.1925334Z > live-chat-support-demo-backend@2.0.0 test
+validate	UNKNOWN STEP	2026-10-24T11:45:40.1925981Z > jest --runInBand
+validate	UNKNOWN STEP	2026-10-24T11:45:40.1926218Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:46.6461229Z PASS test/chat.spec.ts (5.925 s)
+validate	UNKNOWN STEP	2026-10-24T11:45:47.8467220Z PASS test/security.spec.ts
+validate	UNKNOWN STEP	2026-10-24T11:45:47.8478894Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:47.8487580Z Test Suites: 2 passed, 2 total
+validate	UNKNOWN STEP	2026-10-24T11:45:47.8488544Z Tests:       28 passed, 28 total
+validate	UNKNOWN STEP	2026-10-24T11:45:47.8489378Z Snapshots:   0 total
+validate	UNKNOWN STEP	2026-10-24T11:45:47.8490099Z Time:        7.344 s
+validate	UNKNOWN STEP	2026-10-24T11:45:47.8490753Z Ran all test suites.
+validate	UNKNOWN STEP	2026-10-24T11:45:48.0131443Z ##[group]Run npx playwright install --with-deps chromium
+validate	UNKNOWN STEP	2026-10-24T11:45:48.0132208Z ^[[36;1mnpx playwright install --with-deps chromium^[[0m
+validate	UNKNOWN STEP	2026-10-24T11:45:48.0192218Z shell: /usr/bin/bash -e {0}
+validate	UNKNOWN STEP	2026-10-24T11:45:48.0192495Z env:
+validate	UNKNOWN STEP	2026-10-24T11:45:48.0192951Z   DATABASE_URL: ***127.0.0.1:5432/chat_test
+validate	UNKNOWN STEP	2026-10-24T11:45:48.0193398Z   OPERATOR_SECRET: ci-only-operator-secret-at-least-32-characters
+validate	UNKNOWN STEP	2026-10-24T11:45:48.0193871Z   NEXT_PUBLIC_API_URL: http://127.0.0.1:43101
+validate	UNKNOWN STEP	2026-10-24T11:45:48.0194200Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:45:48.8106916Z Installing dependencies...
+validate	UNKNOWN STEP	2026-10-24T11:45:48.8208946Z Switching to root user to install dependencies...
+validate	UNKNOWN STEP	2026-10-24T11:45:48.8993007Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+validate	UNKNOWN STEP	2026-10-24T11:45:48.9444101Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+validate	UNKNOWN STEP	2026-10-24T11:45:48.9458049Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:48.9514338Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:48.9544146Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:49.0718909Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1400 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:49.0880081Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [310 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:49.0913176Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1706 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:49.1001931Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [342 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:49.1012991Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [1805 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:49.1113145Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [411 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:49.1293665Z Get:12 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+validate	UNKNOWN STEP	2026-10-24T11:45:49.1798531Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1146 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:49.1863994Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [231 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:49.1913226Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1222 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:49.1963411Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [246 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:49.2336305Z Get:19 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [589 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:49.2400729Z Get:20 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.4 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:49.2412706Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1713 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:49.2421974Z Get:21 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [652 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:49.2529154Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [392 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:52.2052415Z Fetched 12.6 MB in 1s (10.0 MB/s)
+validate	UNKNOWN STEP	2026-10-24T11:45:53.1168052Z Reading package lists...
+validate	UNKNOWN STEP	2026-10-24T11:45:53.1402268Z Reading package lists...
+validate	UNKNOWN STEP	2026-10-24T11:45:53.3196167Z Building dependency tree...
+validate	UNKNOWN STEP	2026-10-24T11:45:53.3203640Z Reading state information...
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4563484Z libasound2t64 is already the newest version (1.2.11-1ubuntu0.3).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4564513Z libasound2t64 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4565294Z libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4566067Z libatk-bridge2.0-0t64 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4566829Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4567536Z libatk1.0-0t64 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4568200Z libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4568840Z libatspi2.0-0t64 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4569926Z libcairo2 is already the newest version (1.18.0-3build1).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4570848Z libcairo2 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4572048Z libcups2t64 is already the newest version (2.4.7-1.2ubuntu7.14).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4572674Z libcups2t64 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4573308Z libdbus-1-3 is already the newest version (1.14.10-4ubuntu4.1).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4573898Z libdbus-1-3 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4574518Z libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4575111Z libdrm2 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4575697Z libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.4).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4576264Z libgbm1 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4577225Z libnspr4 is already the newest version (2:4.35-1.1build1).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4577928Z libnspr4 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4578378Z libpango-1.0-0 is already the newest version (1.52.1+ds-1build1).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4578846Z libpango-1.0-0 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4579285Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4579884Z libx11-6 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4580266Z libxcb1 is already the newest version (1.15-1ubuntu2).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4580638Z libxcb1 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4581061Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4581487Z libxcomposite1 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4582164Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4582590Z libxdamage1 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4583226Z libxext6 is already the newest version (2:1.3.4-1build2).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4583679Z libxext6 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4584097Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4584610Z libxfixes3 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4585028Z libxkbcommon0 is already the newest version (1.6.0-1build1).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4585442Z libxkbcommon0 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4585860Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4586248Z libxrandr2 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4586756Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4587509Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4587991Z libfontconfig1 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4588448Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4588975Z libfreetype6 set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4589393Z fonts-liberation is already the newest version (1:2.1.5-3).
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4589817Z fonts-liberation set to manually installed.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4590226Z The following additional packages will be installed:
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4590679Z   gir1.2-glib-2.0 libglib2.0-bin libglib2.0-data libnss3-tools
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4591100Z   xfonts-encodings xfonts-utils xserver-common
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4591422Z Suggested packages:
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4591786Z   low-memory-monitor
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4592028Z Recommended packages:
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4592424Z   fonts-ipafont-mincho fonts-tlwg-loma xfonts-base
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4789742Z The following NEW packages will be installed:
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4790425Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4795845Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4796373Z   xfonts-utils
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4799071Z The following packages will be upgraded:
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4800899Z   gir1.2-glib-2.0 libglib2.0-0t64 libglib2.0-bin libglib2.0-data libnss3
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4804696Z   libnss3-tools xserver-common xvfb
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4963589Z 8 upgraded, 9 newly installed, 0 to remove and 91 not upgraded.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4964339Z Need to get 25.9 MB of archives.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4964800Z After this operation, 79.5 MB of additional disk space will be used.
+validate	UNKNOWN STEP	2026-10-24T11:45:53.4965318Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+validate	UNKNOWN STEP	2026-10-24T11:45:53.6092763Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:53.6509615Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libglib2.0-data all 2.80.0-6ubuntu3.10 [50.2 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:53.6665695Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libglib2.0-bin amd64 2.80.0-6ubuntu3.10 [97.9 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:53.6824297Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 gir1.2-glib-2.0 amd64 2.80.0-6ubuntu3.10 [183 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:53.6987761Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libglib2.0-0t64 amd64 2.80.0-6ubuntu3.10 [1548 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:53.7235298Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:53.7710539Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:53.7914859Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:53.8233448Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:53.8799865Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libnss3 amd64 2:3.98-1ubuntu0.3 [1445 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:53.9061084Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libnss3-tools amd64 2:3.98-1ubuntu0.3 [615 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:53.9245250Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:53.9430347Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:53.9588835Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:53.9762798Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:53.9929751Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 xserver-common all 2:21.1.12-1ubuntu1.9 [35.0 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:54.0084653Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 xvfb amd64 2:21.1.12-1ubuntu1.9 [877 kB]
+validate	UNKNOWN STEP	2026-10-24T11:45:54.2667447Z Fetched 25.9 MB in 1s (49.2 MB/s)
+validate	UNKNOWN STEP	2026-10-24T11:45:54.2896243Z Selecting previously unselected package fonts-ipafont-gothic.
+validate	UNKNOWN STEP	2026-10-24T11:45:54.3190052Z (Reading database ... 
+validate	UNKNOWN STEP	2026-10-24T11:45:54.3190602Z (Reading database ... 5%
+validate	UNKNOWN STEP	2026-10-24T11:45:54.3191034Z (Reading database ... 10%
+validate	UNKNOWN STEP	2026-10-24T11:45:54.3191469Z (Reading database ... 15%
+validate	UNKNOWN STEP	2026-10-24T11:45:54.3192714Z (Reading database ... 20%
+validate	UNKNOWN STEP	2026-10-24T11:45:54.3193498Z (Reading database ... 25%
+validate	UNKNOWN STEP	2026-10-24T11:45:54.3193946Z (Reading database ... 30%
+validate	UNKNOWN STEP	2026-10-24T11:45:54.3194345Z (Reading database ... 35%
+validate	UNKNOWN STEP	2026-10-24T11:45:54.3194734Z (Reading database ... 40%
+validate	UNKNOWN STEP	2026-10-24T11:45:54.3195120Z (Reading database ... 45%
+validate	UNKNOWN STEP	2026-10-24T11:45:54.3195632Z (Reading database ... 50%
+validate	UNKNOWN STEP	2026-10-24T11:45:54.3233678Z (Reading database ... 55%
+validate	UNKNOWN STEP	2026-10-24T11:45:54.4153977Z (Reading database ... 60%
+validate	UNKNOWN STEP	2026-10-24T11:45:54.6596562Z (Reading database ... 65%
+validate	UNKNOWN STEP	2026-10-24T11:45:54.8259053Z (Reading database ... 70%
+validate	UNKNOWN STEP	2026-10-24T11:45:55.0137258Z (Reading database ... 75%
+validate	UNKNOWN STEP	2026-10-24T11:45:55.2169818Z (Reading database ... 80%
+validate	UNKNOWN STEP	2026-10-24T11:45:55.4092656Z (Reading database ... 85%
+validate	UNKNOWN STEP	2026-10-24T11:45:55.5878263Z (Reading database ... 90%
+validate	UNKNOWN STEP	2026-10-24T11:45:55.8198958Z (Reading database ... 95%
+validate	UNKNOWN STEP	2026-10-24T11:45:55.8199800Z (Reading database ... 100%
+validate	UNKNOWN STEP	2026-10-24T11:45:55.8201624Z (Reading database ... 203540 files and directories currently installed.)
+validate	UNKNOWN STEP	2026-10-24T11:45:55.8242810Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+validate	UNKNOWN STEP	2026-10-24T11:45:55.8336079Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:56.0698636Z Preparing to unpack .../01-libglib2.0-data_2.80.0-6ubuntu3.10_all.deb ...
+validate	UNKNOWN STEP	2026-10-24T11:45:56.0718550Z Unpacking libglib2.0-data (2.80.0-6ubuntu3.10) over (2.80.0-6ubuntu3.9) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:56.1117419Z Preparing to unpack .../02-libglib2.0-bin_2.80.0-6ubuntu3.10_amd64.deb ...
+validate	UNKNOWN STEP	2026-10-24T11:45:56.1138249Z Unpacking libglib2.0-bin (2.80.0-6ubuntu3.10) over (2.80.0-6ubuntu3.9) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:56.1695696Z Preparing to unpack .../03-gir1.2-glib-2.0_2.80.0-6ubuntu3.10_amd64.deb ...
+validate	UNKNOWN STEP	2026-10-24T11:45:56.1715305Z Unpacking gir1.2-glib-2.0:amd64 (2.80.0-6ubuntu3.10) over (2.80.0-6ubuntu3.9) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:56.2148874Z Preparing to unpack .../04-libglib2.0-0t64_2.80.0-6ubuntu3.10_amd64.deb ...
+validate	UNKNOWN STEP	2026-10-24T11:45:56.2259039Z Unpacking libglib2.0-0t64:amd64 (2.80.0-6ubuntu3.10) over (2.80.0-6ubuntu3.9) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:56.2739913Z Selecting previously unselected package fonts-freefont-ttf.
+validate	UNKNOWN STEP	2026-10-24T11:45:56.2871294Z Preparing to unpack .../05-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+validate	UNKNOWN STEP	2026-10-24T11:45:56.2879052Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:56.3643843Z Selecting previously unselected package fonts-tlwg-loma-otf.
+validate	UNKNOWN STEP	2026-10-24T11:45:56.3773755Z Preparing to unpack .../06-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+validate	UNKNOWN STEP	2026-10-24T11:45:56.3779462Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:56.3975811Z Selecting previously unselected package fonts-unifont.
+validate	UNKNOWN STEP	2026-10-24T11:45:56.4138187Z Preparing to unpack .../07-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+validate	UNKNOWN STEP	2026-10-24T11:45:56.4144762Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:56.5182047Z Selecting previously unselected package fonts-wqy-zenhei.
+validate	UNKNOWN STEP	2026-10-24T11:45:56.5310348Z Preparing to unpack .../08-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+validate	UNKNOWN STEP	2026-10-24T11:45:56.5410146Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.0107554Z Preparing to unpack .../09-libnss3_2%3a3.98-1ubuntu0.3_amd64.deb ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.0134792Z Unpacking libnss3:amd64 (2:3.98-1ubuntu0.3) over (2:3.98-1ubuntu0.2) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.0700622Z Preparing to unpack .../10-libnss3-tools_2%3a3.98-1ubuntu0.3_amd64.deb ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.0719376Z Unpacking libnss3-tools (2:3.98-1ubuntu0.3) over (2:3.98-1ubuntu0.2) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.1148166Z Selecting previously unselected package xfonts-encodings.
+validate	UNKNOWN STEP	2026-10-24T11:45:57.1280426Z Preparing to unpack .../11-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.1287737Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.1560279Z Selecting previously unselected package xfonts-utils.
+validate	UNKNOWN STEP	2026-10-24T11:45:57.1687331Z Preparing to unpack .../12-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.1694519Z Unpacking xfonts-utils (1:7.7+6build3) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.2151117Z Selecting previously unselected package xfonts-cyrillic.
+validate	UNKNOWN STEP	2026-10-24T11:45:57.2277846Z Preparing to unpack .../13-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.2285743Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.2607767Z Selecting previously unselected package xfonts-scalable.
+validate	UNKNOWN STEP	2026-10-24T11:45:57.2734002Z Preparing to unpack .../14-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.2740738Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.3077109Z Preparing to unpack .../15-xserver-common_2%3a21.1.12-1ubuntu1.9_all.deb ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.3096378Z Unpacking xserver-common (2:21.1.12-1ubuntu1.9) over (2:21.1.12-1ubuntu1.8) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.3427864Z Preparing to unpack .../16-xvfb_2%3a21.1.12-1ubuntu1.9_amd64.deb ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.3450874Z Unpacking xvfb (2:21.1.12-1ubuntu1.9) over (2:21.1.12-1ubuntu1.8) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.3980754Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.4097715Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.4115806Z Setting up libnss3:amd64 (2:3.98-1ubuntu0.3) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.4133711Z Setting up libglib2.0-0t64:amd64 (2.80.0-6ubuntu3.10) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.4336689Z Setting up libglib2.0-data (2.80.0-6ubuntu3.10) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.4353897Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.4370580Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.4390989Z Setting up gir1.2-glib-2.0:amd64 (2.80.0-6ubuntu3.10) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.4409759Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.4474503Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+validate	UNKNOWN STEP	2026-10-24T11:45:57.4488698Z Setting up xserver-common (2:21.1.12-1ubuntu1.9) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.4505229Z Setting up libnss3-tools (2:3.98-1ubuntu0.3) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.4521903Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.4555641Z Setting up xvfb (2:21.1.12-1ubuntu1.9) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.4576801Z Setting up libglib2.0-bin (2.80.0-6ubuntu3.10) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.4595053Z Setting up xfonts-utils (1:7.7+6build3) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.4633764Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.5193768Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.5500021Z Processing triggers for libc-bin (2.39-0ubuntu8.9) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.6115165Z Processing triggers for man-db (2.12.0-4build2) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:57.6137726Z Not building database; man-db/auto-update is not 'true'.
+validate	UNKNOWN STEP	2026-10-24T11:45:57.6150264Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+validate	UNKNOWN STEP	2026-10-24T11:45:58.3230045Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:58.3230878Z Running kernel seems to be up-to-date.
+validate	UNKNOWN STEP	2026-10-24T11:45:58.3231317Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:58.3231522Z Restarting services...
+validate	UNKNOWN STEP	2026-10-24T11:45:58.3675202Z  systemctl restart packagekit.service php8.3-fpm.service polkit.service udisks2.service
+validate	UNKNOWN STEP	2026-10-24T11:45:58.4950956Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:58.4952087Z Service restarts being deferred:
+validate	UNKNOWN STEP	2026-10-24T11:45:58.4952720Z  systemctl restart ModemManager.service
+validate	UNKNOWN STEP	2026-10-24T11:45:58.4973011Z  systemctl restart networkd-dispatcher.service
+validate	UNKNOWN STEP	2026-10-24T11:45:58.4973615Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:58.4974299Z No containers need to be restarted.
+validate	UNKNOWN STEP	2026-10-24T11:45:58.4974657Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:58.4975005Z No user sessions are running outdated binaries.
+validate	UNKNOWN STEP	2026-10-24T11:45:58.4975409Z 
+validate	UNKNOWN STEP	2026-10-24T11:45:58.4975965Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+validate	UNKNOWN STEP	2026-10-24T11:45:59.3618742Z Downloading Chrome for Testing 156.0.8078.4 (playwright chromium v1248) from https://cdn.playwright.dev/builds/cft/156.0.8078.4/linux64/chrome-linux64.zip
+validate	UNKNOWN STEP	2026-10-24T11:45:59.7540187Z |                                                                                |   0% of 191.1 MiB
+validate	UNKNOWN STEP	2026-10-24T11:45:59.9488858Z |■■■■■■■■                                                                        |  10% of 191.1 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:00.0496203Z |■■■■■■■■■■■■■■■■                                                                |  20% of 191.1 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:00.1262506Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 191.1 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:00.2053109Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 191.1 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:00.2759752Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 191.1 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:00.3477569Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 191.1 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:00.4154138Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 191.1 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:00.4751389Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 191.1 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:00.5420717Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 191.1 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:00.6150779Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 191.1 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:03.3982356Z Chrome for Testing 156.0.8078.4 (playwright chromium v1248) downloaded to CI_HOME/.cache/ms-playwright/chromium-1248
+validate	UNKNOWN STEP	2026-10-24T11:46:03.3985508Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+validate	UNKNOWN STEP	2026-10-24T11:46:03.7457383Z |                                                                                |   0% of 2.2 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:03.7507796Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:03.7529240Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:03.7553143Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:03.7565238Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:03.7580101Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:03.7597950Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:03.7611851Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:03.7628365Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:03.7642474Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:03.7655376Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:03.8262764Z FFmpeg (playwright ffmpeg v1013) downloaded to CI_HOME/.cache/ms-playwright/ffmpeg-1013
+validate	UNKNOWN STEP	2026-10-24T11:46:03.8266030Z Downloading Chrome Headless Shell 156.0.8078.4 (playwright chromium-headless-shell v1248) from https://cdn.playwright.dev/builds/cft/156.0.8078.4/linux64/chrome-headless-shell-linux64.zip
+validate	UNKNOWN STEP	2026-10-24T11:46:04.2050372Z |                                                                                |   0% of 120 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:04.5645128Z |■■■■■■■■                                                                        |  10% of 120 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:04.6522775Z |■■■■■■■■■■■■■■■■                                                                |  20% of 120 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:04.7148128Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 120 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:04.7613618Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 120 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:04.8042780Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 120 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:04.8480980Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 120 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:04.8918472Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 120 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:04.9342583Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 120 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:04.9769555Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 120 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:05.0163512Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 120 MiB
+validate	UNKNOWN STEP	2026-10-24T11:46:07.0267334Z Chrome Headless Shell 156.0.8078.4 (playwright chromium-headless-shell v1248) downloaded to CI_HOME/.cache/ms-playwright/chromium_headless_shell-1248
+validate	UNKNOWN STEP	2026-10-24T11:46:07.0568147Z ##[group]Run npm run test:e2e
+validate	UNKNOWN STEP	2026-10-24T11:46:07.0568485Z ^[[36;1mnpm run test:e2e^[[0m
+validate	UNKNOWN STEP	2026-10-24T11:46:07.0630218Z shell: /usr/bin/bash -e {0}
+validate	UNKNOWN STEP	2026-10-24T11:46:07.0630518Z env:
+validate	UNKNOWN STEP	2026-10-24T11:46:07.0631017Z   DATABASE_URL: ***127.0.0.1:5432/chat_test
+validate	UNKNOWN STEP	2026-10-24T11:46:07.0631493Z   OPERATOR_SECRET: ci-only-operator-secret-at-least-32-characters
+validate	UNKNOWN STEP	2026-10-24T11:46:07.0632343Z   NEXT_PUBLIC_API_URL: http://127.0.0.1:43101
+validate	UNKNOWN STEP	2026-10-24T11:46:07.0632692Z ##[endgroup]
+validate	UNKNOWN STEP	2026-10-24T11:46:07.1600436Z 
+validate	UNKNOWN STEP	2026-10-24T11:46:07.1601145Z > live-chat-support-demo-monorepo@2.0.0 test:e2e
+validate	UNKNOWN STEP	2026-10-24T11:46:07.1602107Z > playwright test
+validate	UNKNOWN STEP	2026-10-24T11:46:07.1602318Z 
+validate	UNKNOWN STEP	2026-10-24T11:46:09.3537052Z [WebServer]  ⚠ "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+validate	UNKNOWN STEP	2026-10-24T11:46:09.6276103Z 
+validate	UNKNOWN STEP	2026-10-24T11:46:09.6276809Z Running 2 tests using 1 worker
+validate	UNKNOWN STEP	2026-10-24T11:46:14.1319292Z ··
+validate	UNKNOWN STEP	2026-10-24T11:46:14.1323255Z   2 passed (6.4s)
+validate	UNKNOWN STEP	2026-10-24T11:46:14.1603913Z Post job cleanup.
+validate	UNKNOWN STEP	2026-10-24T11:46:14.2791757Z (node:4789) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+validate	UNKNOWN STEP	2026-10-24T11:46:14.2793685Z (Use `node --trace-deprecation ...` to show where the warning was created)
+validate	UNKNOWN STEP	2026-10-24T11:46:14.2796489Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-ecfec2ab5dd9dc0fb9f0e5f1fea0be66b476e2e60888035d2ba11c9ab1956f4c, not saving cache.
+validate	UNKNOWN STEP	2026-10-24T11:46:14.2946062Z Post job cleanup.
+validate	UNKNOWN STEP	2026-10-24T11:46:14.3791128Z [command]/usr/bin/git version
+validate	UNKNOWN STEP	2026-10-24T11:46:14.3828165Z git version 2.55.0
+validate	UNKNOWN STEP	2026-10-24T11:46:14.3868843Z Temporarily overriding HOME='CI_HOME/work/_temp/71f2e075-881c-4125-a7b9-adff45232619' before making global git config changes
+validate	UNKNOWN STEP	2026-10-24T11:46:14.3870820Z Adding repository directory to the temporary git global config as a safe directory
+validate	UNKNOWN STEP	2026-10-24T11:46:14.3875954Z [command]/usr/bin/git config --global --add safe.directory CI_HOME/work/Live-Chat-Support-Demo/Live-Chat-Support-Demo
+validate	UNKNOWN STEP	2026-10-24T11:46:14.3911055Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+validate	UNKNOWN STEP	2026-10-24T11:46:14.3944439Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4165352Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4197058Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4412031Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4440823Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4770069Z Print service container logs: c5b461f8507a4b0fa878a139ef339ee1_postgres16alpine_2e7efc
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4775522Z ##[command]/usr/bin/docker logs --details 60477e4c5f6fda1fd551bb30de68c82868add7a042a11b05a556b5f9bbbda3df
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4898854Z  The files belonging to this database system will be owned by user "postgres".
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4901694Z  sh: locale: not found
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4902360Z  This user must also own the server process.
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4903256Z  2026-10-24 11:44:25.100 UTC [35] WARNING:  no usable system locales were found
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4903957Z  initdb: warning: enabling "trust" authentication for local connections
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4905225Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4906790Z  2026-10-24 11:44:25.915 UTC [1] LOG:  starting PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4907547Z  2026-10-24 11:44:25.915 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4908094Z  2026-10-24 11:44:25.915 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4908700Z  2026-10-24 11:44:25.916 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4909344Z  2026-10-24 11:44:25.919 UTC [57] LOG:  database system was shut down at 2026-10-24 11:44:25 UTC
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4909926Z  2026-10-24 11:44:25.923 UTC [1] LOG:  database system is ready to accept connections
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4910726Z  2026-10-24 11:45:44.409 UTC [169] ERROR:  duplicate key value violates unique constraint "Message_conversationId_senderId_clientMessageId_key"
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4912465Z  2026-10-24 11:45:44.409 UTC [169] DETAIL:  Key ("conversationId", "senderId", "clientMessageId")=(ee334286-423b-475d-99e7-7495c1db00c6, 89457831-8b27-479b-8f21-6fc5196e86f9, 914ab580-26fe-4590-a3f0-1c972327d682) already exists.
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4914807Z  2026-10-24 11:45:44.409 UTC [169] STATEMENT:  INSERT INTO "public"."Message" ("id","conversationId","clientMessageId","senderId","content","createdAt") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Message"."id", "public"."Message"."sequence", "public"."Message"."conversationId", "public"."Message"."clientMessageId", "public"."Message"."senderId", "public"."Message"."content", "public"."Message"."createdAt"
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4917436Z  2026-10-24 11:45:44.410 UTC [168] ERROR:  duplicate key value violates unique constraint "Message_conversationId_senderId_clientMessageId_key"
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4918663Z  2026-10-24 11:45:44.410 UTC [168] DETAIL:  Key ("conversationId", "senderId", "clientMessageId")=(ee334286-423b-475d-99e7-7495c1db00c6, 89457831-8b27-479b-8f21-6fc5196e86f9, 914ab580-26fe-4590-a3f0-1c972327d682) already exists.
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4920789Z  2026-10-24 11:45:44.410 UTC [168] STATEMENT:  INSERT INTO "public"."Message" ("id","conversationId","clientMessageId","senderId","content","createdAt") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Message"."id", "public"."Message"."sequence", "public"."Message"."conversationId", "public"."Message"."clientMessageId", "public"."Message"."senderId", "public"."Message"."content", "public"."Message"."createdAt"
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4922768Z  2026-10-24 11:45:44.419 UTC [170] ERROR:  duplicate key value violates unique constraint "Message_conversationId_senderId_clientMessageId_key"
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4923955Z  2026-10-24 11:45:44.419 UTC [170] DETAIL:  Key ("conversationId", "senderId", "clientMessageId")=(ee334286-423b-475d-99e7-7495c1db00c6, 89457831-8b27-479b-8f21-6fc5196e86f9, 914ab580-26fe-4590-a3f0-1c972327d682) already exists.
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4926215Z  2026-10-24 11:45:44.419 UTC [170] STATEMENT:  INSERT INTO "public"."Message" ("id","conversationId","clientMessageId","senderId","content","createdAt") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Message"."id", "public"."Message"."sequence", "public"."Message"."conversationId", "public"."Message"."clientMessageId", "public"."Message"."senderId", "public"."Message"."content", "public"."Message"."createdAt"
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4928143Z  2026-10-24 11:45:44.785 UTC [169] ERROR:  duplicate key value violates unique constraint "Message_conversationId_senderId_clientMessageId_key"
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4929342Z  2026-10-24 11:45:44.785 UTC [169] DETAIL:  Key ("conversationId", "senderId", "clientMessageId")=(06b7abf2-2c22-4e46-858e-9fdebfc3a8a6, 79b950a4-b886-493d-968a-5ac80b10d7b0, ac943339-1ba8-4115-b050-6b3f3e38fc15) already exists.
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4931321Z  2026-10-24 11:45:44.785 UTC [169] STATEMENT:  INSERT INTO "public"."Message" ("id","conversationId","clientMessageId","senderId","content","createdAt") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Message"."id", "public"."Message"."sequence", "public"."Message"."conversationId", "public"."Message"."clientMessageId", "public"."Message"."senderId", "public"."Message"."content", "public"."Message"."createdAt"
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4933260Z  2026-10-24 11:45:44.785 UTC [170] ERROR:  duplicate key value violates unique constraint "Message_conversationId_senderId_clientMessageId_key"
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4934435Z  2026-10-24 11:45:44.785 UTC [170] DETAIL:  Key ("conversationId", "senderId", "clientMessageId")=(06b7abf2-2c22-4e46-858e-9fdebfc3a8a6, 79b950a4-b886-493d-968a-5ac80b10d7b0, ac943339-1ba8-4115-b050-6b3f3e38fc15) already exists.
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4936369Z  2026-10-24 11:45:44.785 UTC [170] STATEMENT:  INSERT INTO "public"."Message" ("id","conversationId","clientMessageId","senderId","content","createdAt") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Message"."id", "public"."Message"."sequence", "public"."Message"."conversationId", "public"."Message"."clientMessageId", "public"."Message"."senderId", "public"."Message"."content", "public"."Message"."createdAt"
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4938043Z  2026-10-24 11:45:44.794 UTC [171] ERROR:  duplicate key value violates unique constraint "Message_conversationId_senderId_clientMessageId_key"
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4939193Z  2026-10-24 11:45:44.794 UTC [171] DETAIL:  Key ("conversationId", "senderId", "clientMessageId")=(06b7abf2-2c22-4e46-858e-9fdebfc3a8a6, 79b950a4-b886-493d-968a-5ac80b10d7b0, ac943339-1ba8-4115-b050-6b3f3e38fc15) already exists.
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4941126Z  2026-10-24 11:45:44.794 UTC [171] STATEMENT:  INSERT INTO "public"."Message" ("id","conversationId","clientMessageId","senderId","content","createdAt") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Message"."id", "public"."Message"."sequence", "public"."Message"."conversationId", "public"."Message"."clientMessageId", "public"."Message"."senderId", "public"."Message"."content", "public"."Message"."createdAt"
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4942692Z  
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4942974Z  The database cluster will be initialized with locale "en_US.utf8".
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4943434Z  The default database encoding has accordingly been set to "UTF8".
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4943863Z  The default text search configuration will be set to "english".
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4944192Z  
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4944385Z  Data page checksums are disabled.
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4944636Z  
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4944934Z  fixing permissions on existing directory /var/lib/postgresql/data ... ok
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4945336Z  creating subdirectories ... ok
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4945659Z  selecting dynamic shared memory implementation ... posix
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4946013Z  selecting default max_connections ... 100
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4946311Z  selecting default shared_buffers ... 128MB
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4946605Z  selecting default time zone ... UTC
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4946873Z  creating configuration files ... ok
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4947141Z  running bootstrap script ... ok
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4947445Z  performing post-bootstrap initialization ... ok
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4947758Z  syncing data to disk ... ok
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4947982Z  
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4948147Z  
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4948376Z  Success. You can now start the database server using:
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4948809Z  
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4949053Z      pg_ctl -D /var/lib/postgresql/data -l logfile start
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4949360Z  
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4949926Z  waiting for server to start....2026-10-24 11:44:25.648 UTC [41] LOG:  starting PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4950839Z  2026-10-24 11:44:25.648 UTC [41] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4951410Z  2026-10-24 11:44:25.651 UTC [44] LOG:  database system was shut down at 2026-10-24 11:44:25 UTC
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4952202Z  2026-10-24 11:44:25.654 UTC [41] LOG:  database system is ready to accept connections
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4952581Z   done
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4952761Z  server started
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4952967Z  CREATE DATABASE
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4953157Z  
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4953322Z  
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4953643Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4954042Z  
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4954399Z  waiting for server to shut down...2026-10-24 11:44:25.796 UTC [41] LOG:  received fast shutdown request
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4954935Z  .2026-10-24 11:44:25.797 UTC [41] LOG:  aborting any active transactions
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4955520Z  2026-10-24 11:44:25.800 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4956054Z  2026-10-24 11:44:25.801 UTC [42] LOG:  shutting down
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4956452Z  2026-10-24 11:44:25.801 UTC [42] LOG:  checkpoint starting: shutdown immediate
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4957546Z  2026-10-24 11:44:25.816 UTC [42] LOG:  checkpoint complete: wrote 926 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.012 s, sync=0.003 s, total=0.016 s; sync files=301, longest=0.002 s, average=0.001 s; distance=4283 kB, estimate=4283 kB; lsn=0/1925D60, redo lsn=0/1925D60
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4958593Z  2026-10-24 11:44:25.823 UTC [41] LOG:  database system is shut down
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4958925Z   done
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4959108Z  server stopped
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4959296Z  
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4959532Z  PostgreSQL init process complete; ready for start up.
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4959836Z  
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4965615Z Stop and remove container: c5b461f8507a4b0fa878a139ef339ee1_postgres16alpine_2e7efc
+validate	UNKNOWN STEP	2026-10-24T11:46:14.4970018Z ##[command]/usr/bin/docker rm --force 60477e4c5f6fda1fd551bb30de68c82868add7a042a11b05a556b5f9bbbda3df
+validate	UNKNOWN STEP	2026-10-24T11:46:16.6170215Z 60477e4c5f6fda1fd551bb30de68c82868add7a042a11b05a556b5f9bbbda3df
+validate	UNKNOWN STEP	2026-10-24T11:46:16.6199192Z Remove container network: github_network_e4ad6193dfec43c89e04b33217291d2e
+validate	UNKNOWN STEP	2026-10-24T11:46:16.6204122Z ##[command]/usr/bin/docker network rm github_network_e4ad6193dfec43c89e04b33217291d2e
+validate	UNKNOWN STEP	2026-10-24T11:46:16.7235166Z github_network_e4ad6193dfec43c89e04b33217291d2e
+validate	UNKNOWN STEP	2026-10-24T11:46:16.7312803Z Cleaning up orphan processes
+validate	UNKNOWN STEP	2026-10-24T11:46:16.7775138Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+compose-smoke	UNKNOWN STEP	﻿2026-10-24T11:44:20.4213749Z Current runner version: '2.338.0'
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4234646Z ##[group]Runner Image Provisioner
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4235342Z Hosted Compute Agent
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4236106Z Version: 20261021.618
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4236681Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4237265Z Build Date: 2026-10-21T00:45:21Z
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4238003Z Worker ID: {0ba7b19b-3dac-4069-bc63-21fd9b4763c9}
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4238595Z Region: centralus
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4239076Z Cloud: Azure
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4239558Z ##[endgroup]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4240640Z ##[group]Operating System
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4241138Z Ubuntu
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4241637Z 24.04.5
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4242084Z LTS
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4242528Z ##[endgroup]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4242999Z ##[group]Runner Image
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4243516Z Image: ubuntu-24.04
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4244031Z Version: 20261012.334.1
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4245044Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261012.334/images/ubuntu/Ubuntu2404-Readme.md
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4246768Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261012.334
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4247527Z ##[endgroup]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4248513Z ##[group]GITHUB_TOKEN Permissions
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4249968Z Contents: read
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4250536Z Metadata: read
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4250995Z ##[endgroup]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4252732Z Secret source: Actions
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4253562Z Cache mode: write
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4254140Z Prepare workflow directory
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4572340Z Prepare all required actions
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.4610545Z Getting action download info
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.6831553Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:20.8588014Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.0649030Z Complete job name: compose-smoke
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.1319653Z ##[group]Run actions/checkout@v4
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.1320340Z with:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.1320700Z   persist-credentials: false
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.1321147Z   repository: unjica/Live-Chat-Support-Demo
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.1324444Z   token: ***
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.1324791Z   ssh-strict: true
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.1325143Z   ssh-user: git
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.1325623Z   clean: true
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.1325987Z   sparse-checkout-cone-mode: true
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.1326403Z   fetch-depth: 1
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.1326753Z   fetch-tags: false
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.1327107Z   show-progress: true
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.1327461Z   lfs: false
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.1327794Z   submodules: false
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.1328152Z   set-safe-directory: true
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.1328546Z   allow-unsafe-pr-checkout: false
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.1329102Z env:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.1329537Z   OPERATOR_SECRET: ci-compose-only-secret-at-least-32-characters
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.1330068Z ##[endgroup]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2155450Z Syncing repository: unjica/Live-Chat-Support-Demo
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2157758Z ##[group]Getting Git version info
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2158485Z Working directory is 'CI_HOME/work/Live-Chat-Support-Demo/Live-Chat-Support-Demo'
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2159469Z [command]/usr/bin/git version
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2597546Z git version 2.55.0
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2612326Z ##[endgroup]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2623952Z Temporarily overriding HOME='CI_HOME/work/_temp/749e11fc-0f84-4780-8d74-949acf66efde' before making global git config changes
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2625036Z Adding repository directory to the temporary git global config as a safe directory
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2628525Z [command]/usr/bin/git config --global --add safe.directory CI_HOME/work/Live-Chat-Support-Demo/Live-Chat-Support-Demo
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2667466Z Deleting the contents of 'CI_HOME/work/Live-Chat-Support-Demo/Live-Chat-Support-Demo'
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2670321Z ##[group]Initializing the repository
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2673592Z [command]/usr/bin/git init CI_HOME/work/Live-Chat-Support-Demo/Live-Chat-Support-Demo
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2751567Z hint: Using 'master' as the name for the initial branch. This default branch name
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2752424Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2753600Z hint: to use in all of your new repositories, which will suppress this warning,
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2754500Z hint: call:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2754892Z hint:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2755355Z hint: 	git config --global init.defaultBranch <name>
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2756025Z hint:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2756482Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2757379Z hint: 'development'. The just-created branch can be renamed via this command:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2758187Z hint:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2758519Z hint: 	git branch -m <name>
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2758903Z hint:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2759429Z hint: Disable this message with "git config set advice.defaultBranchName false"
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2760357Z Initialized empty Git repository in CI_HOME/work/Live-Chat-Support-Demo/Live-Chat-Support-Demo/.git/
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2762420Z [command]/usr/bin/git remote add origin https://github.com/unjica/Live-Chat-Support-Demo
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2802192Z ##[endgroup]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2803135Z ##[group]Disabling automatic garbage collection
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2805670Z [command]/usr/bin/git config --local gc.auto 0
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2830790Z ##[endgroup]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2831650Z ##[group]Setting up auth
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2836280Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.2861291Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.4121039Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.4149023Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.4329627Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.4354584Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.4550779Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: [REDACTED_AUTHORIZATION]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.4583818Z ##[endgroup]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.4584520Z ##[group]Fetching the repository
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.4593400Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +111403902bd7d1c344358fc5fcd4968c0ad6e3ab:refs/remotes/origin/main
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.9779958Z From https://github.com/unjica/Live-Chat-Support-Demo
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.9781668Z  * [new ref]         111403902bd7d1c344358fc5fcd4968c0ad6e3ab -> origin/main
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.9785123Z ##[endgroup]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.9786622Z ##[group]Determining the checkout info
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.9788038Z ##[endgroup]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.9789033Z [command]/usr/bin/git sparse-checkout disable
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.9830227Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.9855223Z ##[group]Checking out the ref
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.9858493Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.9967109Z Switched to a new branch 'main'
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.9970554Z branch 'main' set up to track 'origin/main'.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:21.9976656Z ##[endgroup]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0009063Z [command]/usr/bin/git log -1 --format=%H
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0028020Z 111403902bd7d1c344358fc5fcd4968c0ad6e3ab
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0035848Z ##[group]Removing auth
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0038515Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0063748Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0249001Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0269605Z http.https://github.com/.extraheader
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0276520Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0305403Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0485114Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0509425Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0686281Z ##[endgroup]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0978755Z ##[group]Run actions/setup-node@v4
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0979686Z with:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0980358Z   node-version: 22
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0981091Z   cache: npm
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0981791Z   always-auth: false
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0982554Z   check-latest: false
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0990398Z   token: ***
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0991086Z env:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0992016Z   OPERATOR_SECRET: ci-compose-only-secret-at-least-32-characters
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.0993200Z ##[endgroup]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.2105204Z Found in cache @ /opt/hostedtoolcache/node/22.23.3/x64
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.2109533Z (node:2124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.2111947Z (Use `node --trace-deprecation ...` to show where the warning was created)
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.2113828Z ##[group]Environment details
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.5855963Z node: v22.23.3
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.5856842Z npm: 10.9.9
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.5857571Z yarn: 1.22.22
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.5858782Z ##[endgroup]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.5926036Z [command]/opt/hostedtoolcache/node/22.23.3/x64/bin/npm config get cache
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.7041908Z CI_HOME/.npm
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.8314490Z Cache hit for: node-cache-Linux-x64-npm-ecfec2ab5dd9dc0fb9f0e5f1fea0be66b476e2e60888035d2ba11c9ab1956f4c
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:22.8397822Z (node:2124) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:23.9816897Z Received 113246208 of 192479890 (58.8%), 107.7 MBs/sec
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:24.3818357Z Received 192479890 of 192479890 (100.0%), 130.8 MBs/sec
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:24.3819335Z Cache Size: ~184 MB (192479890 B)
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:24.3915311Z [command]/usr/bin/tar -xf CI_HOME/work/_temp/25747b0f-e0a0-4820-9313-579fd57cf595/cache.tzst -P -C CI_HOME/work/Live-Chat-Support-Demo/Live-Chat-Support-Demo --use-compress-program unzstd
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:24.8193020Z Cache restored successfully
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:24.8276030Z Cache restored from key: node-cache-Linux-x64-npm-ecfec2ab5dd9dc0fb9f0e5f1fea0be66b476e2e60888035d2ba11c9ab1956f4c
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:24.9004201Z ##[group]Run npm ci
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:24.9004494Z ^[[36;1mnpm ci^[[0m
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:24.9207595Z shell: /usr/bin/bash -e {0}
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:24.9207859Z env:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:24.9208140Z   OPERATOR_SECRET: ci-compose-only-secret-at-least-32-characters
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:24.9208457Z ##[endgroup]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:29.2238207Z npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:29.3721686Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:29.3725189Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:29.3728392Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:29.3731219Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:30.4693553Z npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:32.2336242Z npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.3454283Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.3455123Z added 783 packages, and audited 786 packages in 12s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.3455728Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.3455957Z 216 packages are looking for funding
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.3456362Z   run `npm fund` for details
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.4549808Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.4551000Z 8 vulnerabilities (3 moderate, 5 high)
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.4551351Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.4551631Z To address issues that do not require attention, run:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.4552071Z   npm audit fix
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.4552300Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.4552598Z To address all issues (including breaking changes), run:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.4553337Z   npm audit fix --force
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.4553807Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.4554127Z Run `npm audit` for details.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.5429969Z ##[group]Run docker compose up --build -d --wait --wait-timeout 240
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.5430438Z ^[[36;1mdocker compose up --build -d --wait --wait-timeout 240^[[0m
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.5488703Z shell: /usr/bin/bash -e {0}
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.5488934Z env:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.5489189Z   OPERATOR_SECRET: ci-compose-only-secret-at-least-32-characters
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:37.5489494Z ##[endgroup]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:45.8566619Z  postgres Pulling 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.3747384Z  7b229517ed22 Pulling fs layer 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.3747706Z  768bbab50810 Pulling fs layer 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.3747948Z  d982e6c592c4 Pulling fs layer 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.3748183Z  a735dce41235 Pulling fs layer 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.3748435Z  42065dcfea93 Pulling fs layer 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.3748742Z  f121f7f3dec1 Pulling fs layer 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.3748975Z  7ea8819886f9 Pulling fs layer 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.3749189Z  d3f6cab92edc Pulling fs layer 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.3749420Z  911527e7800c Pulling fs layer 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.3749779Z  22df74fd5323 Pulling fs layer 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.3750005Z  9f477227db48 Pulling fs layer 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.3750218Z  7ea8819886f9 Waiting 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.3750420Z  d3f6cab92edc Waiting 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.3750608Z  911527e7800c Waiting 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.3750816Z  22df74fd5323 Waiting 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.3751013Z  9f477227db48 Waiting 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.3751193Z  a735dce41235 Waiting 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.3751424Z  42065dcfea93 Waiting 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.3751606Z  f121f7f3dec1 Waiting 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.5900330Z  768bbab50810 Downloading [==================================================>]     968B/968B
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.5905884Z  768bbab50810 Verifying Checksum 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.5907120Z  d982e6c592c4 Downloading [>                                                  ]  15.79kB/900kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.5907894Z  768bbab50810 Download complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.5908637Z  7b229517ed22 Downloading [>                                                  ]  48.55kB/3.853MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.6661472Z  d982e6c592c4 Downloading [==================================================>]    900kB/900kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.6662385Z  d982e6c592c4 Verifying Checksum 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.6667181Z  d982e6c592c4 Download complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.6898921Z  7b229517ed22 Downloading [======================>                            ]  1.769MB/3.853MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.7124681Z  a735dce41235 Downloading [==================================================>]     173B/173B
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.7125235Z  a735dce41235 Verifying Checksum 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.7125751Z  a735dce41235 Download complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.7161714Z  7b229517ed22 Download complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.7240804Z  7b229517ed22 Extracting [>                                                  ]  65.54kB/3.853MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.8247253Z  7b229517ed22 Extracting [==============================================>    ]  3.604MB/3.853MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.8269827Z  7b229517ed22 Extracting [==================================================>]  3.853MB/3.853MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.8274846Z  7b229517ed22 Extracting [==================================================>]  3.853MB/3.853MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.8289541Z  42065dcfea93 Downloading [==================================================>]     116B/116B
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.8290066Z  42065dcfea93 Verifying Checksum 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.8290408Z  42065dcfea93 Download complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.8683747Z  7ea8819886f9 Downloading [==================>                                ]  3.501kB/9.671kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.8684489Z  7ea8819886f9 Downloading [==================================================>]  9.671kB/9.671kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.8685076Z  7ea8819886f9 Verifying Checksum 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.8685858Z  7ea8819886f9 Download complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:47.8938607Z  f121f7f3dec1 Downloading [>                                                  ]  529.9kB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.0043709Z  d3f6cab92edc Downloading [==================================================>]     130B/130B
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.0049534Z  d3f6cab92edc Verifying Checksum 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.0049960Z  d3f6cab92edc Download complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.0059551Z  f121f7f3dec1 Downloading [==>                                                ]  6.412MB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.0141194Z  911527e7800c Downloading [==================================================>]     169B/169B
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.0769206Z  911527e7800c Verifying Checksum 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.0777490Z  911527e7800c Download complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.0888229Z  7b229517ed22 Pull complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.1029825Z  768bbab50810 Extracting [==================================================>]     968B/968B
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.1033719Z  768bbab50810 Extracting [==================================================>]     968B/968B
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.1058624Z  f121f7f3dec1 Downloading [======>                                            ]  14.42MB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.1256852Z  22df74fd5323 Downloading [============================>                      ]  3.501kB/6.108kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.1257711Z  22df74fd5323 Downloading [==================================================>]  6.108kB/6.108kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.1258263Z  22df74fd5323 Verifying Checksum 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.1262134Z  22df74fd5323 Download complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.2061567Z  f121f7f3dec1 Downloading [==================>                                ]  41.01MB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.2137327Z  9f477227db48 Downloading [==================================================>]     183B/183B
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.2137825Z  9f477227db48 Verifying Checksum 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.2138189Z  9f477227db48 Download complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.3067077Z  f121f7f3dec1 Downloading [==================================>                ]  77.57MB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.3874492Z  f121f7f3dec1 Verifying Checksum 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:48.3874900Z  f121f7f3dec1 Download complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.0200823Z  768bbab50810 Pull complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.0211201Z  d982e6c592c4 Extracting [=>                                                 ]  32.77kB/900kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.0352942Z  d982e6c592c4 Extracting [==================================================>]    900kB/900kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.0354380Z  d982e6c592c4 Extracting [==================================================>]    900kB/900kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.0527915Z  d982e6c592c4 Pull complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.0535684Z  a735dce41235 Extracting [==================================================>]     173B/173B
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.0539075Z  a735dce41235 Extracting [==================================================>]     173B/173B
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.0597004Z  a735dce41235 Pull complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.0611104Z  42065dcfea93 Extracting [==================================================>]     116B/116B
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.0613991Z  42065dcfea93 Extracting [==================================================>]     116B/116B
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.0719253Z  42065dcfea93 Pull complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.1270208Z  f121f7f3dec1 Extracting [>                                                  ]  557.1kB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.2308483Z  f121f7f3dec1 Extracting [===>                                               ]  7.242MB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.3346274Z  f121f7f3dec1 Extracting [========>                                          ]  18.38MB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.4387121Z  f121f7f3dec1 Extracting [=============>                                     ]  29.52MB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.5389369Z  f121f7f3dec1 Extracting [==================>                                ]  40.11MB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.6436970Z  f121f7f3dec1 Extracting [=======================>                           ]  51.25MB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.7472906Z  f121f7f3dec1 Extracting [==========================>                        ]  58.49MB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.8501106Z  f121f7f3dec1 Extracting [==============================>                    ]  67.96MB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:51.9556185Z  f121f7f3dec1 Extracting [=================================>                 ]  73.53MB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:52.1166085Z  f121f7f3dec1 Extracting [====================================>              ]  81.33MB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:52.2301982Z  f121f7f3dec1 Extracting [=====================================>             ]  83.56MB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:52.3350936Z  f121f7f3dec1 Extracting [=======================================>           ]  88.01MB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:52.4367663Z  f121f7f3dec1 Extracting [==========================================>        ]  93.59MB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:52.5644035Z  f121f7f3dec1 Extracting [============================================>      ]  98.04MB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:52.6666399Z  f121f7f3dec1 Extracting [=================================================> ]  110.3MB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:52.6908295Z  f121f7f3dec1 Extracting [==================================================>]  111.3MB/111.3MB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:54.4975281Z  f121f7f3dec1 Pull complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:54.5577498Z  7ea8819886f9 Extracting [==================================================>]  9.671kB/9.671kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:54.5580301Z  7ea8819886f9 Extracting [==================================================>]  9.671kB/9.671kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:54.9572733Z  7ea8819886f9 Pull complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:54.9580185Z  d3f6cab92edc Extracting [==================================================>]     130B/130B
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:54.9584777Z  d3f6cab92edc Extracting [==================================================>]     130B/130B
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:54.9636618Z  d3f6cab92edc Pull complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:54.9646438Z  911527e7800c Extracting [==================================================>]     169B/169B
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:54.9648294Z  911527e7800c Extracting [==================================================>]     169B/169B
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:55.3448276Z  911527e7800c Pull complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:55.3455888Z  22df74fd5323 Extracting [==================================================>]  6.108kB/6.108kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:55.3458472Z  22df74fd5323 Extracting [==================================================>]  6.108kB/6.108kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:55.3521463Z  22df74fd5323 Pull complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:55.3530794Z  9f477227db48 Extracting [==================================================>]     183B/183B
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:55.3533925Z  9f477227db48 Extracting [==================================================>]     183B/183B
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:55.3592111Z  9f477227db48 Pull complete 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:44:55.3643744Z  postgres Pulled 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:05.1958344Z #1 [internal] load local bake definitions
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:05.3465377Z #1 reading from stdin 1.27kB done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:05.3465832Z #1 DONE 0.0s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:06.4517471Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:06.4518244Z #2 [frontend internal] load build definition from Dockerfile
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:06.4518694Z #2 transferring dockerfile: 820B 0.0s done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:06.4518943Z #2 DONE 0.1s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:06.4519047Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:06.4519259Z #3 [backend internal] load build definition from Dockerfile
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:06.4519595Z #3 transferring dockerfile: 1.07kB 0.0s done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:06.4519828Z #3 DONE 0.1s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:06.4519923Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:06.4520098Z #4 [auth] library/node:pull token for registry-1.docker.io
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:06.6021556Z #4 DONE 0.0s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:06.6021709Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:06.6022022Z #5 [frontend internal] load metadata for docker.io/library/node:22-bookworm-slim
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.5143131Z #5 DONE 1.0s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.5143340Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.5143537Z #6 [migrate internal] load .dockerignore
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.5143942Z #6 transferring context: 152B done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.5144226Z #6 DONE 0.0s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.5144347Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.5145027Z #7 [migrate build 1/8] FROM docker.io/library/node:22-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.5146598Z #7 resolve docker.io/library/node:22-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.7512483Z #7 ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.7512723Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.7512958Z #8 [migrate internal] load build context
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.7513432Z #8 transferring context: 463.16kB 0.0s done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.7513674Z #8 DONE 0.2s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.7513851Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.7514079Z #9 [frontend internal] load build context
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.7515027Z #9 transferring context: 817.76kB 0.0s done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.7515375Z #9 DONE 0.2s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.7515596Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.7516073Z #7 [migrate build 1/8] FROM docker.io/library/node:22-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.7516805Z #7 sha256:58a96d9752cfedf3c4fcfcbe2dabbad725c147f7003caa9f7899a3f414ada3fc 6.77kB / 6.77kB done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.7517438Z #7 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 8.39MB / 28.25MB 0.2s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.7518048Z #7 sha256:b43ad0aedb87ae13912d52799d0d5552c146dced05197a7fa83b117cb3308906 3.31kB / 3.31kB 0.1s done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.7518628Z #7 sha256:ba8be34911c2eabcd63c9da67f2e8887ddf912df62c1223ca377ef9e9655cfba 0B / 49.89MB 0.2s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.7519193Z #7 sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d 5.22kB / 5.22kB done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.7519780Z #7 sha256:ea11b74b986d520137cdef9a5346e447a00f275ecc4abc0055b7151226231e09 1.93kB / 1.93kB done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.7520331Z #7 sha256:696628b66b50a8ea2d374542f47107bc19fb3fd29825211da5c68b74a1b01555 0B / 1.71MB 0.2s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.9513948Z #7 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 28.25MB / 28.25MB 0.4s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.9514626Z #7 sha256:b43ad0aedb87ae13912d52799d0d5552c146dced05197a7fa83b117cb3308906 3.31kB / 3.31kB 0.1s done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.9515756Z #7 sha256:ba8be34911c2eabcd63c9da67f2e8887ddf912df62c1223ca377ef9e9655cfba 49.89MB / 49.89MB 0.4s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:07.9516420Z #7 sha256:696628b66b50a8ea2d374542f47107bc19fb3fd29825211da5c68b74a1b01555 1.71MB / 1.71MB 0.4s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:08.2519759Z #7 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 28.25MB / 28.25MB 0.6s done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:08.4402761Z #7 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 28.25MB / 28.25MB 0.6s done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:08.4404320Z #7 sha256:ba8be34911c2eabcd63c9da67f2e8887ddf912df62c1223ca377ef9e9655cfba 49.89MB / 49.89MB 0.8s done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:08.4405916Z #7 sha256:696628b66b50a8ea2d374542f47107bc19fb3fd29825211da5c68b74a1b01555 1.71MB / 1.71MB 0.8s done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:08.4406529Z #7 extracting sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 0.1s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:08.4407100Z #7 sha256:9d58805976c12f11013d188c510c3520e3f061c1b311d4905afe5865aa496e63 0B / 449B 0.8s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:08.5407890Z #7 sha256:9d58805976c12f11013d188c510c3520e3f061c1b311d4905afe5865aa496e63 449B / 449B 0.8s done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:09.2556286Z #7 extracting sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 0.8s done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:09.2556934Z #7 extracting sha256:b43ad0aedb87ae13912d52799d0d5552c146dced05197a7fa83b117cb3308906
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:09.4066582Z #7 extracting sha256:b43ad0aedb87ae13912d52799d0d5552c146dced05197a7fa83b117cb3308906 done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:10.2002650Z #7 extracting sha256:ba8be34911c2eabcd63c9da67f2e8887ddf912df62c1223ca377ef9e9655cfba
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:11.7178625Z #7 extracting sha256:ba8be34911c2eabcd63c9da67f2e8887ddf912df62c1223ca377ef9e9655cfba 1.4s done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:13.3149332Z #7 extracting sha256:696628b66b50a8ea2d374542f47107bc19fb3fd29825211da5c68b74a1b01555
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:13.4950054Z #7 extracting sha256:696628b66b50a8ea2d374542f47107bc19fb3fd29825211da5c68b74a1b01555 0.0s done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:13.7618114Z #7 extracting sha256:9d58805976c12f11013d188c510c3520e3f061c1b311d4905afe5865aa496e63
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:13.9357692Z #7 extracting sha256:9d58805976c12f11013d188c510c3520e3f061c1b311d4905afe5865aa496e63 done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:13.9358124Z #7 DONE 6.4s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:13.9358666Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:13.9359149Z #10 [backend base 2/3] RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:14.0399222Z #10 ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:14.0399551Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:14.0404676Z #11 [frontend build 2/8] WORKDIR /app
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:14.0407338Z #11 DONE 0.3s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:14.2346406Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:14.2346812Z #12 [frontend build 3/8] COPY package.json package-lock.json ./
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:14.2347401Z #12 DONE 0.0s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:14.2347549Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:14.2347846Z #13 [frontend build 4/8] COPY backend/package.json backend/package.json
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:14.2348209Z #13 DONE 0.0s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:14.2348413Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:14.2348767Z #14 [frontend build 5/8] COPY frontend/package.json frontend/package.json
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:14.5856714Z #14 DONE 0.5s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:14.5856933Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:14.5857746Z #10 [backend base 2/3] RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:14.7062654Z #10 0.893 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:14.7063706Z #10 0.921 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:15.0833162Z #10 1.298 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:15.2170025Z #10 1.324 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:15.2171205Z #10 1.430 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:15.3674055Z #10 1.431 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [357 kB]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:16.2323915Z #10 2.296 Fetched 9395 kB in 1s (6606 kB/s)
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:16.6422571Z #10 2.296 Reading package lists...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:17.1217951Z #10 2.706 Reading package lists...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:17.2218465Z #10 3.218 Building dependency tree...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:17.2219006Z #10 3.336 Reading state information...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:17.3558431Z #10 3.436 The following additional packages will be installed:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:17.3562239Z #10 3.436   libssl3
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:17.3562925Z #10 3.569 The following NEW packages will be installed:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:17.5081258Z #10 3.572   ca-certificates libssl3 openssl
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:17.5747169Z #10 3.789 0 upgraded, 3 newly installed, 0 to remove and 1 not upgraded.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:17.5747854Z #10 3.789 Need to get 3642 kB of archives.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:17.5748795Z #10 3.789 After this operation, 8953 kB of additional disk space will be used.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:17.5750332Z #10 3.789 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.22-1~deb12u1 [2039 kB]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:17.9873485Z #10 4.006 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 openssl amd64 3.0.22-1~deb12u1 [1442 kB]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:17.9874876Z #10 4.051 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 ca-certificates all 20250419~deb12u2 [161 kB]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.1886874Z #10 4.403 debconf: delaying package configuration, since apt-utils is not installed
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3962110Z #10 4.432 Fetched 3642 kB in 0s (11.5 MB/s)
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3962625Z #10 4.453 Selecting previously unselected package libssl3:amd64.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3962994Z #10 4.453 (Reading database ... 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3963235Z (Reading database ... 5%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3963456Z (Reading database ... 10%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3963668Z (Reading database ... 15%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3963865Z (Reading database ... 20%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3964064Z (Reading database ... 25%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3964293Z (Reading database ... 30%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3964498Z (Reading database ... 35%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3964697Z (Reading database ... 40%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3964889Z (Reading database ... 45%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3965087Z (Reading database ... 50%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3965756Z (Reading database ... 55%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3966081Z (Reading database ... 60%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3966411Z (Reading database ... 65%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3966743Z (Reading database ... 70%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3967057Z (Reading database ... 75%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3967378Z (Reading database ... 80%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3967705Z (Reading database ... 85%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3968009Z (Reading database ... 90%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3968324Z (Reading database ... 95%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3968655Z (Reading database ... 100%
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3969177Z (Reading database ... 6096 files and directories currently installed.)
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.3969888Z #10 4.460 Preparing to unpack .../libssl3_3.0.22-1~deb12u1_amd64.deb ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:18.5945125Z #10 4.658 Unpacking libssl3:amd64 (3.0.22-1~deb12u1) ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:19.0854355Z #10 5.147 Selecting previously unselected package openssl.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:19.0854902Z #10 5.149 Preparing to unpack .../openssl_3.0.22-1~deb12u1_amd64.deb ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:19.0855712Z #10 5.149 Unpacking openssl (3.0.22-1~deb12u1) ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:19.5158548Z #10 5.622 Selecting previously unselected package ca-certificates.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:19.5159283Z #10 5.624 Preparing to unpack .../ca-certificates_20250419~deb12u2_all.deb ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:19.5159902Z #10 5.625 Unpacking ca-certificates (20250419~deb12u2) ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:20.1067920Z #10 6.088 Setting up libssl3:amd64 (3.0.22-1~deb12u1) ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:20.1068558Z #10 6.099 Setting up openssl (3.0.22-1~deb12u1) ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:20.1069096Z #10 6.105 Setting up ca-certificates (20250419~deb12u2) ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:20.1069642Z #10 6.170 debconf: unable to initialize frontend: Dialog
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:20.1070282Z #10 6.170 debconf: (TERM is not set, so the dialog frontend is not usable.)
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:20.1071187Z #10 6.170 debconf: falling back to frontend: Readline
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:20.1071692Z #10 6.170 debconf: unable to initialize frontend: Readline
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:20.1074424Z #10 6.170 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:20.1077139Z #10 6.170 debconf: falling back to frontend: Teletype
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:20.4862963Z #10 6.550 Updating certificates in /etc/ssl/certs...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:21.0129009Z #10 7.227 148 added, 0 removed; done.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:21.2012565Z #10 7.297 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:21.2013400Z #10 7.308 Processing triggers for ca-certificates (20250419~deb12u2) ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:21.2014520Z #10 7.315 Updating certificates in /etc/ssl/certs...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:21.6571152Z #10 7.872 0 added, 0 removed; done.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:21.6572463Z #10 7.872 Running hooks in /etc/ca-certificates/update.d...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:21.8090456Z #10 7.872 done.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:24.7256941Z #10 DONE 10.8s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:24.7257406Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:24.7257766Z #15 [migrate base 3/3] WORKDIR /app
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:24.8758425Z #15 ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:24.8766649Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:24.8767206Z #16 [frontend build 6/8] RUN npm ci
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:24.8768543Z #16 3.418 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:24.8770169Z #16 4.928 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:24.8772049Z #16 5.303 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:24.8773651Z #16 5.303 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:24.8775203Z #16 5.363 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:24.8777340Z #16 6.614 npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:24.8778527Z #16 9.531 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:25.4225147Z #16 ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:25.4225807Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:25.4226332Z #15 [backend base 3/3] WORKDIR /app
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:25.5741080Z #15 DONE 0.8s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:25.5741353Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:25.5741657Z #17 [migrate build 1/6] COPY package.json package-lock.json ./
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:26.3203581Z #17 DONE 0.7s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:26.3204012Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:26.3204711Z #18 [migrate build 2/6] COPY backend/package.json backend/package.json
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:26.5889967Z #18 DONE 0.3s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:26.5890383Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:26.5891051Z #19 [migrate build 3/6] COPY frontend/package.json frontend/package.json
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:27.0285261Z #19 DONE 0.4s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:27.0285917Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:27.0286287Z #20 [backend dependencies 4/5] COPY backend/prisma backend/prisma
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:27.3717433Z #20 DONE 0.3s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:27.3717663Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:27.3718550Z #21 [backend dependencies 5/5] RUN npm ci --omit=dev --workspace backend --include-workspace-root=false && npm run prisma:generate -w backend
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:33.7902059Z #21 ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:33.7902411Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:33.7902749Z #22 [backend build 4/6] RUN npm ci
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:33.7904487Z #22 3.800 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:33.7916520Z #22 6.076 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:33.7920959Z #22 6.198 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:33.7924133Z #22 6.198 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:33.7927906Z #22 6.312 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:34.5808296Z #22 7.553 npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [REDACTED_DEPENDENCY_EMAIL]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:36.8816868Z #22 ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:36.8817200Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:36.8817494Z #16 [frontend build 6/8] RUN npm ci
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:36.8817882Z #16 22.29 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:36.8818403Z #16 22.29 added 783 packages, and audited 786 packages in 22s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:37.0308721Z #16 22.29 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:37.0309207Z #16 22.29 216 packages are looking for funding
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:37.0309724Z #16 22.29   run `npm fund` for details
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:37.0479978Z #16 22.46 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:37.0480395Z #16 22.46 8 vulnerabilities (3 moderate, 5 high)
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:37.0480709Z #16 22.46 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:37.0481022Z #16 22.46 To address issues that do not require attention, run:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:37.0481407Z #16 22.46   npm audit fix
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:37.0481613Z #16 22.46 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:37.0481919Z #16 22.46 To address all issues (including breaking changes), run:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:37.0482284Z #16 22.46   npm audit fix --force
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:37.0482501Z #16 22.46 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:37.0482749Z #16 22.46 Run `npm audit` for details.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:37.1997526Z #16 22.46 npm notice
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:37.1998186Z #16 22.46 npm notice New major version of npm available! 10.9.9 -> 12.2.1
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:37.2000964Z #16 22.46 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.1
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:37.2001439Z #16 22.46 npm notice To update run: npm install -g npm@12.2.1
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:37.2002277Z #16 22.46 npm notice
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7520324Z #16 ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7520491Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7521250Z #21 [backend dependencies 5/5] RUN npm ci --omit=dev --workspace backend --include-workspace-root=false && npm run prisma:generate -w backend
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7521966Z #21 13.36 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7522294Z #21 13.36 added 196 packages, and audited 198 packages in 13s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7522652Z #21 13.36 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7523299Z #21 13.36 50 packages are looking for funding
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7544648Z #21 13.36   run `npm fund` for details
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7544982Z #21 13.46 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7545332Z #21 13.46 5 high severity vulnerabilities
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7546253Z #21 13.46 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7546633Z #21 13.46 To address issues that do not require attention, run:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7546948Z #21 13.46   npm audit fix
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7547143Z #21 13.46 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7547483Z #21 13.46 To address all issues (including breaking changes), run:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7547892Z #21 13.46   npm audit fix --force
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7548095Z #21 13.46 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7548373Z #21 13.46 Run `npm audit` for details.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7548731Z #21 13.46 npm notice
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7549228Z #21 13.46 npm notice New major version of npm available! 10.9.9 -> 12.2.1
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7549770Z #21 13.46 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.1
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7550276Z #21 13.46 npm notice To update run: npm install -g npm@12.2.1
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7550631Z #21 13.46 npm notice
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7550800Z #21 13.63 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7551175Z #21 13.63 > live-chat-support-demo-backend@2.0.0 prisma:generate
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7551532Z #21 13.63 > prisma generate
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7551757Z #21 13.63 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7552014Z #21 14.44 Prisma schema loaded from prisma/schema.prisma
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7552331Z #21 15.03 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7553154Z #21 15.03 ✔ Generated Prisma Client (v6.19.3) to ./../node_modules/@prisma/client in 317ms
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7553599Z #21 15.03 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7554052Z #21 15.03 Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7554494Z #21 15.03 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7555762Z #21 15.03 Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:43.7556522Z #21 15.03 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6528299Z #21 ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6528500Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6528659Z #22 [backend build 4/6] RUN npm ci
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6529328Z #22 11.75 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6529912Z #22 19.87 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6530343Z #22 19.87 added 783 packages, and audited 786 packages in 20s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6530746Z #22 19.87 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6531094Z #22 19.87 216 packages are looking for funding
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6531534Z #22 19.87   run `npm fund` for details
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6531905Z #22 19.97 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6532274Z #22 19.97 8 vulnerabilities (3 moderate, 5 high)
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6532644Z #22 19.97 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6533056Z #22 19.97 To address issues that do not require attention, run:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6533509Z #22 19.97   npm audit fix
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6533708Z #22 19.97 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6533987Z #22 19.97 To address all issues (including breaking changes), run:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6534309Z #22 19.97   npm audit fix --force
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6534535Z #22 19.97 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6534752Z #22 19.97 Run `npm audit` for details.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6534988Z #22 19.98 npm notice
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6535309Z #22 19.98 npm notice New major version of npm available! 10.9.9 -> 12.2.1
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6536081Z #22 19.98 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.1
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6536746Z #22 19.98 npm notice To update run: npm install -g npm@12.2.1
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:48.6537172Z #22 19.98 npm notice
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:49.9886531Z #22 DONE 22.9s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:49.9886769Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:49.9887601Z #21 [backend dependencies 5/5] RUN npm ci --omit=dev --workspace backend --include-workspace-root=false && npm run prisma:generate -w backend
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:49.9888389Z #21 DONE 22.6s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:49.9888586Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:49.9888765Z #16 [frontend build 6/8] RUN npm ci
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:49.9889106Z #16 DONE 35.2s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:49.9889249Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:49.9889464Z #23 [migrate build 5/6] COPY backend backend
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:50.2283313Z #23 DONE 0.2s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:50.2283550Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:50.2283815Z #24 [frontend build 7/8] COPY frontend frontend
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:50.2284211Z #24 DONE 0.2s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:50.2284373Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:50.2284626Z #25 [migrate build 6/6] RUN npm run build -w backend
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:50.7056935Z #25 0.494 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:50.7057467Z #25 0.494 > live-chat-support-demo-backend@2.0.0 prebuild
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:50.7057937Z #25 0.494 > prisma generate
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:50.7058264Z #25 0.494 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:51.6288427Z #25 1.391 Prisma schema loaded from prisma/schema.prisma
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:51.7757643Z #25 1.713 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:51.7759017Z #25 1.713 ✔ Generated Prisma Client (v6.19.3) to ./../node_modules/@prisma/client in 96ms
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:51.7760108Z #25 1.713 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:51.7761056Z #25 1.713 Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:51.7761864Z #25 1.713 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:51.7762674Z #25 1.713 Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:51.7763389Z #25 1.713 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:51.9459696Z #25 1.734 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:51.9460413Z #25 1.734 > live-chat-support-demo-backend@2.0.0 build
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:51.9461161Z #25 1.734 > tsc -p tsconfig.json
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:51.9461875Z #25 1.734 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.1037278Z #25 DONE 4.9s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.1037510Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.1037826Z #26 [frontend build 8/8] RUN npm run build -w frontend
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.1038325Z #26 0.476 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.1038737Z #26 0.476 > live-chat-support-demo-frontend@2.0.0 build
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.1039184Z #26 0.476 > next build
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.1039466Z #26 0.476 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.1040070Z #26 1.354    ▲ Next.js 15.5.28
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.1040931Z #26 1.354 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.1041399Z #26 1.400    Creating an optimized production build ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.4142590Z #26 ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.4142740Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.4143130Z #27 [migrate runner 1/3] COPY --from=dependencies --chown=node:node /app/node_modules ./node_modules
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.4143668Z #27 DONE 4.4s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.4143823Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.4144191Z #28 [migrate runner 2/3] COPY --from=build --chown=node:node /app/backend/dist ./backend/dist
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.6642776Z #28 DONE 0.2s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.6643346Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.6644056Z #29 [migrate runner 3/3] COPY --from=build --chown=node:node /app/backend/prisma ./backend/prisma
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.6644767Z #29 DONE 0.0s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.6645080Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.6645380Z #30 [migrate] exporting to image
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:55.6646004Z #30 exporting layers
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:58.3110629Z #30 exporting layers 2.6s done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:58.3111222Z #30 writing image sha256:7d0c6f36040d57f9830d04ae7710446cfc620a58a1e6390bbc46974c8db7c027 done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:58.3112083Z #30 naming to docker.io/library/live-chat-support-demo-migrate done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:58.3112572Z #30 DONE 2.7s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:58.3112737Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:58.3112933Z #31 [backend] exporting to image
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:58.3113328Z #31 exporting layers 2.6s done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:58.3114033Z #31 writing image sha256:7d0c6f36040d57f9830d04ae7710446cfc620a58a1e6390bbc46974c8db7c027 done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:58.3114913Z #31 naming to docker.io/library/live-chat-support-demo-backend done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:58.3115384Z #31 DONE 2.6s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:58.3115776Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:58.3116048Z #32 [backend] resolving provenance for metadata file
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:58.3116945Z #32 DONE 0.0s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:58.3117104Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:58.3119229Z #33 [migrate] resolving provenance for metadata file
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:58.3119816Z #33 DONE 0.0s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:58.3119978Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:45:58.3120249Z #26 [frontend build 8/8] RUN npm run build -w frontend
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:00.3334124Z #26 10.26  ✓ Compiled successfully in 6.4s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:00.4850731Z #26 10.26    Linting and checking validity of types ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:02.9401190Z #26 12.86    Collecting page data ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:04.0903093Z #26 14.01    Generating static pages (0/6) ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:04.5154551Z #26 14.44  ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:04.7103055Z #26 14.48    Generating static pages (1/6) 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:04.7103613Z #26 14.48    Generating static pages (2/6) 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:04.7104135Z #26 14.48    Generating static pages (4/6) 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:04.7104876Z #26 14.48  ✓ Generating static pages (6/6)
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:05.1613498Z #26 15.08    Finalizing page optimization ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:05.3120983Z #26 15.08    Collecting build traces ...
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:17.7356691Z #26 27.66 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:17.8887433Z #26 27.66 Route (app)                                 Size  First Load JS
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:17.8888261Z #26 27.66 ┌ ○ /                                     3.3 kB         110 kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:17.8888996Z #26 27.66 ├ ○ /_not-found                            995 B         103 kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:17.8889533Z #26 27.66 ├ ○ /admin                               2.61 kB         128 kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:17.8889961Z #26 27.66 └ ○ /visitor                             2.77 kB         128 kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:17.8890469Z #26 27.66 + First Load JS shared by all             102 kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:17.8891078Z #26 27.66   ├ chunks/131-445671fb2fcaaadf.js       45.7 kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:17.8891525Z #26 27.66   ├ chunks/c7879cf7-b5ab1053c1d9a2e7.js  54.2 kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:17.8891931Z #26 27.66   └ other shared chunks (total)          1.92 kB
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:17.8892507Z #26 27.66 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:17.8892753Z #26 27.66 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:17.8893483Z #26 27.66 ○  (Static)  prerendered as static content
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:17.8893736Z #26 27.66 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:18.1398599Z #26 DONE 28.1s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:18.4384548Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:18.4385316Z #34 [frontend runner 3/5] COPY --from=build --chown=node:node /app/frontend/.next/standalone ./
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:19.0928433Z #34 DONE 0.7s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:19.2744702Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:19.2746062Z #35 [frontend runner 4/5] COPY --from=build --chown=node:node /app/frontend/.next/static ./frontend/.next/static
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:19.2746770Z #35 DONE 0.0s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:19.2747114Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:19.2747845Z #36 [frontend runner 5/5] COPY --from=build --chown=node:node /app/frontend/public ./frontend/public
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:19.2748482Z #36 DONE 0.0s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:19.2748684Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:19.2748888Z #37 [frontend] exporting to image
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:19.2749248Z #37 exporting layers
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.0399398Z #37 exporting layers 0.9s done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.0640141Z #37 writing image sha256:bb19365a923eb1c3fe27f693b73795475d31a84acf33162d861f470ef44fef10 done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.0641016Z #37 naming to docker.io/library/live-chat-support-demo-frontend done
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.0641634Z #37 DONE 0.9s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.0641804Z 
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.0642015Z #38 [frontend] resolving provenance for metadata file
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.0642338Z #38 DONE 0.0s
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.0843256Z  frontend  Built
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.0843579Z  migrate  Built
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.0843769Z  backend  Built
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.0844018Z  Network live-chat-support-demo_default  Creating
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.1127347Z  Network live-chat-support-demo_default  Created
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.1255652Z  Volume "live-chat-support-demo_chat-postgres"  Creating
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.1266944Z  Volume "live-chat-support-demo_chat-postgres"  Created
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.1271048Z  Container live-chat-support-demo-postgres-1  Creating
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.1599403Z  Container live-chat-support-demo-postgres-1  Created
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.1600171Z  Container live-chat-support-demo-migrate-1  Creating
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.1669535Z  Container live-chat-support-demo-migrate-1  Created
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.1670933Z  Container live-chat-support-demo-backend-1  Creating
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.1868498Z  Container live-chat-support-demo-backend-1  Created
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.1869048Z  Container live-chat-support-demo-frontend-1  Creating
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.1937196Z  Container live-chat-support-demo-frontend-1  Created
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.1946412Z  Container live-chat-support-demo-postgres-1  Starting
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.3909159Z  Container live-chat-support-demo-postgres-1  Started
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:20.3909625Z  Container live-chat-support-demo-postgres-1  Waiting
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:25.8920454Z  Container live-chat-support-demo-postgres-1  Healthy
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:25.8920992Z  Container live-chat-support-demo-migrate-1  Starting
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:26.0447106Z  Container live-chat-support-demo-migrate-1  Started
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:26.0447828Z  Container live-chat-support-demo-postgres-1  Waiting
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:26.0448463Z  Container live-chat-support-demo-migrate-1  Waiting
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:26.5464948Z  Container live-chat-support-demo-postgres-1  Healthy
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:27.5461176Z  Container live-chat-support-demo-migrate-1  Exited
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:27.5461677Z  Container live-chat-support-demo-backend-1  Starting
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:28.0082408Z  Container live-chat-support-demo-backend-1  Started
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:28.0082908Z  Container live-chat-support-demo-backend-1  Waiting
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:33.5093924Z  Container live-chat-support-demo-backend-1  Healthy
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:33.5094430Z  Container live-chat-support-demo-frontend-1  Starting
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:34.3552597Z  Container live-chat-support-demo-frontend-1  Started
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:34.3553272Z  Container live-chat-support-demo-frontend-1  Waiting
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:34.3553793Z  Container live-chat-support-demo-postgres-1  Waiting
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:34.3554322Z  Container live-chat-support-demo-migrate-1  Waiting
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:34.3555260Z  Container live-chat-support-demo-backend-1  Waiting
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:34.8571121Z  Container live-chat-support-demo-postgres-1  Healthy
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:34.8571615Z  Container live-chat-support-demo-backend-1  Healthy
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:34.8571961Z  Container live-chat-support-demo-migrate-1  Exited
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:39.8563538Z  Container live-chat-support-demo-frontend-1  Healthy
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:39.8630828Z ##[group]Run node scripts/compose-smoke.cjs
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:39.8631143Z ^[[36;1mnode scripts/compose-smoke.cjs^[[0m
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:39.8689330Z shell: /usr/bin/bash -e {0}
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:39.8689556Z env:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:39.8689816Z   OPERATOR_SECRET: ci-compose-only-secret-at-least-32-characters
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:39.8690123Z ##[endgroup]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:40.3856733Z PASS: HTTP health, frontend, WebSocket authentication, 2 isolated visitors, 4 messages
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:40.3999472Z ##[group]Run docker compose down -v
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:40.3999750Z ^[[36;1mdocker compose down -v^[[0m
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:40.4056304Z shell: /usr/bin/bash -e {0}
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:40.4056529Z env:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:40.4056788Z   OPERATOR_SECRET: ci-compose-only-secret-at-least-32-characters
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:40.4057090Z ##[endgroup]
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:40.4685777Z  Container live-chat-support-demo-frontend-1  Stopping
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:40.9742410Z  Container live-chat-support-demo-frontend-1  Stopped
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:40.9742989Z  Container live-chat-support-demo-frontend-1  Removing
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:40.9836487Z  Container live-chat-support-demo-frontend-1  Removed
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:40.9837067Z  Container live-chat-support-demo-backend-1  Stopping
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:41.3786845Z  Container live-chat-support-demo-backend-1  Stopped
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:41.3787549Z  Container live-chat-support-demo-backend-1  Removing
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:41.3841394Z  Container live-chat-support-demo-backend-1  Removed
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:41.3842285Z  Container live-chat-support-demo-migrate-1  Stopping
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:41.3845110Z  Container live-chat-support-demo-migrate-1  Stopped
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:41.3845811Z  Container live-chat-support-demo-migrate-1  Removing
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:41.3898337Z  Container live-chat-support-demo-migrate-1  Removed
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:41.3898920Z  Container live-chat-support-demo-postgres-1  Stopping
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:41.6323986Z  Container live-chat-support-demo-postgres-1  Stopped
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:41.6325435Z  Container live-chat-support-demo-postgres-1  Removing
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:41.6380880Z  Container live-chat-support-demo-postgres-1  Removed
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:41.6387521Z  Volume live-chat-support-demo_chat-postgres  Removing
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:41.6391906Z  Network live-chat-support-demo_default  Removing
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:41.7216955Z  Network live-chat-support-demo_default  Removed
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:41.8876506Z  Volume live-chat-support-demo_chat-postgres  Removed
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:41.9003678Z Post job cleanup.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:42.0010738Z (node:7423) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:42.0011413Z (Use `node --trace-deprecation ...` to show where the warning was created)
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:42.0013808Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-ecfec2ab5dd9dc0fb9f0e5f1fea0be66b476e2e60888035d2ba11c9ab1956f4c, not saving cache.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:42.0155127Z Post job cleanup.
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:42.0842339Z [command]/usr/bin/git version
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:42.0873788Z git version 2.55.0
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:42.0903034Z Temporarily overriding HOME='CI_HOME/work/_temp/49373128-673f-492a-9c74-94824a181a13' before making global git config changes
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:42.0904482Z Adding repository directory to the temporary git global config as a safe directory
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:42.0908308Z [command]/usr/bin/git config --global --add safe.directory CI_HOME/work/Live-Chat-Support-Demo/Live-Chat-Support-Demo
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:42.0940832Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:42.0970366Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:42.1161300Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:42.1188253Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:42.1376153Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:42.1403710Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:42.1716394Z Cleaning up orphan processes
+compose-smoke	UNKNOWN STEP	2026-10-24T11:46:42.4211497Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

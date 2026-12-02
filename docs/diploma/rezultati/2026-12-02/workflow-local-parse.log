@@ -1,0 +1,21 @@
+validate
+actions/checkout@v4
+actions/setup-node@v4
+npm ci
+npm run prisma:generate -w backend
+npm run db:migrate -w backend
+npm run lint
+npm run typecheck
+npm run build
+Scan frontend bundle for server secrets
+npm test
+npx playwright install --with-deps chromium
+npm run test:e2e
+compose-smoke
+actions/checkout@v4
+actions/setup-node@v4
+npm ci
+docker compose up --build -d --wait --wait-timeout 240
+node scripts/compose-smoke.cjs
+docker compose logs --no-color
+docker compose down -v

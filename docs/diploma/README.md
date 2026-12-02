@@ -36,3 +36,10 @@ Surovi rezultati: [rezultati/](rezultati/). Merilni skript: [`scripts/bench/late
 ## Starejše delovne datoteke (P1–P4, 23. 10. 2026)
 
 [architecture.md](architecture.md), [database.md](database.md), [deployment.md](deployment.md), [gap-analysis.md](gap-analysis.md), [hypotheses.md](hypotheses.md), [implementation.md](implementation.md), [screenshots.md](screenshots.md), [security-audit.md](security-audit.md), [socket-events.md](socket-events.md), [technologies.md](technologies.md), [testing.md](testing.md). Ostajajo nespremenjene kot zgodovinski zapis faz. Kjer se razlikujejo od novega gradiva (npr. `deployment.md` pravi, da namestitve še ni bilo), velja novejše gradivo 01–08 in `gradivo/`.
+
+## Končna verifikacija – 2. december 2026
+
+- [Poročilo in dokazi H1–H3](rezultati/2026-12-02/REPORT.md)
+- [Meritve, ponovitve in primerjave](rezultati/2026-12-02/MEASURED-RESULTS.md)
+- [Popis testov in okolij](rezultati/2026-12-02/inventory.csv)
+- [Postopek reprodukcije](rezultati/2026-12-02/REPRODUCE.md)

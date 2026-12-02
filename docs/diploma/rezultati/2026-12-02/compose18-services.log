@@ -1,0 +1,94 @@
+frontend-1  |    ▲ Next.js 15.5.28
+frontend-1  |    - Local:        http://localhost:3000
+frontend-1  |    - Network:      http://0.0.0.0:3000
+frontend-1  | 
+frontend-1  |  ✓ Starting...
+frontend-1  |  ✓ Ready in 32ms
+backend-1   | {"level":"log","pid":1,"timestamp":1796212591015,"message":"Starting Nest application...","context":"NestFactory"}
+backend-1   | {"level":"log","pid":1,"timestamp":1796212591019,"message":"ConfigHostModule dependencies initialized","context":"InstanceLoader"}
+backend-1   | {"level":"log","pid":1,"timestamp":1796212591019,"message":"ConfigModule dependencies initialized","context":"InstanceLoader"}
+backend-1   | {"level":"log","pid":1,"timestamp":1796212591020,"message":"AppModule dependencies initialized","context":"InstanceLoader"}
+backend-1   | {"level":"log","pid":1,"timestamp":1796212591023,"message":"ChatGateway subscribed to the \"user_join\" message","context":"WebSocketsController"}
+migrate-1   | Prisma schema loaded from backend/prisma/schema.prisma
+postgres-1  | The files belonging to this database system will be owned by user "postgres".
+postgres-1  | This user must also own the server process.
+migrate-1   | Datasource "db": PostgreSQL database "chat", schema "public" at "postgres:5432"
+migrate-1   | 
+migrate-1   | 2 migrations found in prisma/migrations
+migrate-1   | 
+migrate-1   | Applying migration `202610230001_init`
+migrate-1   | Applying migration `202610270001_operator_last_read`
+migrate-1   | 
+migrate-1   | The following migration(s) have been applied:
+migrate-1   | 
+backend-1   | {"level":"log","pid":1,"timestamp":1796212591023,"message":"ChatGateway subscribed to the \"select_conversation\" message","context":"WebSocketsController"}
+backend-1   | {"level":"log","pid":1,"timestamp":1796212591023,"message":"ChatGateway subscribed to the \"mark_read\" message","context":"WebSocketsController"}
+backend-1   | {"level":"log","pid":1,"timestamp":1796212591023,"message":"ChatGateway subscribed to the \"send_message\" message","context":"WebSocketsController"}
+backend-1   | {"level":"log","pid":1,"timestamp":1796212591023,"message":"ChatGateway subscribed to the \"typing_start\" message","context":"WebSocketsController"}
+backend-1   | {"level":"log","pid":1,"timestamp":1796212591023,"message":"ChatGateway subscribed to the \"typing_stop\" message","context":"WebSocketsController"}
+backend-1   | {"level":"log","pid":1,"timestamp":1796212591023,"message":"HealthController {/}:","context":"RoutesResolver"}
+migrate-1   | migrations/
+migrate-1   |   └─ 202610230001_init/
+migrate-1   |     └─ migration.sql
+migrate-1   |   └─ 202610270001_operator_last_read/
+migrate-1   |     └─ migration.sql
+migrate-1   |       
+migrate-1   | All migrations have been successfully applied.
+backend-1   | {"level":"log","pid":1,"timestamp":1796212591025,"message":"Mapped {/, GET} route","context":"RouterExplorer"}
+postgres-1  | 
+postgres-1  | The database cluster will be initialized with locale "en_US.utf8".
+backend-1   | {"level":"log","pid":1,"timestamp":1796212591064,"message":"Nest application successfully started","context":"NestApplication"}
+postgres-1  | The default database encoding has accordingly been set to "UTF8".
+postgres-1  | The default text search configuration will be set to "english".
+postgres-1  | 
+postgres-1  | Data page checksums are enabled.
+postgres-1  | 
+postgres-1  | fixing permissions on existing directory /var/lib/postgresql/18/docker ... ok
+postgres-1  | creating subdirectories ... ok
+postgres-1  | selecting dynamic shared memory implementation ... posix
+postgres-1  | selecting default "max_connections" ... 100
+postgres-1  | selecting default "shared_buffers" ... 128MB
+postgres-1  | selecting default time zone ... UTC
+postgres-1  | creating configuration files ... ok
+postgres-1  | running bootstrap script ... ok
+postgres-1  | sh: locale: not found
+postgres-1  | 2026-12-02 11:56:24.894 UTC [40] WARNING:  no usable system locales were found
+postgres-1  | performing post-bootstrap initialization ... ok
+postgres-1  | initdb: warning: enabling "trust" authentication for local connections
+postgres-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgres-1  | syncing data to disk ... ok
+postgres-1  | 
+postgres-1  | 
+postgres-1  | Success. You can now start the database server using:
+postgres-1  | 
+postgres-1  |     pg_ctl -D /var/lib/postgresql/18/docker -l logfile start
+postgres-1  | 
+postgres-1  | waiting for server to start....2026-12-02 11:56:25.105 UTC [46] LOG:  starting PostgreSQL 18.6 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgres-1  | 2026-12-02 11:56:25.106 UTC [46] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-12-02 11:56:25.109 UTC [52] LOG:  database system was shut down at 2026-12-02 11:56:25 UTC
+postgres-1  | 2026-12-02 11:56:25.110 UTC [46] LOG:  database system is ready to accept connections
+postgres-1  |  done
+postgres-1  | server started
+postgres-1  | CREATE DATABASE
+postgres-1  | 
+postgres-1  | 
+postgres-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgres-1  | 
+postgres-1  | waiting for server to shut down....2026-12-02 11:56:25.246 UTC [46] LOG:  received fast shutdown request
+postgres-1  | 2026-12-02 11:56:25.247 UTC [46] LOG:  aborting any active transactions
+postgres-1  | 2026-12-02 11:56:25.249 UTC [46] LOG:  background worker "logical replication launcher" (PID 55) exited with exit code 1
+postgres-1  | 2026-12-02 11:56:25.249 UTC [50] LOG:  shutting down
+postgres-1  | 2026-12-02 11:56:25.250 UTC [50] LOG:  checkpoint starting: shutdown immediate
+postgres-1  | 2026-12-02 11:56:25.276 UTC [50] LOG:  checkpoint complete: wrote 943 buffers (5.8%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.013 s, sync=0.012 s, total=0.028 s; sync files=303, longest=0.004 s, average=0.001 s; distance=4362 kB, estimate=4362 kB; lsn=0/1BA8880, redo lsn=0/1BA8880
+postgres-1  | 2026-12-02 11:56:25.280 UTC [46] LOG:  database system is shut down
+postgres-1  |  done
+postgres-1  | server stopped
+postgres-1  | 
+postgres-1  | PostgreSQL init process complete; ready for start up.
+postgres-1  | 
+postgres-1  | 2026-12-02 11:56:25.372 UTC [1] LOG:  starting PostgreSQL 18.6 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgres-1  | 2026-12-02 11:56:25.372 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1  | 2026-12-02 11:56:25.372 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1  | 2026-12-02 11:56:25.374 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-12-02 11:56:25.376 UTC [68] LOG:  database system was shut down at 2026-12-02 11:56:25 UTC
+postgres-1  | 2026-12-02 11:56:25.378 UTC [1] LOG:  database system is ready to accept connections
