@@ -1,0 +1,28 @@
+
+> live-chat-support-demo-monorepo@2.0.0 test
+> npm test -w backend
+
+
+> live-chat-support-demo-backend@2.0.0 pretest
+> prisma generate
+
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to ./../node_modules/@prisma/client in 41ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+
+> live-chat-support-demo-backend@2.0.0 test
+> jest --runInBand
+
+PASS test/chat.spec.ts
+PASS test/security.spec.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       38 passed, 38 total
+Snapshots:   0 total
+Time:        4.523 s, estimated 5 s
+Ran all test suites.

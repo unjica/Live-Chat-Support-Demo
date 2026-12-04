@@ -1,0 +1,79 @@
+{
+  "kind": "visitors",
+  "level": 100,
+  "api": "http://127.0.0.1:43519",
+  "origin": "http://127.0.0.1:43520",
+  "postgresHost": "127.0.0.1:55519",
+  "joined": 100,
+  "connectedAtWorkStart": 100,
+  "handshakeMs": {
+    "n": 100,
+    "p50": 22.848458,
+    "p95": 23.541958,
+    "p99": 23.692,
+    "max": 32.149665999999996,
+    "mean": 22.953215379999982
+  },
+  "joinAckMs": {
+    "n": 100,
+    "p50": 8.233249999999998,
+    "p95": 16.275166,
+    "p99": 18.434292000000013,
+    "max": 18.854749999999996,
+    "mean": 8.969731220000002
+  },
+  "connectionFailures": 0,
+  "joinFailures": 0,
+  "activeVisitorSeconds": 0.074026916,
+  "activeWorkMs": 335.997166,
+  "correctness": {
+    "missing": 0,
+    "duplicate": 0,
+    "cross": 0,
+    "ordering": 0,
+    "mismatches": 0,
+    "persisted": 600,
+    "verifiedSixMessageConversations": 100,
+    "verificationMs": 14.886666999999989
+  },
+  "messages": {
+    "sent": 600,
+    "accepted": 600,
+    "acks": 600,
+    "persisted": 600,
+    "delivered": 600,
+    "rejected": 0,
+    "rateLimited": 0,
+    "timedOut": 0,
+    "ackLatencyMs": {
+      "n": 600,
+      "p50": 14.10345799999999,
+      "p95": 15.003500000000003,
+      "p99": 15.510749999999987,
+      "max": 18.580709,
+      "mean": 12.929719656666666
+    },
+    "deliveryLatencyMs": {
+      "n": 600,
+      "p50": 14.090875000000011,
+      "p95": 14.959500000000006,
+      "p99": 15.493290999999985,
+      "max": 18.548665999999983,
+      "mean": 12.891933508333333
+    },
+    "operatorToVisitorMs": {
+      "n": 100,
+      "p50": 7.787207999999993,
+      "p95": 9.224666000000013,
+      "p99": 9.296084000000008,
+      "max": 9.332083000000011,
+      "mean": 7.0644854200000005
+    }
+  },
+  "connections": {
+    "successful": 100,
+    "failed": 0
+  },
+  "elapsedMs": 444.59954200000004,
+  "unexpectedDisconnects": 0
+}

@@ -1,0 +1,33 @@
+
+> live-chat-support-demo-monorepo@2.0.0 typecheck
+> npm run typecheck --workspaces
+
+
+> live-chat-support-demo-frontend@2.0.0 typecheck
+> tsc --noEmit
+
+src/store/chatStore.ts(140,11): error TS18047: 'current.operatorLastReadSequence' is possibly 'null'.
+npm error Lifecycle script `typecheck` failed with error:
+npm error code 2
+npm error path /path/to/research-user/Documents/Live-Chat-Support-Demo-send-authorization/frontend
+npm error workspace live-chat-support-demo-frontend@2.0.0
+npm error location /path/to/research-user/Documents/Live-Chat-Support-Demo-send-authorization/frontend
+npm error command failed
+npm error command sh -c tsc --noEmit
+
+
+> live-chat-support-demo-backend@2.0.0 pretypecheck
+> prisma generate
+
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to ./../node_modules/@prisma/client in 27ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+
+> live-chat-support-demo-backend@2.0.0 typecheck
+> tsc --noEmit
+

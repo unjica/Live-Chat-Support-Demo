@@ -1,0 +1,433 @@
+diff --git a/backend/src/chat.gateway.ts b/backend/src/chat.gateway.ts
+index 5a80c9d..bfd25b0 100644
+--- a/backend/src/chat.gateway.ts
++++ b/backend/src/chat.gateway.ts
+@@ -87,6 +87,7 @@ export class SocketRateLimit implements CanActivate {
+ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
+   @WebSocketServer() server!: Server;
+   private offeredSequences = new WeakMap<Socket, Map<string, number>>();
++  private visitorSockets = new Map<string, number>();
+   private pendingSends = new Map<string, Promise<unknown>>();
+   private typingTimers = new Map<
+     string,
+@@ -120,22 +121,32 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
+     sequences.set(id, Math.max(sequences.get(id) ?? 0, sequence));
+     this.offeredSequences.set(s, sequences);
+   }
+-  private online() {
+-    return [
+-      ...new Set(
+-        [...this.server.sockets.sockets.values()]
+-          .map((s) => this.user(s))
+-          .filter((u) => u?.role === "visitor")
+-          .map((u) => u!.conversationId!),
+-      ),
+-    ];
++  private addPresence(s: Socket, conversationId: string) {
++    const count = this.visitorSockets.get(conversationId) ?? 0;
++    this.visitorSockets.set(conversationId, count + 1);
++    s.data.presentConversationId = conversationId;
++    if (count === 0)
++      this.server.to("operators").emit("visitor_presence", { conversationId, online: true });
++  }
++  private removePresence(s: Socket) {
++    const conversationId: string | undefined = s.data.presentConversationId;
++    if (!conversationId) return;
++    delete s.data.presentConversationId;
++    const count = this.visitorSockets.get(conversationId) ?? 1;
++    if (count > 1) this.visitorSockets.set(conversationId, count - 1);
++    else {
++      this.visitorSockets.delete(conversationId);
++      this.server.to("operators").emit("visitor_presence", { conversationId, online: false });
++    }
+   }
+   @SubscribeMessage("user_join")
+   async join(@ConnectedSocket() s: Socket, @MessageBody() raw: unknown) {
+     if (this.user(s) || s.data.joining) throw new Error("Already joined");
+     s.data.joining = true;
+     try {
+-      const result = await this.chat.join(await this.dto(JoinDto, raw));
++      const { newConversation, ...result } = await this.chat.join(await this.dto(JoinDto, raw));
++      // Creation is already committed, even if the visitor disconnects before its ACK.
++      if (newConversation) this.server.to("operators").emit("conversation_updated", newConversation);
+       if (!s.connected) throw new Error("Socket disconnected during join");
+       s.data.user = result.identity;
+       if (result.identity.expiresAt) {
+@@ -146,27 +157,22 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
+         };
+         expire();
+       }
++      const id = result.identity.conversationId;
++      // Subscribe before reading the snapshot so the operator also receives concurrent deltas.
+       if (result.identity.role === "admin") await s.join("operators");
+-      else await s.join(`conv:${result.identity.conversationId}`);
+-      const conversations =
+-        result.identity.role === "admin" ? await this.chat.list() : [];
+-      const page = result.identity.conversationId
+-        ? await this.chat.history({ conversationId: result.identity.conversationId })
++      else if (id) await s.join(`conv:${id}`);
++      const conversations = result.identity.role === "admin" ? await this.chat.list() : [];
++      const page = id
++        ? await this.chat.history({ conversationId: id })
+         : { history: [], nextCursor: null, hasMore: false };
+-      const online = this.online();
+-      this.server.to("operators").emit("conversations", await this.chat.list());
+-      this.server.to("operators").emit("visitors_online", online);
+-      if (result.identity.role === "visitor" && result.identity.conversationId)
+-        this.server.to("operators").emit("visitor_presence", {
+-          conversationId: result.identity.conversationId,
+-          online: true,
+-        });
++      if (!s.connected) throw new Error("Socket disconnected during join");
++      if (id) this.addPresence(s, id);
+       return {
+         ok: true,
+         ...result,
+         conversations,
+         ...page,
+-        online: result.identity.role === "admin" ? online : [],
++        online: result.identity.role === "admin" ? [...this.visitorSockets.keys()] : [],
+       };
+     } catch (error: unknown) {
+       clearTimeout(s.data.expiryTimer);
+@@ -174,7 +180,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
+       for (const room of [...s.rooms]) {
+         if (room !== s.id) await s.leave(room);
+       }
+-      this.server.to("operators").emit("visitors_online", this.online());
++      this.removePresence(s);
+       throw error;
+     } finally {
+       s.data.joining = false;
+@@ -281,12 +287,6 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
+           id: user.id,
+           conversationId: user.conversationId,
+         });
+-    const online = this.online();
+-    this.server.to("operators").emit("visitors_online", online);
+-    if (user?.role === "visitor" && user.conversationId && !online.includes(user.conversationId))
+-      this.server.to("operators").emit("visitor_presence", {
+-        conversationId: user.conversationId,
+-        online: false,
+-      });
++    this.removePresence(s);
+   }
+ }
+diff --git a/backend/src/chat.service.ts b/backend/src/chat.service.ts
+index ded821d..e002fa4 100644
+--- a/backend/src/chat.service.ts
++++ b/backend/src/chat.service.ts
+@@ -47,6 +47,15 @@ export class ChatService {
+         expiresAt: conversation.createdAt.getTime() + 30 * 24 * 60 * 60 * 1000,
+       } as Identity,
+       token,
++      newConversation: dto.token ? undefined : {
++        id: conversation.id,
++        visitorId: conversation.visitorId,
++        status: conversation.status,
++        createdAt: conversation.createdAt,
++        lastActivityAt: conversation.createdAt,
++        operatorLastReadSequence: conversation.operatorLastReadSequence,
++        lastMessage: null,
++      },
+     };
+   }
+   authorizeSocket(user: Identity | undefined, id: string): asserts user is Identity {
+diff --git a/backend/test/chat.spec.ts b/backend/test/chat.spec.ts
+index 4bb5ec9..7378da9 100644
+--- a/backend/test/chat.spec.ts
++++ b/backend/test/chat.spec.ts
+@@ -15,6 +15,7 @@ type Reply = {
+   history: { content: string; sequence: number }[];
+   message: { id: string; senderId: string; sequence: number };
+   operatorLastReadSequence?: number;
++  online?: string[];
+   nextCursor: number | null;
+   hasMore: boolean;
+ };
+@@ -599,3 +600,78 @@ test("send checks conversation status once and rejects foreign scope before data
+     lookup.mockRestore();
+   }
+ });
++
++test("join queries one snapshot for an operator and only publishes new conversation metadata", async () => {
++  // Start without any operator sockets from earlier cases.
++  sockets.forEach((s) => s.disconnect());
++  await delay();
++  const list = jest.spyOn(app.get(ChatService), "list");
++  try {
++    await visitor();
++    expect(list).not.toHaveBeenCalled();
++    const op = await connect();
++    const deltas: { id: string }[] = [];
++    const snapshots: unknown[] = [];
++    op.on("conversation_updated", (item) => deltas.push(item));
++    op.on("conversations", (item) => snapshots.push(item));
++    expect((await ack(op, "user_join", { role: "admin", secret })).ok).toBe(true);
++    expect(list).toHaveBeenCalledTimes(1);
++    const v = await visitor();
++    await ack(op, "select_conversation", { conversationId: v.r.identity.conversationId });
++    expect(deltas).toEqual([expect.objectContaining({ id: v.r.identity.conversationId, lastMessage: null })]);
++    expect(deltas[0]).not.toHaveProperty("tokenHash");
++    expect(snapshots).toHaveLength(0);
++    expect(list).toHaveBeenCalledTimes(1);
++  } finally { list.mockRestore(); }
++});
++
++test("operator receives new conversations during its snapshot and last-tab presence transitions", async () => {
++  const firstOp = await connect();
++  expect((await ack(firstOp, "user_join", { role: "admin", secret })).ok).toBe(true);
++  const secondOp = await connect();
++  const arrivals = [firstOp, secondOp].map((s) => {
++    const ids: string[] = [];
++    s.on("conversation_updated", (item) => ids.push(item.id));
++    return ids;
++  });
++  const presence = [firstOp, secondOp].map((s) => {
++    const events: { conversationId: string; online: boolean }[] = [];
++    s.on("visitor_presence", (event) => events.push(event));
++    return events;
++  });
++  const chat = app.get(ChatService);
++  const readList = chat.list.bind(chat);
++  let snapshotReady!: () => void;
++  let unblock!: () => void;
++  const ready = new Promise<void>((resolve) => { snapshotReady = resolve; });
++  const blocked = new Promise<void>((resolve) => { unblock = resolve; });
++  const list = jest.spyOn(chat, "list").mockImplementationOnce(async () => {
++    const snapshot = await readList();
++    snapshotReady();
++    await blocked;
++    return snapshot;
++  });
++  const join = ack(secondOp, "user_join", { role: "admin", secret });
++  try {
++    await ready;
++    const visitorTab = await visitor();
++    const id = visitorTab.r.identity.conversationId;
++    const otherTab = await connect();
++    expect((await ack(otherTab, "user_join", { role: "visitor", token: visitorTab.r.token })).ok).toBe(true);
++    visitorTab.s.disconnect();
++    await delay();
++    unblock();
++    const response = await join;
++    expect(response.ok).toBe(true);
++    expect(response.online).toContain(id);
++    for (const received of arrivals) expect(received.filter((item) => item === id)).toEqual([id]);
++    for (const received of presence)
++      expect(received.filter((item) => item.conversationId === id)).toEqual([{ conversationId: id, online: true }]);
++    otherTab.disconnect();
++    await delay();
++    for (const received of presence)
++      expect(received.filter((item) => item.conversationId === id)).toEqual([
++        { conversationId: id, online: true }, { conversationId: id, online: false },
++      ]);
++  } finally { unblock(); list.mockRestore(); }
++});
+diff --git a/e2e/chat.spec.ts b/e2e/chat.spec.ts
+index 1222fd1..5459182 100644
+--- a/e2e/chat.spec.ts
++++ b/e2e/chat.spec.ts
+@@ -349,3 +349,33 @@ test("large reconnect gap pauses at the socket limit and resumes its remaining p
+     await db.$disconnect();
+   }
+ });
++
++test("operator receives a targeted update for a visitor joining after login", async ({ browser }) => {
++  const ops = await browser.newContext();
++  const visitors = await browser.newContext();
++  const db = new PrismaClient();
++  let token: string | null = null;
++  try {
++    const operator = await ops.newPage();
++    await loginOperator(operator);
++    const visitor = await visitors.newPage();
++    await visitor.goto("/visitor");
++    await expect.poll(async () => {
++      token = await visitor.evaluate(() => localStorage.getItem("chat-token"));
++      return token;
++    }).toBeTruthy();
++    const conversation = await db.conversation.findUniqueOrThrow({
++      where: { tokenHash: createHash("sha256").update(token!).digest("hex") },
++    });
++    const row = operator.locator(`[data-conversation-id="${conversation.id}"]`);
++    await expect(row.getByText("online", { exact: true })).toBeVisible();
++    await visitor.getByRole("button", { name: "Open chat" }).click();
++    await send(visitor, "arrived after operator login");
++    await expect(row).toContainText("arrived after operator login");
++  } finally {
++    await visitors.close();
++    await ops.close();
++    if (token) await db.conversation.deleteMany({ where: { tokenHash: createHash("sha256").update(token).digest("hex") } });
++    await db.$disconnect();
++  }
++});
+diff --git a/frontend/src/lib/socket.ts b/frontend/src/lib/socket.ts
+index ff4d6dc..ddcb4c3 100644
+--- a/frontend/src/lib/socket.ts
++++ b/frontend/src/lib/socket.ts
+@@ -1,6 +1,6 @@
+ import { io, Socket } from "socket.io-client";
+ import { create } from "zustand";
+-import { useChatStore, ConversationMeta } from "@/store/chatStore";
++import { useChatStore } from "@/store/chatStore";
+ import { Message, UserRole } from "@/types";
+ import {
+   VISITOR_TOKEN_KEY,
+@@ -29,7 +29,11 @@ export const useConnectionStore = create<{
+ }>(() => ({ status: "Not connected", ready: false, conversationId: null, history: {} }));
+ let socket: Socket;
+ let generation = 0;
+-let beforeJoin: Message[] | null = [];
++let beforeJoin: (() => void)[] | null = [];
++function afterSnapshot(apply: () => void) {
++  if (beforeJoin) beforeJoin.push(apply);
++  else apply();
++}
+ const checkpoints = new Map<string, number>();
+ const synchronized = new Set<string>();
+ let credentials: {
+@@ -72,26 +76,17 @@ function toMs(v: string | number | Date | undefined): number | undefined {
+   return Number.isFinite(n) ? n : undefined;
+ }
+ function applyConversationList(list: ConversationListItem[]) {
+-  const state = useChatStore.getState();
+-  for (const c of list) {
+-    const meta: ConversationMeta = {
+-      id: c.id,
+-      createdAt: toMs(c.createdAt),
+-      lastActivityAt: toMs(c.lastActivityAt) ?? toMs(c.createdAt),
+-      operatorLastReadSequence: c.operatorLastReadSequence,
+-      lastPreview: c.lastMessage?.content,
+-      lastSenderId: c.lastMessage?.senderId,
+-      lastSequence: c.lastMessage?.sequence,
+-    };
+-    state.upsertConversationMeta(meta);
+-  }
+-  useChatStore.setState((s) => ({
+-    conversations: {
+-      ...Object.fromEntries(list.map((c) => [c.id, s.conversations[c.id] || []])),
+-      ...s.conversations,
+-    },
+-  }));
++  useChatStore.getState().upsertConversationMeta(list.map((c) => ({
++    id: c.id,
++    createdAt: toMs(c.createdAt),
++    lastActivityAt: toMs(c.lastActivityAt) ?? toMs(c.createdAt),
++    operatorLastReadSequence: c.operatorLastReadSequence,
++    lastPreview: c.lastMessage?.content,
++    lastSenderId: c.lastMessage?.senderId,
++    lastSequence: c.lastMessage?.sequence,
++  })));
+ }
++
+ async function request(event: string, payload: unknown): Promise<Reply> {
+   try {
+     return await getSocket().timeout(10000).emitWithAck(event, payload);
+@@ -146,8 +141,8 @@ async function join() {
+   const id = reply.identity.conversationId;
+   const buffered = beforeJoin ?? [];
+   beforeJoin = null;
+-  buffered.forEach(receiveLive);
+   state.setOnlineVisitors(reply.online || []);
++  buffered.forEach((apply) => apply());
+   useConnectionStore.setState({
+     status: "Connected",
+     ready: true,
+@@ -193,33 +188,25 @@ export function initializeSocket() {
+   socket.on("error", (error: string) =>
+     useErrorStore.getState().setError(error),
+   );
+-  socket.on("receive_message", (m: Message) => {
+-    if (beforeJoin) beforeJoin.push(m);
+-    else receiveLive(m);
+-  });
+-  socket.on("conversations", (list: ConversationListItem[]) =>
+-    applyConversationList(list),
++  socket.on("receive_message", (m: Message) => afterSnapshot(() => receiveLive(m)));
++  socket.on("conversation_updated", (item: ConversationListItem) =>
++    afterSnapshot(() => applyConversationList([item])),
+   );
+-  socket.on("conversation_read", (p: { conversationId: string; operatorLastReadSequence: number }) => {
+-    useChatStore.getState().setOperatorLastRead(p.conversationId, p.operatorLastReadSequence);
+-  });
+-  socket.on("visitors_online", (ids: string[]) =>
+-    useChatStore.getState().setOnlineVisitors(ids),
++  socket.on("conversation_read", (p: { conversationId: string; operatorLastReadSequence: number }) =>
++    afterSnapshot(() => useChatStore.getState().setOperatorLastRead(p.conversationId, p.operatorLastReadSequence)),
+   );
+   socket.on(
+     "visitor_presence",
+-    (p: { conversationId: string; online: boolean }) => {
++    (p: { conversationId: string; online: boolean }) => afterSnapshot(() => {
+       const s = useChatStore.getState();
+       s.updateOnlineStatus(p.conversationId, p.online);
+-      const notices = s.presenceNotices[p.conversationId] || [];
+-      const last = notices[notices.length - 1];
+-      // visitors_online may arrive first and clear the set; trust this event.
++      const last = s.presenceNotices[p.conversationId]?.at(-1);
+       if (!p.online) {
+         if (last?.kind !== "left") s.addPresenceNotice(p.conversationId, "left");
+       } else if (last?.kind === "left") {
+         s.addPresenceNotice(p.conversationId, "returned");
+       }
+-    },
++    }),
+   );
+   for (const [event, typing] of [
+     ["user_typing", true],
+diff --git a/frontend/src/store/chatStore.ts b/frontend/src/store/chatStore.ts
+index a9da254..6b82ff6 100644
+--- a/frontend/src/store/chatStore.ts
++++ b/frontend/src/store/chatStore.ts
+@@ -40,7 +40,7 @@ interface ChatState {
+   updateOnlineStatus: (id: string, online: boolean) => void;
+   setOnlineVisitors: (ids: string[]) => void;
+   setTypingUser: (id: string, typing: boolean) => void;
+-  upsertConversationMeta: (meta: ConversationMeta) => void;
++  upsertConversationMeta: (items: ConversationMeta[]) => void;
+   setOperatorLastRead: (id: string, sequence: number) => void;
+   addPresenceNotice: (conversationId: string, kind: "left" | "returned") => void;
+   clearChat: () => void;
+@@ -114,24 +114,24 @@ export const useChatStore = create<ChatState>((set, get) => ({
+       else ids.delete(id);
+       return { typingUserIds: ids };
+     }),
+-  upsertConversationMeta: (meta) =>
++  upsertConversationMeta: (items) =>
+     set((s) => {
+-      const previous = s.conversationMeta[meta.id];
+-      const latest = (previous?.lastSequence ?? 0) > (meta.lastSequence ?? 0)
+-        ? { ...meta, ...previous }
+-        : { ...previous, ...meta };
+-      return {
+-        conversationMeta: {
+-          ...s.conversationMeta,
+-          [meta.id]: {
+-            ...latest,
+-            operatorLastReadSequence: Math.max(
+-              previous?.operatorLastReadSequence ?? 0,
+-              meta.operatorLastReadSequence ?? 0,
+-            ),
+-          },
+-        },
+-      };
++      if (!items.length) return s;
++      const conversationMeta = { ...s.conversationMeta };
++      for (const meta of items) {
++        const previous = conversationMeta[meta.id];
++        const latest = (previous?.lastSequence ?? 0) > (meta.lastSequence ?? 0)
++          ? { ...meta, ...previous }
++          : { ...previous, ...meta };
++        conversationMeta[meta.id] = {
++          ...latest,
++          operatorLastReadSequence: Math.max(
++            previous?.operatorLastReadSequence ?? 0,
++            meta.operatorLastReadSequence ?? 0,
++          ),
++        };
++      }
++      return { conversationMeta };
+     }),
+   setOperatorLastRead: (id, sequence) =>
+     set((s) => ({

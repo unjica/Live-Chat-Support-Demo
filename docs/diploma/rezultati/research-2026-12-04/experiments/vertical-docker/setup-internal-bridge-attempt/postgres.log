@@ -1,0 +1,60 @@
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are enabled.
+
+fixing permissions on existing directory /var/lib/postgresql/18/docker ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+sh: locale: not found
+2026-12-03 07:04:19.326 UTC [40] WARNING:  no usable system locales were found
+performing post-bootstrap initialization ... ok
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/18/docker -l logfile start
+
+waiting for server to start....2026-12-03 07:04:19.684 UTC [46] LOG:  starting PostgreSQL 18.6 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-03 07:04:19.685 UTC [46] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-03 07:04:19.689 UTC [52] LOG:  database system was shut down at 2026-12-03 07:04:19 UTC
+2026-12-03 07:04:19.691 UTC [46] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-12-03 07:04:19.857 UTC [46] LOG:  received fast shutdown request
+2026-12-03 07:04:19.857 UTC [46] LOG:  aborting any active transactions
+2026-12-03 07:04:19.858 UTC [46] LOG:  background worker "logical replication launcher" (PID 55) exited with exit code 1
+2026-12-03 07:04:19.860 UTC [50] LOG:  shutting down
+2026-12-03 07:04:19.860 UTC [50] LOG:  checkpoint starting: shutdown immediate
+2026-12-03 07:04:19.889 UTC [50] LOG:  checkpoint complete: wrote 943 buffers (5.8%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.017 s, sync=0.012 s, total=0.030 s; sync files=303, longest=0.005 s, average=0.001 s; distance=4362 kB, estimate=4362 kB; lsn=0/1BA8880, redo lsn=0/1BA8880
+2026-12-03 07:04:19.894 UTC [46] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-12-03 07:04:19.974 UTC [1] LOG:  starting PostgreSQL 18.6 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-03 07:04:19.974 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-03 07:04:19.974 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-03 07:04:19.975 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-03 07:04:19.979 UTC [68] LOG:  database system was shut down at 2026-12-03 07:04:19 UTC
+2026-12-03 07:04:19.981 UTC [1] LOG:  database system is ready to accept connections
+2026-12-03 07:04:59.073 UTC [66] LOG:  checkpoint starting: immediate force wait
+2026-12-03 07:04:59.098 UTC [66] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 3 SLRU buffers; 1 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.002 s, total=0.026 s; sync files=5, longest=0.001 s, average=0.001 s; distance=4427 kB, estimate=4427 kB; lsn=0/1FFB678, redo lsn=0/1FFB620

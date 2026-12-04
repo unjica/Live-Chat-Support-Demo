@@ -1,0 +1,2256 @@
+[
+  {
+    "config": "XS",
+    "offeredRate": 100,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 100,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 10,
+      "joined": 10,
+      "offerStartEpochMs": 1796281513760.5044,
+      "sendWindowMs": 3990.625708,
+      "targetWindowSeconds": 4,
+      "offeredRate": 100,
+      "plannedMessages": 400,
+      "achievedSendRate": 100.23490782363295,
+      "messagesEmittedInTargetWindow": 400,
+      "lastDeliveryEpochMs": 1796281517755.9727,
+      "offerEndEpochMs": 1796281517751.1313,
+      "drainMs": 4.8414169999996375,
+      "goodputPerSecond": 100.11345043916486,
+      "deliveredDuringOffer": 400,
+      "schedulingLagMs": {
+        "n": 400,
+        "p50": 0.6289160000000038,
+        "p95": 1.1550830000000474,
+        "p99": 1.3592080000000806,
+        "max": 1.6722909999998592,
+        "mean": 0.6163617474999559
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 401,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 47.26645800000006
+      },
+      "messages": {
+        "sent": 400,
+        "accepted": 400,
+        "acks": 400,
+        "persisted": 400,
+        "delivered": 400,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 400,
+          "p50": 2.848750000000109,
+          "p95": 4.789417000000412,
+          "p99": 5.555292000000009,
+          "max": 11.01600000000002,
+          "mean": 3.0147619850000016
+        },
+        "deliveryLatencyMs": {
+          "n": 400,
+          "p50": 2.8323749999999563,
+          "p95": 4.752707999999984,
+          "p99": 5.478250000000116,
+          "max": 11.107458000000008,
+          "mean": 2.999248447500007
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 10,
+        "failed": 0
+      },
+      "elapsedMs": 4394.969959,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 94258,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:05:12.921837422Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=1000000000 memory=1073741824 swap=1073741824 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "100000 100000",
+      "1073741824",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 20,
+      "sampledWindowMs": 3905,
+      "meanCpuPercentOfOneCore": 19.76166453265045,
+      "sampledPeakRssMiB": 111.74609375,
+      "throttledPeriods": 0,
+      "throttledMs": 0.0
+    },
+    "lifetimePeakRssMiB": 112.59375,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "XS",
+    "offeredRate": 500,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 500,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 20,
+      "joined": 20,
+      "offerStartEpochMs": 1796281519403.9463,
+      "sendWindowMs": 3999.3108329999995,
+      "targetWindowSeconds": 4,
+      "offeredRate": 500,
+      "plannedMessages": 2000,
+      "achievedSendRate": 500.0861607197812,
+      "messagesEmittedInTargetWindow": 2000,
+      "lastDeliveryEpochMs": 1796281523404.5166,
+      "offerEndEpochMs": 1796281523403.2593,
+      "drainMs": 1.2572500000005675,
+      "goodputPerSecond": 499.92899970851465,
+      "deliveredDuringOffer": 1999,
+      "schedulingLagMs": {
+        "n": 2000,
+        "p50": 0.6137499999999818,
+        "p95": 1.169582999999875,
+        "p99": 1.448790999999801,
+        "max": 1.8761659999995572,
+        "mean": 0.6255882084998721
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 2001,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 42.349459000000024
+      },
+      "messages": {
+        "sent": 2000,
+        "accepted": 2000,
+        "acks": 2000,
+        "persisted": 2000,
+        "delivered": 2000,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 2000,
+          "p50": 1.2324160000000575,
+          "p95": 1.708625000000211,
+          "p99": 3.764499999999998,
+          "max": 37.50479200000018,
+          "mean": 1.482750612999997
+        },
+        "deliveryLatencyMs": {
+          "n": 2000,
+          "p50": 1.2062080000000606,
+          "p95": 1.703375000000051,
+          "p99": 3.611041,
+          "max": 37.408584000000246,
+          "mean": 1.4565516770000029
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 20,
+        "failed": 0
+      },
+      "elapsedMs": 4481.26775,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 94641,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:05:18.5668838Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=1000000000 memory=1073741824 swap=1073741824 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "100000 100000",
+      "1073741824",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 20,
+      "sampledWindowMs": 3858,
+      "meanCpuPercentOfOneCore": 39.40842405391395,
+      "sampledPeakRssMiB": 126.0390625,
+      "throttledPeriods": 1,
+      "throttledMs": 32.881
+    },
+    "lifetimePeakRssMiB": 126.0390625,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "XS",
+    "offeredRate": 1000,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 1000,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 40,
+      "joined": 40,
+      "offerStartEpochMs": 1796281525113.6482,
+      "sendWindowMs": 3999.2880000000005,
+      "targetWindowSeconds": 4,
+      "offeredRate": 1000,
+      "plannedMessages": 4000,
+      "achievedSendRate": 1000.1780316896406,
+      "messagesEmittedInTargetWindow": 4000,
+      "lastDeliveryEpochMs": 1796281529113.7178,
+      "offerEndEpochMs": 1796281529112.943,
+      "drainMs": 0.7747499999995853,
+      "goodputPerSecond": 999.9843127460939,
+      "deliveredDuringOffer": 3999,
+      "schedulingLagMs": {
+        "n": 4000,
+        "p50": 0.2887909999999465,
+        "p95": 1.1796250000002146,
+        "p99": 1.915625000000091,
+        "max": 2.1052910000000793,
+        "mean": 0.4698149810000871
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 4001,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 49.04479199999969
+      },
+      "messages": {
+        "sent": 4000,
+        "accepted": 4000,
+        "acks": 4000,
+        "persisted": 4000,
+        "delivered": 4000,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 4000,
+          "p50": 0.9989580000001297,
+          "p95": 1.540124999999989,
+          "p99": 3.0199170000000777,
+          "max": 17.757916000000023,
+          "mean": 1.1175740402499996
+        },
+        "deliveryLatencyMs": {
+          "n": 4000,
+          "p50": 0.9740000000001601,
+          "p95": 1.5259589999999434,
+          "p99": 3.0036250000000564,
+          "max": 17.522958000000017,
+          "mean": 1.0973676197500044
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 40,
+        "failed": 0
+      },
+      "elapsedMs": 4538.207125,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 95018,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:05:24.214167261Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=1000000000 memory=1073741824 swap=1073741824 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "100000 100000",
+      "1073741824",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 19,
+      "sampledWindowMs": 3653,
+      "meanCpuPercentOfOneCore": 60.18135778811935,
+      "sampledPeakRssMiB": 129.05859375,
+      "throttledPeriods": 0,
+      "throttledMs": 0.0
+    },
+    "lifetimePeakRssMiB": 129.421875,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "XS",
+    "offeredRate": 2500,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 2500,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 100,
+      "joined": 100,
+      "offerStartEpochMs": 1796281530640.1191,
+      "sendWindowMs": 4000.47125,
+      "targetWindowSeconds": 4,
+      "offeredRate": 2500,
+      "plannedMessages": 10000,
+      "achievedSendRate": 2499.705503445375,
+      "messagesEmittedInTargetWindow": 9997,
+      "lastDeliveryEpochMs": 1796281536308.3545,
+      "offerEndEpochMs": 1796281534640.598,
+      "drainMs": 1667.7565410000002,
+      "goodputPerSecond": 1764.2198529632096,
+      "deliveredDuringOffer": 4413,
+      "schedulingLagMs": {
+        "n": 10000,
+        "p50": 0.5862499999998363,
+        "p95": 1.144125000000031,
+        "p99": 1.421416000000022,
+        "max": 2.340332999999987,
+        "mean": 0.5917166284999249
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 10001,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 103.89441699999952
+      },
+      "messages": {
+        "sent": 10000,
+        "accepted": 10000,
+        "acks": 10000,
+        "persisted": 10000,
+        "delivered": 10000,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 10000,
+          "p50": 1849.6764589999998,
+          "p95": 2255.504125,
+          "p99": 2345.767167,
+          "max": 2449.273458,
+          "mean": 1711.761979532599
+        },
+        "deliveryLatencyMs": {
+          "n": 10000,
+          "p50": 1849.667292,
+          "p95": 2255.4847910000003,
+          "p99": 2345.7186250000004,
+          "max": 2449.212792,
+          "mean": 1711.6943201558963
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 100,
+        "failed": 0
+      },
+      "elapsedMs": 6343.9245,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 95418,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:05:29.908763138Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=1000000000 memory=1073741824 swap=1073741824 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "100000 100000",
+      "1073741824",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 26,
+      "sampledWindowMs": 5372,
+      "meanCpuPercentOfOneCore": 99.04294489947878,
+      "sampledPeakRssMiB": 196.08984375,
+      "throttledPeriods": 54,
+      "throttledMs": 11038.395
+    },
+    "lifetimePeakRssMiB": 196.68359375,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "XS",
+    "offeredRate": 5000,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 5000,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 200,
+      "joined": 200,
+      "offerStartEpochMs": 1796281538498.6584,
+      "sendWindowMs": 4000.3840829999995,
+      "targetWindowSeconds": 4,
+      "offeredRate": 5000,
+      "plannedMessages": 20000,
+      "achievedSendRate": 4999.519942345497,
+      "messagesEmittedInTargetWindow": 19996,
+      "lastDeliveryEpochMs": 1796281548715.0366,
+      "offerEndEpochMs": 1796281542499.0508,
+      "drainMs": 6215.985792000001,
+      "goodputPerSecond": 1957.6425134079243,
+      "deliveredDuringOffer": 2836,
+      "schedulingLagMs": {
+        "n": 20000,
+        "p50": 0.6010829999997895,
+        "p95": 1.143750000000182,
+        "p99": 1.3709170000001905,
+        "max": 3.070791999999983,
+        "mean": 0.6087623179999824
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 20001,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 156.06854199999907
+      },
+      "messages": {
+        "sent": 20000,
+        "accepted": 20000,
+        "acks": 20000,
+        "persisted": 20000,
+        "delivered": 20000,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 20000,
+          "p50": 4760.142083000001,
+          "p95": 6074.773374999999,
+          "p99": 6232.104874999999,
+          "max": 6319.3997500000005,
+          "mean": 4529.189813603387
+        },
+        "deliveryLatencyMs": {
+          "n": 20000,
+          "p50": 4760.116833,
+          "p95": 6074.740416999999,
+          "p99": 6232.060667,
+          "max": 6319.382250000001,
+          "mean": 4529.129613262224
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 200,
+        "failed": 0
+      },
+      "elapsedMs": 11311.986834,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 95901,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:05:37.156069919Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=1000000000 memory=1073741824 swap=1073741824 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "100000 100000",
+      "1073741824",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 48,
+      "sampledWindowMs": 10023,
+      "meanCpuPercentOfOneCore": 99.91226179786491,
+      "sampledPeakRssMiB": 318.9921875,
+      "throttledPeriods": 100,
+      "throttledMs": 17768.473
+    },
+    "lifetimePeakRssMiB": 318.9921875,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "XS",
+    "offeredRate": 7500,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 7500,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 300,
+      "joined": 300,
+      "offerStartEpochMs": 1796281551328.771,
+      "sendWindowMs": 4000.8653329999997,
+      "targetWindowSeconds": 4,
+      "offeredRate": 7500,
+      "plannedMessages": 30000,
+      "achievedSendRate": 7498.377851549646,
+      "messagesEmittedInTargetWindow": 29998,
+      "lastDeliveryEpochMs": 1796281566075.206,
+      "offerEndEpochMs": 1796281555329.6465,
+      "drainMs": 10745.559417,
+      "goodputPerSecond": 2034.3914208764397,
+      "deliveredDuringOffer": 2043,
+      "schedulingLagMs": {
+        "n": 30000,
+        "p50": 0.5967916666668316,
+        "p95": 1.138582999999926,
+        "p99": 1.2512083333331248,
+        "max": 3.6141659999993863,
+        "mean": 0.6035350489332297
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 30001,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 170.8944589999992
+      },
+      "messages": {
+        "sent": 30000,
+        "accepted": 30000,
+        "acks": 30000,
+        "persisted": 30000,
+        "delivered": 30000,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 30000,
+          "p50": 7453.555708,
+          "p95": 10443.098542,
+          "p99": 10711.637458,
+          "max": 10799.974708000002,
+          "mean": 7196.3235419193725
+        },
+        "deliveryLatencyMs": {
+          "n": 30000,
+          "p50": 7453.51125,
+          "p95": 10443.058042,
+          "p99": 10711.597458,
+          "max": 10800.007042000001,
+          "mean": 7196.2711293926495
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 300,
+        "failed": 0
+      },
+      "elapsedMs": 16192.342125000001,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 96481,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:05:49.665895092Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=1000000000 memory=1073741824 swap=1073741824 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "100000 100000",
+      "1073741824",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 70,
+      "sampledWindowMs": 14620,
+      "meanCpuPercentOfOneCore": 99.51483584131327,
+      "sampledPeakRssMiB": 455.1953125,
+      "throttledPeriods": 146,
+      "throttledMs": 23427.08
+    },
+    "lifetimePeakRssMiB": 455.52734375,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "XS",
+    "offeredRate": 10000,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 10000,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 400,
+      "joined": 400,
+      "offerStartEpochMs": 1796281569154.5684,
+      "sendWindowMs": 4000.7155,
+      "targetWindowSeconds": 4,
+      "offeredRate": 10000,
+      "plannedMessages": 40000,
+      "achievedSendRate": 9998.211569905432,
+      "messagesEmittedInTargetWindow": 39994,
+      "lastDeliveryEpochMs": 1796281588705.1704,
+      "offerEndEpochMs": 1796281573155.2908,
+      "drainMs": 15549.879667,
+      "goodputPerSecond": 2045.9735193901986,
+      "deliveredDuringOffer": 1175,
+      "schedulingLagMs": {
+        "n": 40000,
+        "p50": 0.6045839999997042,
+        "p95": 1.1489590000001044,
+        "p99": 1.374250000000302,
+        "max": 10.38525000000027,
+        "mean": 0.623967924725084
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 40001,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 209.2428749999999
+      },
+      "messages": {
+        "sent": 40000,
+        "accepted": 40000,
+        "acks": 40000,
+        "persisted": 40000,
+        "delivered": 40000,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 40000,
+          "p50": 10070.787042,
+          "p95": 15073.489625,
+          "p99": 15483.506834,
+          "max": 15587.320750000003,
+          "mean": 10094.929169448704
+        },
+        "deliveryLatencyMs": {
+          "n": 40000,
+          "p50": 10070.765041999999,
+          "p95": 15073.461333000001,
+          "p99": 15483.410500000002,
+          "max": 15587.354,
+          "mean": 10094.868127596968
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 400,
+        "failed": 0
+      },
+      "elapsedMs": 21412.034208,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 97220,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:06:07.124347544Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=1000000000 memory=1073741824 swap=1073741824 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "100000 100000",
+      "1073741824",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 94,
+      "sampledWindowMs": 19497,
+      "meanCpuPercentOfOneCore": 99.53740062573729,
+      "sampledPeakRssMiB": 552.71875,
+      "throttledPeriods": 195,
+      "throttledMs": 33305.916
+    },
+    "lifetimePeakRssMiB": 552.71875,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "S",
+    "offeredRate": 100,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 100,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 10,
+      "joined": 10,
+      "offerStartEpochMs": 1796281590619.7349,
+      "sendWindowMs": 3990.3770830000003,
+      "targetWindowSeconds": 4,
+      "offeredRate": 100,
+      "plannedMessages": 400,
+      "achievedSendRate": 100.24115307400385,
+      "messagesEmittedInTargetWindow": 400,
+      "lastDeliveryEpochMs": 1796281594614.6711,
+      "offerEndEpochMs": 1796281594610.1133,
+      "drainMs": 4.557916999999179,
+      "goodputPerSecond": 100.12678554219282,
+      "deliveredDuringOffer": 400,
+      "schedulingLagMs": {
+        "n": 400,
+        "p50": 0.6827920000000063,
+        "p95": 1.2157079999997222,
+        "p99": 1.5977080000000115,
+        "max": 1.6522919999997612,
+        "mean": 0.6686055249999571
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 401,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 30.29741699999977
+      },
+      "messages": {
+        "sent": 400,
+        "accepted": 400,
+        "acks": 400,
+        "persisted": 400,
+        "delivered": 400,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 400,
+          "p50": 2.750583000000006,
+          "p95": 5.3613339999999425,
+          "p99": 5.827374999999847,
+          "max": 6.731499999999983,
+          "mean": 3.288623735000008
+        },
+        "deliveryLatencyMs": {
+          "n": 400,
+          "p50": 2.743582999999944,
+          "p95": 5.4155000000000655,
+          "p99": 5.812084000000141,
+          "max": 6.8250000000000455,
+          "mean": 3.2883568875000067
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 10,
+        "failed": 0
+      },
+      "elapsedMs": 4337.528416,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 98143,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:06:30.130379097Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=2000000000 memory=2147483648 swap=2147483648 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "200000 100000",
+      "2147483648",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 19,
+      "sampledWindowMs": 3680,
+      "meanCpuPercentOfOneCore": 21.77595108695652,
+      "sampledPeakRssMiB": 120.359375,
+      "throttledPeriods": 0,
+      "throttledMs": 0.0
+    },
+    "lifetimePeakRssMiB": 120.9453125,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "S",
+    "offeredRate": 500,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 500,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 20,
+      "joined": 20,
+      "offerStartEpochMs": 1796281595972.8926,
+      "sendWindowMs": 3999.292375,
+      "targetWindowSeconds": 4,
+      "offeredRate": 500,
+      "plannedMessages": 2000,
+      "achievedSendRate": 500.08846877567936,
+      "messagesEmittedInTargetWindow": 2000,
+      "lastDeliveryEpochMs": 1796281599973.481,
+      "offerEndEpochMs": 1796281599972.187,
+      "drainMs": 1.29424999999992,
+      "goodputPerSecond": 499.926682627451,
+      "deliveredDuringOffer": 1999,
+      "schedulingLagMs": {
+        "n": 2000,
+        "p50": 0.6010420000002341,
+        "p95": 1.1638750000001892,
+        "p99": 1.3373330000000578,
+        "max": 5.258707999999842,
+        "mean": 0.6183891835000543
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 2001,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 28.629792000000634
+      },
+      "messages": {
+        "sent": 2000,
+        "accepted": 2000,
+        "acks": 2000,
+        "persisted": 2000,
+        "delivered": 2000,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 2000,
+          "p50": 1.2465000000001965,
+          "p95": 1.603458000000046,
+          "p99": 2.489749999999731,
+          "max": 5.737458000000061,
+          "mean": 1.2989924114999987
+        },
+        "deliveryLatencyMs": {
+          "n": 2000,
+          "p50": 1.2154579999998987,
+          "p95": 1.590334000000098,
+          "p99": 2.348666000000094,
+          "max": 5.695083000000068,
+          "mean": 1.2733655475000016
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 20,
+        "failed": 0
+      },
+      "elapsedMs": 4387.275333,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 98519,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:06:35.444349793Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=2000000000 memory=2147483648 swap=2147483648 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "200000 100000",
+      "2147483648",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 20,
+      "sampledWindowMs": 3846,
+      "meanCpuPercentOfOneCore": 39.27002080083203,
+      "sampledPeakRssMiB": 138.5,
+      "throttledPeriods": 0,
+      "throttledMs": 0.0
+    },
+    "lifetimePeakRssMiB": 138.5,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "S",
+    "offeredRate": 1000,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 1000,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 40,
+      "joined": 40,
+      "offerStartEpochMs": 1796281601329.469,
+      "sendWindowMs": 3999.2725,
+      "targetWindowSeconds": 4,
+      "offeredRate": 1000,
+      "plannedMessages": 4000,
+      "achievedSendRate": 1000.1819080845329,
+      "messagesEmittedInTargetWindow": 4000,
+      "lastDeliveryEpochMs": 1796281605329.6235,
+      "offerEndEpochMs": 1796281605328.7454,
+      "drainMs": 0.8781669999998485,
+      "goodputPerSecond": 999.9623346687307,
+      "deliveredDuringOffer": 3998,
+      "schedulingLagMs": {
+        "n": 4000,
+        "p50": 0.3199170000002596,
+        "p95": 1.2086670000003323,
+        "p99": 1.248417000000245,
+        "max": 3.090832999999975,
+        "mean": 0.45489753000013666
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 4001,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 48.65887500000008
+      },
+      "messages": {
+        "sent": 4000,
+        "accepted": 4000,
+        "acks": 4000,
+        "persisted": 4000,
+        "delivered": 4000,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 4000,
+          "p50": 1.0266249999999673,
+          "p95": 1.903291999999965,
+          "p99": 2.998874999999998,
+          "max": 8.370874999999614,
+          "mean": 1.1440365687499974
+        },
+        "deliveryLatencyMs": {
+          "n": 4000,
+          "p50": 0.9972920000000158,
+          "p95": 1.8836670000000595,
+          "p99": 2.961917000000085,
+          "max": 8.356082999999671,
+          "mean": 1.1208541165000006
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 40,
+        "failed": 0
+      },
+      "elapsedMs": 4478.957959,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 98897,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:06:40.735063629Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=2000000000 memory=2147483648 swap=2147483648 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "200000 100000",
+      "2147483648",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 20,
+      "sampledWindowMs": 3842,
+      "meanCpuPercentOfOneCore": 65.86858407079646,
+      "sampledPeakRssMiB": 141.48828125,
+      "throttledPeriods": 0,
+      "throttledMs": 0.0
+    },
+    "lifetimePeakRssMiB": 141.48828125,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "S",
+    "offeredRate": 2500,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 2500,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 100,
+      "joined": 100,
+      "offerStartEpochMs": 1796281606805.614,
+      "sendWindowMs": 4000.088208,
+      "targetWindowSeconds": 4,
+      "offeredRate": 2500,
+      "plannedMessages": 10000,
+      "achievedSendRate": 2499.9448712157,
+      "messagesEmittedInTargetWindow": 9998,
+      "lastDeliveryEpochMs": 1796281610807.0862,
+      "offerEndEpochMs": 1796281610805.704,
+      "drainMs": 1.3820420000001832,
+      "goodputPerSecond": 2499.0814313813776,
+      "deliveredDuringOffer": 9996,
+      "schedulingLagMs": {
+        "n": 10000,
+        "p50": 0.5121249999997417,
+        "p95": 1.2456660000000284,
+        "p99": 1.8867910000003576,
+        "max": 2.1144580000000133,
+        "mean": 0.55966384800002
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 10001,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 88.11574999999993
+      },
+      "messages": {
+        "sent": 10000,
+        "accepted": 10000,
+        "acks": 10000,
+        "persisted": 10000,
+        "delivered": 10000,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 10000,
+          "p50": 1.1393750000002,
+          "p95": 3.1122499999999036,
+          "p99": 16.105458,
+          "max": 42.579041000000075,
+          "mean": 1.6820480217999971
+        },
+        "deliveryLatencyMs": {
+          "n": 10000,
+          "p50": 1.1225840000000744,
+          "p95": 3.067417000000205,
+          "p99": 16.133625000000052,
+          "max": 42.516208000000006,
+          "mean": 1.6681134046999986
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 100,
+        "failed": 0
+      },
+      "elapsedMs": 4595.3232499999995,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 99301,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:06:46.138947465Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=2000000000 memory=2147483648 swap=2147483648 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "200000 100000",
+      "2147483648",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 20,
+      "sampledWindowMs": 3844,
+      "meanCpuPercentOfOneCore": 130.49721644120706,
+      "sampledPeakRssMiB": 156.98828125,
+      "throttledPeriods": 3,
+      "throttledMs": 120.237
+    },
+    "lifetimePeakRssMiB": 159.6015625,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "S",
+    "offeredRate": 5000,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 5000,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 200,
+      "joined": 200,
+      "offerStartEpochMs": 1796281612427.33,
+      "sendWindowMs": 4000.4273339999995,
+      "targetWindowSeconds": 4,
+      "offeredRate": 5000,
+      "plannedMessages": 20000,
+      "achievedSendRate": 4999.465889560888,
+      "messagesEmittedInTargetWindow": 19997,
+      "lastDeliveryEpochMs": 1796281618827.5308,
+      "offerEndEpochMs": 1796281616427.7646,
+      "drainMs": 2399.766000000001,
+      "goodputPerSecond": 3124.9056014844437,
+      "deliveredDuringOffer": 8019,
+      "schedulingLagMs": {
+        "n": 20000,
+        "p50": 0.5763340000003154,
+        "p95": 1.1730839999999034,
+        "p99": 1.5613749999999982,
+        "max": 2.044624999999769,
+        "mean": 0.6016912822999645
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 20001,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 138.63858299999993
+      },
+      "messages": {
+        "sent": 20000,
+        "accepted": 20000,
+        "acks": 20000,
+        "persisted": 20000,
+        "delivered": 20000,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 20000,
+          "p50": 2384.446291,
+          "p95": 2495.613042,
+          "p99": 2525.0022499999995,
+          "max": 2560.477792,
+          "mean": 1996.1813086148054
+        },
+        "deliveryLatencyMs": {
+          "n": 20000,
+          "p50": 2384.428792,
+          "p95": 2495.5853339999994,
+          "p99": 2525.010125,
+          "max": 2560.427333,
+          "mean": 1996.1548317893055
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 200,
+        "failed": 0
+      },
+      "elapsedMs": 7195.757375,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 99706,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:06:51.638425384Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=2000000000 memory=2147483648 swap=2147483648 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "200000 100000",
+      "2147483648",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 32,
+      "sampledWindowMs": 6347,
+      "meanCpuPercentOfOneCore": 200.49306759098786,
+      "sampledPeakRssMiB": 315.39453125,
+      "throttledPeriods": 63,
+      "throttledMs": 7221.997
+    },
+    "lifetimePeakRssMiB": 315.39453125,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "S",
+    "offeredRate": 7500,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 7500,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 300,
+      "joined": 300,
+      "offerStartEpochMs": 1796281620819.1455,
+      "sendWindowMs": 4000.9467919999997,
+      "targetWindowSeconds": 4,
+      "offeredRate": 7500,
+      "plannedMessages": 30000,
+      "achievedSendRate": 7498.225185095139,
+      "messagesEmittedInTargetWindow": 29999,
+      "lastDeliveryEpochMs": 1796281630230.587,
+      "offerEndEpochMs": 1796281624820.1003,
+      "drainMs": 5410.486583000001,
+      "goodputPerSecond": 3187.612216401628,
+      "deliveredDuringOffer": 4397,
+      "schedulingLagMs": {
+        "n": 30000,
+        "p50": 0.5848333333333358,
+        "p95": 1.1404173333335166,
+        "p99": 1.3912090000000035,
+        "max": 3.598958666666931,
+        "mean": 0.5970844514332733
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 30001,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 153.8349589999998
+      },
+      "messages": {
+        "sent": 30000,
+        "accepted": 30000,
+        "acks": 30000,
+        "persisted": 30000,
+        "delivered": 30000,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 30000,
+          "p50": 4342.696833,
+          "p95": 5330.575999999999,
+          "p99": 5403.292625,
+          "max": 5460.921292,
+          "mean": 4108.58465759115
+        },
+        "deliveryLatencyMs": {
+          "n": 30000,
+          "p50": 4342.716208,
+          "p95": 5330.544208,
+          "p99": 5403.267666999999,
+          "max": 5460.912834,
+          "mean": 4108.544486785386
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 300,
+        "failed": 0
+      },
+      "elapsedMs": 10446.877666999999,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 558,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:06:59.803541263Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=2000000000 memory=2147483648 swap=2147483648 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "200000 100000",
+      "2147483648",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 46,
+      "sampledWindowMs": 9222,
+      "meanCpuPercentOfOneCore": 199.83826718716114,
+      "sampledPeakRssMiB": 529.32421875,
+      "throttledPeriods": 92,
+      "throttledMs": 12726.315
+    },
+    "lifetimePeakRssMiB": 529.32421875,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "S",
+    "offeredRate": 10000,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 10000,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 400,
+      "joined": 400,
+      "offerStartEpochMs": 1796281632523.812,
+      "sendWindowMs": 4000.910959,
+      "targetWindowSeconds": 4,
+      "offeredRate": 10000,
+      "plannedMessages": 40000,
+      "achievedSendRate": 9997.723121035848,
+      "messagesEmittedInTargetWindow": 39997,
+      "lastDeliveryEpochMs": 1796281644897.8718,
+      "offerEndEpochMs": 1796281636524.7314,
+      "drainMs": 8373.140374999999,
+      "goodputPerSecond": 3232.571040827396,
+      "deliveredDuringOffer": 3013,
+      "schedulingLagMs": {
+        "n": 40000,
+        "p50": 0.5909999999998945,
+        "p95": 1.135584000000108,
+        "p99": 1.2378749999999172,
+        "max": 4.2237920000002305,
+        "mean": 0.5992023642749906
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 40001,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 207.86166700000103
+      },
+      "messages": {
+        "sent": 40000,
+        "accepted": 40000,
+        "acks": 40000,
+        "persisted": 40000,
+        "delivered": 40000,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 40000,
+          "p50": 5953.2654170000005,
+          "p95": 8203.264749999998,
+          "p99": 8356.075041,
+          "max": 8452.679624999999,
+          "mean": 5784.0221704255955
+        },
+        "deliveryLatencyMs": {
+          "n": 40000,
+          "p50": 5953.2810420000005,
+          "p95": 8203.219541,
+          "p99": 8356.057125,
+          "max": 8452.661166,
+          "mean": 5783.98774864196
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 400,
+        "failed": 0
+      },
+      "elapsedMs": 13749.036208,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 1157,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:07:11.260150004Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=2000000000 memory=2147483648 swap=2147483648 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "200000 100000",
+      "2147483648",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 60,
+      "sampledWindowMs": 12139,
+      "meanCpuPercentOfOneCore": 199.86780624433644,
+      "sampledPeakRssMiB": 700.77734375,
+      "throttledPeriods": 121,
+      "throttledMs": 15505.018
+    },
+    "lifetimePeakRssMiB": 700.77734375,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "M",
+    "offeredRate": 100,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 100,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 10,
+      "joined": 10,
+      "offerStartEpochMs": 1796281646838.1267,
+      "sendWindowMs": 3990.987791,
+      "targetWindowSeconds": 4,
+      "offeredRate": 100,
+      "plannedMessages": 400,
+      "achievedSendRate": 100.22581399573116,
+      "messagesEmittedInTargetWindow": 400,
+      "lastDeliveryEpochMs": 1796281650831.219,
+      "offerEndEpochMs": 1796281650829.1155,
+      "drainMs": 2.103375000000142,
+      "goodputPerSecond": 100.1730196910811,
+      "deliveredDuringOffer": 400,
+      "schedulingLagMs": {
+        "n": 400,
+        "p50": 0.7117910000001757,
+        "p95": 1.243832999999995,
+        "p99": 1.401582999999846,
+        "max": 1.8319579999997586,
+        "mean": 0.6921255024999798
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 401,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 25.122959000000264
+      },
+      "messages": {
+        "sent": 400,
+        "accepted": 400,
+        "acks": 400,
+        "persisted": 400,
+        "delivered": 400,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 400,
+          "p50": 2.5672500000000014,
+          "p95": 4.9757079999999405,
+          "p99": 5.354290999999876,
+          "max": 5.79708299999993,
+          "mean": 3.0018672849999968
+        },
+        "deliveryLatencyMs": {
+          "n": 400,
+          "p50": 2.5546250000002146,
+          "p95": 5.011917000000267,
+          "p99": 5.35470799999996,
+          "max": 5.709374999999909,
+          "mean": 2.9882607374999997
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 10,
+        "failed": 0
+      },
+      "elapsedMs": 4320.681125,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 1863,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:07:26.360335262Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=4000000000 memory=4294967296 swap=4294967296 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "400000 100000",
+      "4294967296",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 19,
+      "sampledWindowMs": 3680,
+      "meanCpuPercentOfOneCore": 20.51032608695652,
+      "sampledPeakRssMiB": 132.3359375,
+      "throttledPeriods": 0,
+      "throttledMs": 0.0
+    },
+    "lifetimePeakRssMiB": 132.3359375,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "M",
+    "offeredRate": 500,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 500,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 20,
+      "joined": 20,
+      "offerStartEpochMs": 1796281652115.9856,
+      "sendWindowMs": 3998.3393749999996,
+      "targetWindowSeconds": 4,
+      "offeredRate": 500,
+      "plannedMessages": 2000,
+      "achievedSendRate": 500.20766433814794,
+      "messagesEmittedInTargetWindow": 2000,
+      "lastDeliveryEpochMs": 1796281656115.5166,
+      "offerEndEpochMs": 1796281656114.3264,
+      "drainMs": 1.1902500000005602,
+      "goodputPerSecond": 500.0588037899582,
+      "deliveredDuringOffer": 2000,
+      "schedulingLagMs": {
+        "n": 2000,
+        "p50": 0.5855839999999262,
+        "p95": 1.1465839999996206,
+        "p99": 1.39712499999996,
+        "max": 3.9752089999997224,
+        "mean": 0.6064057879999066
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 2001,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 38.9087499999996
+      },
+      "messages": {
+        "sent": 2000,
+        "accepted": 2000,
+        "acks": 2000,
+        "persisted": 2000,
+        "delivered": 2000,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 2000,
+          "p50": 1.2565420000000813,
+          "p95": 1.7014160000001084,
+          "p99": 2.53645900000015,
+          "max": 7.155291000000034,
+          "mean": 1.323483532000002
+        },
+        "deliveryLatencyMs": {
+          "n": 2000,
+          "p50": 1.2272909999999797,
+          "p95": 1.6917079999999487,
+          "p99": 2.551625000000058,
+          "max": 7.193040999999994,
+          "mean": 1.2989342979999998
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 20,
+        "failed": 0
+      },
+      "elapsedMs": 4363.67525,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 2224,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:07:31.625184625Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=4000000000 memory=4294967296 swap=4294967296 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "400000 100000",
+      "4294967296",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 20,
+      "sampledWindowMs": 3848,
+      "meanCpuPercentOfOneCore": 41.82424636174636,
+      "sampledPeakRssMiB": 151.6171875,
+      "throttledPeriods": 0,
+      "throttledMs": 0.0
+    },
+    "lifetimePeakRssMiB": 151.62890625,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "M",
+    "offeredRate": 1000,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 1000,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 40,
+      "joined": 40,
+      "offerStartEpochMs": 1796281657452.1274,
+      "sendWindowMs": 3999.6882079999996,
+      "targetWindowSeconds": 4,
+      "offeredRate": 1000,
+      "plannedMessages": 4000,
+      "achievedSendRate": 1000.0779540763644,
+      "messagesEmittedInTargetWindow": 4000,
+      "lastDeliveryEpochMs": 1796281661452.692,
+      "offerEndEpochMs": 1796281661451.8176,
+      "drainMs": 0.8742920000004233,
+      "goodputPerSecond": 999.8593947726101,
+      "deliveredDuringOffer": 3998,
+      "schedulingLagMs": {
+        "n": 4000,
+        "p50": 0.5814579999999978,
+        "p95": 1.1530409999998028,
+        "p99": 1.6569159999999101,
+        "max": 3.196165999999721,
+        "mean": 0.5635142214999195
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 4001,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 58.07395799999995
+      },
+      "messages": {
+        "sent": 4000,
+        "accepted": 4000,
+        "acks": 4000,
+        "persisted": 4000,
+        "delivered": 4000,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 4000,
+          "p50": 1.0469170000001213,
+          "p95": 1.6012500000001637,
+          "p99": 2.4427080000000387,
+          "max": 4.3230829999997695,
+          "mean": 1.1276577684999975
+        },
+        "deliveryLatencyMs": {
+          "n": 4000,
+          "p50": 1.0203329999999369,
+          "p95": 1.594791999999984,
+          "p99": 2.387666999999965,
+          "max": 4.347124999999778,
+          "mean": 1.1039346062500044
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 40,
+        "failed": 0
+      },
+      "elapsedMs": 4431.168291,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 2620,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:07:36.910267794Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=4000000000 memory=4294967296 swap=4294967296 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "400000 100000",
+      "4294967296",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 20,
+      "sampledWindowMs": 3841,
+      "meanCpuPercentOfOneCore": 68.51163759437647,
+      "sampledPeakRssMiB": 163.90234375,
+      "throttledPeriods": 0,
+      "throttledMs": 0.0
+    },
+    "lifetimePeakRssMiB": 163.96484375,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "M",
+    "offeredRate": 2500,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 2500,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 100,
+      "joined": 100,
+      "offerStartEpochMs": 1796281663006.7598,
+      "sendWindowMs": 4000.0762499999996,
+      "targetWindowSeconds": 4,
+      "offeredRate": 2500,
+      "plannedMessages": 10000,
+      "achievedSendRate": 2499.9523446584303,
+      "messagesEmittedInTargetWindow": 9998,
+      "lastDeliveryEpochMs": 1796281667008.3767,
+      "offerEndEpochMs": 1796281667006.8389,
+      "drainMs": 1.5377500000004147,
+      "goodputPerSecond": 2498.9916568664544,
+      "deliveredDuringOffer": 9997,
+      "schedulingLagMs": {
+        "n": 10000,
+        "p50": 0.5273329999999987,
+        "p95": 1.4371660000001611,
+        "p99": 1.9943749999997635,
+        "max": 2.073082999999997,
+        "mean": 0.5789234117999892
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 10001,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 82.9183750000002
+      },
+      "messages": {
+        "sent": 10000,
+        "accepted": 10000,
+        "acks": 10000,
+        "persisted": 10000,
+        "delivered": 10000,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 10000,
+          "p50": 1.1189999999999145,
+          "p95": 2.126541999999972,
+          "p99": 3.359625000000051,
+          "max": 5.4961660000000165,
+          "mean": 1.2567984584999963
+        },
+        "deliveryLatencyMs": {
+          "n": 10000,
+          "p50": 1.100208000000066,
+          "p95": 2.101917000000185,
+          "p99": 3.337458999999967,
+          "max": 5.474916000000007,
+          "mean": 1.2424298122999937
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 100,
+        "failed": 0
+      },
+      "elapsedMs": 4567.450833,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 3005,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:07:42.369379922Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=4000000000 memory=4294967296 swap=4294967296 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "400000 100000",
+      "4294967296",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 19,
+      "sampledWindowMs": 3638,
+      "meanCpuPercentOfOneCore": 136.04928532160528,
+      "sampledPeakRssMiB": 177.6015625,
+      "throttledPeriods": 0,
+      "throttledMs": 0.0
+    },
+    "lifetimePeakRssMiB": 178.8359375,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "M",
+    "offeredRate": 5000,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 5000,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 200,
+      "joined": 200,
+      "offerStartEpochMs": 1796281668628.7898,
+      "sendWindowMs": 3999.863125,
+      "targetWindowSeconds": 4,
+      "offeredRate": 5000,
+      "plannedMessages": 20000,
+      "achievedSendRate": 5000.171099604814,
+      "messagesEmittedInTargetWindow": 20000,
+      "lastDeliveryEpochMs": 1796281672634.1511,
+      "offerEndEpochMs": 1796281672628.66,
+      "drainMs": 5.491124999999556,
+      "goodputPerSecond": 4993.31613427202,
+      "deliveredDuringOffer": 19975,
+      "schedulingLagMs": {
+        "n": 20000,
+        "p50": 0.5267080000003261,
+        "p95": 1.16537500000004,
+        "p99": 1.460832999999866,
+        "max": 2.011874999999918,
+        "mean": 0.5569787013499927
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 20001,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 116.63408299999992
+      },
+      "messages": {
+        "sent": 20000,
+        "accepted": 20000,
+        "acks": 20000,
+        "persisted": 20000,
+        "delivered": 20000,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 20000,
+          "p50": 2.4099169999999503,
+          "p95": 76.63599999999997,
+          "p99": 85.09408299999996,
+          "max": 93.95558299999993,
+          "mean": 20.85033821554998
+        },
+        "deliveryLatencyMs": {
+          "n": 20000,
+          "p50": 2.396624999999858,
+          "p95": 76.60816699999987,
+          "p99": 85.06208300000003,
+          "max": 93.89366599999994,
+          "mean": 20.82880699360003
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 200,
+        "failed": 0
+      },
+      "elapsedMs": 4743.227333,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 3429,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:07:47.864812299Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=4000000000 memory=4294967296 swap=4294967296 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "400000 100000",
+      "4294967296",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 20,
+      "sampledWindowMs": 3870,
+      "meanCpuPercentOfOneCore": 332.7728940568476,
+      "sampledPeakRssMiB": 276.0859375,
+      "throttledPeriods": 14,
+      "throttledMs": 863.518
+    },
+    "lifetimePeakRssMiB": 276.0859375,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "M",
+    "offeredRate": 7500,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 7500,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 300,
+      "joined": 300,
+      "offerStartEpochMs": 1796281674428.534,
+      "sendWindowMs": 4000.6363749999996,
+      "targetWindowSeconds": 4,
+      "offeredRate": 7500,
+      "plannedMessages": 30000,
+      "achievedSendRate": 7498.806986675963,
+      "messagesEmittedInTargetWindow": 29996,
+      "lastDeliveryEpochMs": 1796281680370.061,
+      "offerEndEpochMs": 1796281678429.1772,
+      "drainMs": 1940.8839170000006,
+      "goodputPerSecond": 5049.212747854064,
+      "deliveredDuringOffer": 16197,
+      "schedulingLagMs": {
+        "n": 30000,
+        "p50": 0.5495829999999842,
+        "p95": 1.1819166666667797,
+        "p99": 1.597916666666606,
+        "max": 6.625916333333407,
+        "mean": 0.5849188087000127
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 30001,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 179.5217500000008
+      },
+      "messages": {
+        "sent": 30000,
+        "accepted": 30000,
+        "acks": 30000,
+        "persisted": 30000,
+        "delivered": 30000,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 30000,
+          "p50": 1683.3404170000003,
+          "p95": 1946.398666,
+          "p99": 1978.4208329999992,
+          "max": 2043.1823750000003,
+          "mean": 1402.6187598441693
+        },
+        "deliveryLatencyMs": {
+          "n": 30000,
+          "p50": 1683.307625,
+          "p95": 1946.3869160000004,
+          "p99": 1978.3973339999993,
+          "max": 2043.1887079999997,
+          "mean": 1402.5823587195318
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 300,
+        "failed": 0
+      },
+      "elapsedMs": 6875.859541,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 3842,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:07:53.547931802Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=4000000000 memory=4294967296 swap=4294967296 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "400000 100000",
+      "4294967296",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 29,
+      "sampledWindowMs": 5713,
+      "meanCpuPercentOfOneCore": 395.31781900927706,
+      "sampledPeakRssMiB": 560.4296875,
+      "throttledPeriods": 49,
+      "throttledMs": 2692.978
+    },
+    "lifetimePeakRssMiB": 560.45703125,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "M",
+    "offeredRate": 10000,
+    "status": "0",
+    "result": {
+      "kind": "throughput",
+      "level": 10000,
+      "api": "http://127.0.0.1:43519",
+      "origin": "http://127.0.0.1:43520",
+      "postgresHost": "127.0.0.1:55519",
+      "requestedSockets": 400,
+      "joined": 400,
+      "offerStartEpochMs": 1796281682478.9504,
+      "sendWindowMs": 4000.8020420000003,
+      "targetWindowSeconds": 4,
+      "offeredRate": 10000,
+      "plannedMessages": 40000,
+      "achievedSendRate": 9997.995296964007,
+      "messagesEmittedInTargetWindow": 39999,
+      "lastDeliveryEpochMs": 1796281690599.76,
+      "offerEndEpochMs": 1796281686479.7617,
+      "drainMs": 4119.998207999999,
+      "goodputPerSecond": 4925.62293968504,
+      "deliveredDuringOffer": 12167,
+      "schedulingLagMs": {
+        "n": 40000,
+        "p50": 0.5671670000001541,
+        "p95": 1.1639169999998558,
+        "p99": 1.5317920000002232,
+        "max": 3.988459000000148,
+        "mean": 0.5903227192250411
+      },
+      "correctness": {
+        "missing": 0,
+        "duplicate": 0,
+        "cross": 0,
+        "ordering": 0,
+        "mismatches": 0,
+        "persisted": 40001,
+        "verifiedSixMessageConversations": null,
+        "verificationMs": 198.4863750000004
+      },
+      "messages": {
+        "sent": 40000,
+        "accepted": 40000,
+        "acks": 40000,
+        "persisted": 40000,
+        "delivered": 40000,
+        "rejected": 0,
+        "rateLimited": 0,
+        "timedOut": 0,
+        "ackLatencyMs": {
+          "n": 40000,
+          "p50": 3150.9631249999998,
+          "p95": 4041.4814159999996,
+          "p99": 4127.271041999999,
+          "max": 4278.213166999999,
+          "mean": 2825.7835935171806
+        },
+        "deliveryLatencyMs": {
+          "n": 40000,
+          "p50": 3150.9677500000003,
+          "p95": 4041.451417000001,
+          "p99": 4127.196709000001,
+          "max": 4278.3577080000005,
+          "mean": 2825.745914350633
+        },
+        "operatorToVisitorMs": null
+      },
+      "connections": {
+        "successful": 400,
+        "failed": 0
+      },
+      "elapsedMs": 9274.033374999999,
+      "unexpectedDisconnects": 0
+    },
+    "containerState": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 4322,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-03T07:08:01.409748541Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "actualLimits": [
+      "NanoCPUs=4000000000 memory=4294967296 swap=4294967296 ports={\"3001/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"43519\"}]}",
+      "400000 100000",
+      "4294967296",
+      "0"
+    ],
+    "resources": {
+      "windowSamples": 40,
+      "sampledWindowMs": 7945,
+      "meanCpuPercentOfOneCore": 395.3719572057898,
+      "sampledPeakRssMiB": 815.1484375,
+      "throttledPeriods": 74,
+      "throttledMs": 3535.897
+    },
+    "lifetimePeakRssMiB": 815.1484375,
+    "oomEvents": 0,
+    "oomKills": 0
+  },
+  {
+    "config": "L",
+    "offeredRate": null,
+    "status": "unsupported: backend limit exceeds VM RAM",
+    "result": {},
+    "containerState": {}
+  }
+]

@@ -1,0 +1,130 @@
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are enabled.
+
+fixing permissions on existing directory /var/lib/postgresql/18/docker ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+sh: locale: not found
+2026-12-03 14:51:41.672 UTC [47] WARNING:  no usable system locales were found
+performing post-bootstrap initialization ... ok
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/18/docker -l logfile start
+
+waiting for server to start....2026-12-03 14:51:41.881 UTC [59] LOG:  starting PostgreSQL 18.6 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-03 14:51:41.882 UTC [59] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-03 14:51:41.884 UTC [65] LOG:  database system was shut down at 2026-12-03 14:51:41 UTC
+2026-12-03 14:51:41.885 UTC [59] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-12-03 14:51:42.019 UTC [59] LOG:  received fast shutdown request
+2026-12-03 14:51:42.020 UTC [59] LOG:  aborting any active transactions
+2026-12-03 14:51:42.021 UTC [59] LOG:  background worker "logical replication launcher" (PID 68) exited with exit code 1
+2026-12-03 14:51:42.021 UTC [63] LOG:  shutting down
+2026-12-03 14:51:42.022 UTC [63] LOG:  checkpoint starting: shutdown immediate
+2026-12-03 14:51:42.043 UTC [63] LOG:  checkpoint complete: wrote 943 buffers (5.8%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.015 s, total=0.023 s; sync files=303, longest=0.008 s, average=0.001 s; distance=4362 kB, estimate=4362 kB; lsn=0/1BA8880, redo lsn=0/1BA8880
+2026-12-03 14:51:42.048 UTC [59] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-12-03 14:51:42.135 UTC [1] LOG:  starting PostgreSQL 18.6 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-03 14:51:42.135 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-03 14:51:42.135 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-03 14:51:42.136 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-03 14:51:42.138 UTC [87] LOG:  database system was shut down at 2026-12-03 14:51:42 UTC
+2026-12-03 14:51:42.141 UTC [1] LOG:  database system is ready to accept connections
+2026-12-03 14:51:48.571 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:51:48.575 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 5 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.002 s, sync=0.001 s, total=0.005 s; sync files=5, longest=0.001 s, average=0.001 s; distance=8255 kB, estimate=8255 kB; lsn=0/23B87B8, redo lsn=0/23B8760
+2026-12-03 14:51:54.070 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:51:54.074 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.004 s; sync files=4, longest=0.001 s, average=0.001 s; distance=8264 kB, estimate=8264 kB; lsn=0/2BCA998, redo lsn=0/2BCA940
+2026-12-03 14:51:59.790 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:51:59.797 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.002 s, sync=0.001 s, total=0.007 s; sync files=4, longest=0.001 s, average=0.001 s; distance=8242 kB, estimate=8262 kB; lsn=0/33D7478, redo lsn=0/33D7420
+2026-12-03 14:52:05.276 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:52:05.280 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.004 s; sync files=4, longest=0.001 s, average=0.001 s; distance=8239 kB, estimate=8260 kB; lsn=0/3BE3288, redo lsn=0/3BE3230
+2026-12-03 14:52:10.733 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:52:10.737 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.005 s; sync files=4, longest=0.001 s, average=0.001 s; distance=8263 kB, estimate=8263 kB; lsn=0/43F5178, redo lsn=0/43F5120
+2026-12-03 14:52:16.243 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:52:16.248 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.005 s; sync files=4, longest=0.001 s, average=0.001 s; distance=8224 kB, estimate=8259 kB; lsn=0/4BFD2C8, redo lsn=0/4BFD270
+2026-12-03 14:52:22.605 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:52:22.609 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 7 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.002 s, total=0.005 s; sync files=4, longest=0.001 s, average=0.001 s; distance=13904 kB, estimate=13904 kB; lsn=0/5991500, redo lsn=0/59914A8
+2026-12-03 14:52:29.964 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:52:29.970 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 6 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.002 s, sync=0.001 s, total=0.006 s; sync files=4, longest=0.001 s, average=0.001 s; distance=14001 kB, estimate=14001 kB; lsn=0/673DA30, redo lsn=0/673D9D8
+2026-12-03 14:52:37.799 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:52:37.803 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 6 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.004 s; sync files=4, longest=0.001 s, average=0.001 s; distance=13855 kB, estimate=13986 kB; lsn=0/74C5820, redo lsn=0/74C57C8
+2026-12-03 14:52:43.763 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:52:43.771 UTC [85] LOG:  checkpoint complete: wrote 43 buffers (0.3%), wrote 7 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.002 s, sync=0.002 s, total=0.008 s; sync files=13, longest=0.001 s, average=0.001 s; distance=14198 kB, estimate=14198 kB; lsn=0/82A3200, redo lsn=0/82A31A8
+2026-12-03 14:52:49.968 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:52:49.975 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 5 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.007 s; sync files=4, longest=0.001 s, average=0.001 s; distance=13941 kB, estimate=14172 kB; lsn=0/9040808, redo lsn=0/90407B0
+2026-12-03 14:52:57.365 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:52:57.369 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 6 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.004 s; sync files=4, longest=0.001 s, average=0.001 s; distance=13891 kB, estimate=14144 kB; lsn=0/9DD17C0, redo lsn=0/9DD1768
+2026-12-03 14:53:02.880 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:53:02.884 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 6 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.002 s, sync=0.001 s, total=0.005 s; sync files=4, longest=0.001 s, average=0.001 s; distance=13962 kB, estimate=14126 kB; lsn=0/AB742D0, redo lsn=0/AB74278
+2026-12-03 14:53:08.442 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:53:08.448 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 7 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.003 s, sync=0.002 s, total=0.006 s; sync files=4, longest=0.001 s, average=0.001 s; distance=14007 kB, estimate=14114 kB; lsn=0/B921FC8, redo lsn=0/B921F70
+2026-12-03 14:53:13.948 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:53:13.953 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 6 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.005 s; sync files=4, longest=0.001 s, average=0.001 s; distance=14077 kB, estimate=14110 kB; lsn=0/C6E14E8, redo lsn=0/C6E1490
+2026-12-03 14:53:19.478 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:53:19.483 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 6 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.006 s; sync files=4, longest=0.001 s, average=0.001 s; distance=13982 kB, estimate=14097 kB; lsn=0/D488E88, redo lsn=0/D488E30
+2026-12-03 14:53:25.022 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:53:25.026 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 7 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.005 s; sync files=4, longest=0.001 s, average=0.001 s; distance=13939 kB, estimate=14082 kB; lsn=0/E225C80, redo lsn=0/E225C28
+2026-12-03 14:53:30.598 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:53:30.604 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 6 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.003 s, total=0.007 s; sync files=4, longest=0.002 s, average=0.001 s; distance=13983 kB, estimate=14072 kB; lsn=0/EFCD9D8, redo lsn=0/EFCD980
+2026-12-03 14:53:38.301 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:53:38.310 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 12 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=0.001 s, sync=0.002 s, total=0.009 s; sync files=4, longest=0.002 s, average=0.001 s; distance=23290 kB, estimate=23290 kB; lsn=0/1068C208, redo lsn=0/1068C1B0
+2026-12-03 14:53:46.642 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:53:46.645 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 11 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.004 s; sync files=4, longest=0.001 s, average=0.001 s; distance=23225 kB, estimate=23283 kB; lsn=0/11D3A820, redo lsn=0/11D3A7C8
+2026-12-03 14:53:55.080 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:53:55.089 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 12 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=0.001 s, sync=0.001 s, total=0.010 s; sync files=4, longest=0.001 s, average=0.001 s; distance=23271 kB, estimate=23282 kB; lsn=0/133F4610, redo lsn=0/133F45B8
+2026-12-03 14:54:01.907 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:54:01.912 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 10 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.005 s; sync files=4, longest=0.001 s, average=0.001 s; distance=23255 kB, estimate=23279 kB; lsn=0/14AAA428, redo lsn=0/14AAA3D0
+2026-12-03 14:54:08.633 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:54:08.640 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 12 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=0.001 s, sync=0.002 s, total=0.007 s; sync files=4, longest=0.001 s, average=0.001 s; distance=23319 kB, estimate=23319 kB; lsn=0/16170048, redo lsn=0/1616FFD8
+2026-12-03 14:54:16.941 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:54:16.947 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 12 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.002 s, sync=0.002 s, total=0.007 s; sync files=4, longest=0.002 s, average=0.001 s; distance=23391 kB, estimate=23391 kB; lsn=0/17847C68, redo lsn=0/17847C10
+2026-12-03 14:54:22.919 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:54:22.926 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 11 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.003 s, sync=0.001 s, total=0.008 s; sync files=4, longest=0.001 s, average=0.001 s; distance=23280 kB, estimate=23380 kB; lsn=0/18F04048, redo lsn=0/18F03FD8
+2026-12-03 14:54:28.682 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:54:28.689 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 12 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=0.002 s, sync=0.001 s, total=0.007 s; sync files=4, longest=0.001 s, average=0.001 s; distance=23313 kB, estimate=23373 kB; lsn=0/1A5C84C0, redo lsn=0/1A5C8468
+2026-12-03 14:54:34.387 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:54:34.392 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 12 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.005 s; sync files=4, longest=0.001 s, average=0.001 s; distance=23207 kB, estimate=23356 kB; lsn=0/1BC72308, redo lsn=0/1BC722B0
+2026-12-03 14:54:40.370 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:54:40.376 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 11 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=0.003 s, sync=0.001 s, total=0.006 s; sync files=4, longest=0.001 s, average=0.001 s; distance=23151 kB, estimate=23336 kB; lsn=0/1D30E080, redo lsn=0/1D30E028
+2026-12-03 14:54:46.750 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:54:46.754 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 12 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.004 s; sync files=4, longest=0.001 s, average=0.001 s; distance=23354 kB, estimate=23354 kB; lsn=0/1E9DCBA8, redo lsn=0/1E9DCB50
+2026-12-03 14:54:52.461 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:54:52.465 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 10 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=0.002 s, sync=0.001 s, total=0.005 s; sync files=4, longest=0.001 s, average=0.001 s; distance=23243 kB, estimate=23343 kB; lsn=0/2008F7B8, redo lsn=0/2008F760
+2026-12-03 14:55:00.212 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:55:00.221 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 17 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=0.002 s, sync=0.003 s, total=0.009 s; sync files=4, longest=0.002 s, average=0.001 s; distance=32524 kB, estimate=32524 kB; lsn=0/22052830, redo lsn=0/220527D8
+2026-12-03 14:55:08.758 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:55:08.764 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 17 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.003 s, total=0.006 s; sync files=4, longest=0.002 s, average=0.001 s; distance=32378 kB, estimate=32509 kB; lsn=0/23FF1288, redo lsn=0/23FF1230
+2026-12-03 14:55:17.267 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:55:17.272 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 17 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=0.001 s, sync=0.001 s, total=0.005 s; sync files=4, longest=0.001 s, average=0.001 s; distance=32557 kB, estimate=32557 kB; lsn=0/25FBCA80, redo lsn=0/25FBCA28
+2026-12-03 14:55:25.192 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:55:25.198 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 17 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=0.002 s, sync=0.002 s, total=0.007 s; sync files=4, longest=0.002 s, average=0.001 s; distance=32418 kB, estimate=32544 kB; lsn=0/27F65510, redo lsn=0/27F654B8
+2026-12-03 14:55:33.233 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:55:33.243 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 16 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=0.003 s, sync=0.001 s, total=0.010 s; sync files=4, longest=0.001 s, average=0.001 s; distance=32327 kB, estimate=32522 kB; lsn=0/29EF71B8, redo lsn=0/29EF7160
+2026-12-03 14:55:41.875 UTC [85] LOG:  checkpoint starting: immediate force wait
+2026-12-03 14:55:41.886 UTC [85] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 17 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=0.004 s, sync=0.003 s, total=0.012 s; sync files=4, longest=0.002 s, average=0.001 s; distance=32357 kB, estimate=32505 kB; lsn=0/2BE906A8, redo lsn=0/2BE90650

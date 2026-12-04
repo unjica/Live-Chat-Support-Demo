@@ -1,0 +1,83 @@
+{
+  "kind": "throughput",
+  "level": 100,
+  "api": "http://127.0.0.1:43519",
+  "origin": "http://127.0.0.1:43520",
+  "postgresHost": "127.0.0.1:55519",
+  "requestedSockets": 10,
+  "joined": 10,
+  "offerStartEpochMs": 1796328340261.6123,
+  "sendWindowMs": 3991.5698339999994,
+  "targetWindowSeconds": 4,
+  "offeredRate": 100,
+  "plannedMessages": 400,
+  "achievedSendRate": 100.21119926120778,
+  "messagesEmittedInTargetWindow": 400,
+  "lastDeliveryEpochMs": 1796328344257.2898,
+  "offerEndEpochMs": 1796328344253.1843,
+  "drainMs": 4.105541000000812,
+  "goodputPerSecond": 100.1082326413967,
+  "deliveredDuringOffer": 400,
+  "schedulingLagMs": {
+    "n": 400,
+    "p50": 0.8771249999999782,
+    "p95": 1.5090000000000146,
+    "p99": 1.9741249999997308,
+    "max": 2.839208999999755,
+    "mean": 0.8550932399999384
+  },
+  "sql": [
+    {
+      "query": "INSERT INTO \"public\".\"Message\" (\"id\",\"conversationId\",\"clientMessageId\",\"senderId\",\"content\",\"createdAt\") VALUES ($1,$2,$3,$4,$5,$6) RETURNING \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\"",
+      "calls": 400
+    },
+    {
+      "query": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND $4=$5) LIMIT $2 OFFSET $3",
+      "calls": 800
+    }
+  ],
+  "correctness": {
+    "missing": 0,
+    "duplicate": 0,
+    "cross": 0,
+    "ordering": 0,
+    "mismatches": 0,
+    "persisted": 401,
+    "verifiedSixMessageConversations": null,
+    "verificationMs": 11.993000000000393
+  },
+  "messages": {
+    "sent": 400,
+    "accepted": 400,
+    "acks": 400,
+    "persisted": 400,
+    "delivered": 400,
+    "rejected": 0,
+    "rateLimited": 0,
+    "timedOut": 0,
+    "ackLatencyMs": {
+      "n": 400,
+      "p50": 2.882666999999998,
+      "p95": 5.021792000000005,
+      "p99": 5.700375000000349,
+      "max": 11.043624999999793,
+      "mean": 3.2686291625000026
+    },
+    "deliveryLatencyMs": {
+      "n": 400,
+      "p50": 2.888999999999669,
+      "p95": 5.055000000000064,
+      "p99": 5.649334000000181,
+      "max": 11.105749999999716,
+      "mean": 3.25092126500001
+    },
+    "operatorToVisitorMs": null
+  },
+  "sqlStatementsPerAccepted": 3,
+  "connections": {
+    "successful": 10,
+    "failed": 0
+  },
+  "elapsedMs": 4408.143209,
+  "unexpectedDisconnects": 0
+}

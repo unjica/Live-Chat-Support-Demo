@@ -1,0 +1,12 @@
+2026-12-03 00:00:22.512 CET [6053] LOG:  starting PostgreSQL 18.6 (Homebrew) on aarch64-apple-darwin25.6.0, compiled by Apple clang version 21.0.0 (clang-2100.1.1.101), 64-bit
+2026-12-03 00:00:22.513 CET [6053] LOG:  listening on IPv4 address "127.0.0.1", port 55519
+2026-12-03 00:00:22.513 CET [6053] LOG:  listening on Unix socket "/private/tmp/live-chat-scale.HoHNlGN3/socket/.s.PGSQL.55519"
+2026-12-03 00:00:22.518 CET [6060] LOG:  database system was shut down at 2026-12-03 00:00:22 CET
+2026-12-03 00:00:22.519 CET [6053] LOG:  database system is ready to accept connections
+2026-12-03 00:00:43.646 CET [6053] LOG:  received fast shutdown request
+2026-12-03 00:00:43.646 CET [6053] LOG:  aborting any active transactions
+2026-12-03 00:00:43.647 CET [6053] LOG:  background worker "logical replication launcher" (PID 6064) exited with exit code 1
+2026-12-03 00:00:43.647 CET [6058] LOG:  shutting down
+2026-12-03 00:00:43.647 CET [6058] LOG:  checkpoint starting: shutdown immediate
+2026-12-03 00:00:44.007 CET [6058] LOG:  checkpoint complete: wrote 12526 buffers (76.5%), wrote 37 SLRU buffers; 0 WAL file(s) added, 0 removed, 8 recycled; write=0.326 s, sync=0.033 s, total=0.360 s; sync files=1261, longest=0.001 s, average=0.001 s; distance=129236 kB, estimate=129236 kB; lsn=0/95C2060, redo lsn=0/95C2060
+2026-12-03 00:00:44.012 CET [6053] LOG:  database system is shut down

@@ -1,0 +1,16 @@
+{"level":"log","pid":1,"timestamp":1796328662059,"message":"Starting Nest application...","context":"NestFactory"}
+{"level":"log","pid":1,"timestamp":1796328662063,"message":"ConfigHostModule dependencies initialized","context":"InstanceLoader"}
+{"level":"log","pid":1,"timestamp":1796328662063,"message":"ConfigModule dependencies initialized","context":"InstanceLoader"}
+{"level":"log","pid":1,"timestamp":1796328662063,"message":"AppModule dependencies initialized","context":"InstanceLoader"}
+{"level":"log","pid":1,"timestamp":1796328662067,"message":"ChatGateway subscribed to the \"user_join\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328662067,"message":"ChatGateway subscribed to the \"select_conversation\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328662067,"message":"ChatGateway subscribed to the \"mark_read\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328662067,"message":"ChatGateway subscribed to the \"send_message\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328662067,"message":"ChatGateway subscribed to the \"typing_start\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328662067,"message":"ChatGateway subscribed to the \"typing_stop\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328662067,"message":"HealthController {/}:","context":"RoutesResolver"}
+{"level":"log","pid":1,"timestamp":1796328662068,"message":"Mapped {/, GET} route","context":"RouterExplorer"}
+{"level":"log","pid":1,"timestamp":1796328662101,"message":"Nest application successfully started","context":"NestApplication"}
+{"probe":"loop","epochMs":1796328662145,"p95Ms":13.737983,"maxMs":13.737983,"samples":6}
+{"probe":"loop","epochMs":1796328662394,"p95Ms":18.710527,"maxMs":26.460159,"samples":19}
+{"probe":"loop","epochMs":1796328662645,"p95Ms":14.983167,"maxMs":23.969791,"samples":21}

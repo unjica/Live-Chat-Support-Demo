@@ -1,0 +1,52 @@
+
+> live-chat-support-demo-monorepo@2.0.0 build
+> npm run build --workspaces
+
+
+> live-chat-support-demo-frontend@2.0.0 build
+> next build
+
+   ▲ Next.js 15.5.28
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 2.9s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/6) ...
+ ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+   Generating static pages (1/6) 
+   Generating static pages (2/6) 
+   Generating static pages (4/6) 
+ ✓ Generating static pages (6/6)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    3.32 kB         111 kB
+├ ○ /_not-found                            986 B         104 kB
+├ ○ /admin                               3.28 kB         131 kB
+└ ○ /visitor                             2.91 kB         131 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/288-bd7f1c1dcced8fc5.js       46.5 kB
+  ├ chunks/ceaa64b9-5b7d7991a3602c80.js  54.2 kB
+  └ other shared chunks (total)          1.92 kB
+
+
+○  (Static)  prerendered as static content
+
+
+> live-chat-support-demo-backend@2.0.0 prebuild
+> prisma generate
+
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to ./../../live-chat-audit.bwJuRtYh/final/node_modules/@prisma/client in 32ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+
+
+> live-chat-support-demo-backend@2.0.0 build
+> tsc -p tsconfig.json
+

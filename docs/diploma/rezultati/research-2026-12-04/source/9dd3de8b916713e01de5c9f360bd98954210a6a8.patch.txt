@@ -1,0 +1,455 @@
+diff --git a/e2e/chat.spec.ts b/e2e/chat.spec.ts
+index 9268106..9683d77 100644
+--- a/e2e/chat.spec.ts
++++ b/e2e/chat.spec.ts
+@@ -11,6 +11,31 @@ async function send(page: Page, content: string) {
+   await expect(composer(page)).toHaveValue("");
+   await expect(composer(page)).toBeFocused();
+ }
++const historyRegion = (page: Page) => page.getByRole("region", { name: "Conversation history" });
++async function expectHistory(page: Page, expected: string[]) {
++  const region = historyRegion(page);
++  await expect.poll(async () => Number(await region.getByRole("list").getAttribute("data-item-count")), { timeout: 20000 })
++    .toBeGreaterThanOrEqual(expected.length);
++  const actual = await region.evaluate(async (element) => {
++    const scroller = element as HTMLElement;
++    const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
++    const values = new Map<number, string>();
++    scroller.scrollTop = 0;
++    for (let step = 0; step < 100; step++) {
++      await frame();
++      for (const row of scroller.querySelectorAll("[aria-posinset]")) {
++        const content = row.querySelector('[data-testid="message-content"]');
++        if (content) values.set(Number(row.getAttribute("aria-posinset")), content.textContent ?? "");
++      }
++      if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1) break;
++      scroller.scrollTop += scroller.clientHeight * 0.8;
++    }
++    scroller.scrollTop = scroller.scrollHeight;
++    await frame();
++    return [...values].sort(([a], [b]) => a - b).map(([, text]) => text);
++  });
++  expect(actual).toEqual(expected);
++}
+ async function loginOperator(page: Page) {
+   await page.goto("/admin");
+   await page.getByLabel("Operator secret").fill(process.env.OPERATOR_SECRET!);
+@@ -98,10 +123,7 @@ test("H3: ordered two-way display and reconnect without page reload", async ({ b
+     await expect(visitor.getByTestId("message-content").last()).toHaveText("Sent during catch-up");
+     releaseRecovery!();
+     for (const page of [visitor, operator])
+-      await expect(page.getByTestId("message-content")).toHaveText(
+-        ["H3 first", "H3 second", "H3 third", ...missed, "Sent during catch-up"],
+-        { timeout: 20000 },
+-      );
++      await expectHistory(page, ["H3 first", "H3 second", "H3 third", ...missed, "Sent during catch-up"]);
+     await send(operator, "H3 after reconnect");
+     await expect(visitor.getByText("H3 after reconnect", { exact: true })).toBeVisible();
+     await send(visitor, "H3 reconnect reply");
+@@ -277,26 +299,38 @@ test("both interfaces page older history while live messages keep arriving", asy
+     await operator.getByTestId("conversation-row").filter({ hasText: history.at(-1)! }).click();
+ 
+     const older = (page: Page) => page.getByRole("button", { name: "Load older messages" });
+-    const thread = (page: Page) => page.getByTestId("message-content");
+-    for (const page of [visitor, operator])
+-      await expect(thread(page)).toHaveText(history.slice(-50));
++      for (const page of [visitor, operator])
++      await expectHistory(page, history.slice(-50));
+ 
+     await older(visitor).click();
+     await expect.poll(() => Boolean(releaseOlder)).toBe(true);
+     await send(visitor, "Live during pagination");
+-    await expect(thread(visitor)).toHaveText([...history.slice(-50), "Live during pagination"]);
+-    await expect(thread(operator)).toHaveText([...history.slice(-50), "Live during pagination"]);
++    await expectHistory(visitor, [...history.slice(-50), "Live during pagination"]);
++    await expectHistory(operator, [...history.slice(-50), "Live during pagination"]);
+     await expect.poll(() => operatorEvents.filter((event) => event === "mark_read").length).toBe(2);
+     expect(operatorEvents.filter((event) => event === "select_conversation")).toHaveLength(1);
+ 
++    const visitorHistory = historyRegion(visitor);
++    await visitorHistory.evaluate((node) => { node.scrollTop = node.clientHeight / 2; });
++    const anchorText = await visitorHistory.evaluate((node) => {
++      const top = node.getBoundingClientRect().top;
++      return [...node.querySelectorAll('[data-testid="message-content"]')]
++        .find((message) => message.getBoundingClientRect().top >= top)?.textContent;
++    });
++    expect(anchorText).toBeTruthy();
++    const anchor = visitorHistory.getByText(anchorText!, { exact: true });
++    await expect(anchor).toBeVisible();
++    const beforePrepend = (await anchor.boundingBox())!.y;
+     releaseOlder!();
+-    await expect(thread(visitor)).toHaveText([...history.slice(-100), "Live during pagination"]);
++    await expect(visitorHistory.getByRole("list")).toHaveAttribute("data-item-count", "101");
++    await expect.poll(async () => Math.abs(((await anchor.boundingBox())?.y ?? -1000) - beforePrepend)).toBeLessThan(4);
++    await expectHistory(visitor, [...history.slice(-100), "Live during pagination"]);
+     await older(visitor).click();
+     await older(operator).click();
+-    await expect(thread(operator)).toHaveText([...history.slice(-100), "Live during pagination"]);
++    await expectHistory(operator, [...history.slice(-100), "Live during pagination"]);
+     await older(operator).click();
+     for (const page of [visitor, operator]) {
+-      await expect(thread(page)).toHaveText([...history, "Live during pagination"]);
++      await expectHistory(page, [...history, "Live during pagination"]);
+       await expect(older(page)).toHaveCount(0);
+     }
+   } finally {
+@@ -341,9 +375,15 @@ test("large reconnect gap pauses at the socket limit and resumes its remaining p
+     interrupted = false;
+     await expect(page.getByText("History recovery paused at the server rate limit. Resuming automatically."))
+       .toBeVisible({ timeout: 20000 });
+-    await expect(page.getByTestId("message-content")).toHaveCount(6002, { timeout: 70000 });
+-    await expect(page.getByTestId("message-content").nth(1)).toHaveText("Gap message 1");
+-    await expect(page.getByTestId("message-content").last()).toHaveText("Gap message 6001");
++    const region = historyRegion(page);
++    await expect(region.getByRole("list")).toHaveAttribute("data-item-count", "6002", { timeout: 70000 });
++    await expect(region.getByText("Gap message 6001", { exact: true })).toBeVisible();
++    expect(await region.getByRole("listitem").count()).toBeLessThan(100);
++    await region.press("Home");
++    await expect(region.getByText("Before large gap", { exact: true })).toBeVisible();
++    await expect(region.getByText("Gap message 1", { exact: true })).toBeVisible();
++    await region.press("End");
++    await expect(region.getByText("Gap message 6001", { exact: true })).toBeVisible();
+   } finally {
+     await db.conversation.delete({ where: { id: conversation.id } });
+     await db.$disconnect();
+diff --git a/frontend/package.json b/frontend/package.json
+index ff3eec3..f86bcf8 100644
+--- a/frontend/package.json
++++ b/frontend/package.json
+@@ -10,6 +10,7 @@
+     "typecheck": "tsc --noEmit"
+   },
+   "dependencies": {
++    "@tanstack/react-virtual": "3.14.9",
+     "next": "^15.5.28",
+     "react": "^19.0.0",
+     "react-dom": "^19.0.0",
+diff --git a/frontend/src/app/admin/page.tsx b/frontend/src/app/admin/page.tsx
+index 716b0ba..4b217f7 100644
+--- a/frontend/src/app/admin/page.tsx
++++ b/frontend/src/app/admin/page.tsx
+@@ -1,6 +1,6 @@
+ "use client";
+ 
+-import { useEffect, useState, useMemo, useRef } from "react";
++import { useEffect, useState, useMemo } from "react";
+ import { useChatStore } from "@/store/chatStore";
+ import { MessageBubble } from "@/components/shared/MessageBubble";
+ import { OlderMessagesButton } from "@/components/shared/OlderMessagesButton";
+@@ -15,6 +15,9 @@ import {
+   selectConversation,
+ } from "@/lib/socket";
+ import Image from "next/image";
++import { VirtualMessageList } from "@/components/shared/VirtualMessageList";
++
++const threadItemKey = (item: { key: string }) => item.key;
+ 
+ /** Agent dashboard: conversation list, thread view, and reply composer. */
+ export default function AdminPage() {
+@@ -31,7 +34,6 @@ export default function AdminPage() {
+     typingUserIds,
+   } = useChatStore();
+   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+-  const messagesEndRef = useRef<HTMLDivElement>(null);
+ 
+   const visitors = useMemo(() => {
+     const ids = Array.from(
+@@ -76,9 +78,6 @@ export default function AdminPage() {
+     return items.concat(notices.slice(nextNotice));
+   }, [selectedVisitor, selectedConversation, selectedNotices]);
+ 
+-  const selectedVisitorIsTyping = Boolean(
+-    selectedVisitor && typingUserIds.has(selectedVisitor),
+-  );
+   const visitorOnline = Boolean(
+     selectedVisitor && onlineVisitors.has(selectedVisitor),
+   );
+@@ -106,12 +105,6 @@ export default function AdminPage() {
+     }
+   }, [selectedVisitor, resetUnreadCount]);
+ 
+-  const latestMessageId = selectedConversation.at(-1)?.id;
+-  const latestNoticeId = selectedNotices.at(-1)?.id;
+-  useEffect(() => {
+-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+-  }, [selectedVisitor, latestMessageId, latestNoticeId, selectedVisitorIsTyping]);
+-
+   const handleSelectVisitor = async (visitorId: string) => {
+     await selectConversation(visitorId);
+     setIsSidebarOpen(false);
+@@ -283,37 +276,42 @@ export default function AdminPage() {
+                 status={visitorOnline ? Status.ONLINE : Status.OFFLINE}
+               />
+             </div>
+-            <div className="flex-1 overflow-y-auto p-4 bg-[#efeae2] dark:bg-gray-900">
++            <div className="flex min-h-0 flex-1 flex-col bg-[#efeae2] dark:bg-gray-900">
+               <OlderMessagesButton conversationId={selectedVisitor} />
+-              {threadItems.map((item) =>
+-                item.kind === "message" ? (
+-                  <MessageBubble
+-                    key={item.key}
+-                    message={item.message}
+-                    isOwnMessage={item.message.senderId === user?.id}
+-                    sender={
+-                      item.message.senderId !== user?.id
+-                        ? {
+-                            id: item.message.senderId,
+-                            name: `Visitor ${item.message.senderId.substring(0, 8)}`,
+-                            role: UserRole.VISITOR,
+-                          }
+-                        : undefined
+-                    }
+-                  />
+-                ) : (
+-                  <p
+-                    key={item.key}
+-                    data-testid="presence-notice"
+-                    className="text-center text-xs text-gray-600 dark:text-gray-400 my-3"
+-                    role="status"
+-                  >
+-                    {item.notice.kind === "left"
+-                      ? "Visitor left the chat. They will see new messages when they return."
+-                      : "Visitor returned to the chat."}
+-                  </p>
+-                ),
+-              )}
++              <VirtualMessageList
++                key={selectedVisitor}
++                items={threadItems}
++                itemKey={threadItemKey}
++                renderItem={(item) =>
++                  item.kind === "message" ? (
++                    <MessageBubble
++                      key={item.key}
++                      message={item.message}
++                      isOwnMessage={item.message.senderId === user?.id}
++                      sender={
++                        item.message.senderId !== user?.id
++                          ? {
++                              id: item.message.senderId,
++                              name: `Visitor ${item.message.senderId.substring(0, 8)}`,
++                              role: UserRole.VISITOR,
++                            }
++                          : undefined
++                      }
++                    />
++                  ) : (
++                    <p
++                      key={item.key}
++                      data-testid="presence-notice"
++                      className="text-center text-xs text-gray-600 dark:text-gray-400 my-3"
++                      role="status"
++                    >
++                      {item.notice.kind === "left"
++                        ? "Visitor left the chat. They will see new messages when they return."
++                        : "Visitor returned to the chat."}
++                    </p>
++                  )
++                }
++              />
+               {selectedVisitor && typingUserIds.has(selectedVisitor) && (
+                 <p
+                   className="text-sm text-gray-600 dark:text-gray-400 mt-1 mb-2 italic"
+@@ -322,7 +320,6 @@ export default function AdminPage() {
+                   Visitor {selectedVisitor.substring(0, 8)} is typing…
+                 </p>
+               )}
+-              <div ref={messagesEndRef} />
+             </div>
+             <div className="p-4 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+               {!visitorOnline && (
+diff --git a/frontend/src/components/shared/VirtualMessageList.tsx b/frontend/src/components/shared/VirtualMessageList.tsx
+new file mode 100644
+index 0000000..ce6bd42
+--- /dev/null
++++ b/frontend/src/components/shared/VirtualMessageList.tsx
+@@ -0,0 +1,62 @@
++"use client";
++
++import { useCallback, useLayoutEffect, useRef, type ReactNode } from "react";
++import { useVirtualizer } from "@tanstack/react-virtual";
++
++interface VirtualMessageListProps<T> {
++  items: readonly T[];
++  itemKey: (item: T) => string;
++  renderItem: (item: T) => ReactNode;
++}
++
++export function VirtualMessageList<T>({ items, itemKey, renderItem }: VirtualMessageListProps<T>) {
++  const scroller = useRef<HTMLDivElement>(null);
++  const started = useRef(false);
++  const getItemKey = useCallback((index: number) => itemKey(items[index]), [items, itemKey]);
++  const virtual = useVirtualizer({
++    count: items.length,
++    getScrollElement: () => scroller.current,
++    getItemKey,
++    estimateSize: () => 64,
++    anchorTo: "end",
++    followOnAppend: true,
++    scrollEndThreshold: 40,
++    overscan: 8,
++    paddingStart: 8,
++    paddingEnd: 8,
++  });
++
++  useLayoutEffect(() => {
++    if (!started.current && items.length) {
++      started.current = true;
++      virtual.scrollToEnd();
++    }
++  }, [items.length, virtual]);
++
++  return (
++    <div
++      ref={scroller}
++      role="region"
++      aria-label="Conversation history"
++      tabIndex={0}
++      className="min-h-0 flex-1 overflow-y-auto px-4 [overflow-anchor:none]"
++    >
++      <div role="list" data-item-count={items.length} style={{ height: virtual.getTotalSize(), position: "relative" }}>
++        {virtual.getVirtualItems().map((row) => (
++          <div
++            key={row.key}
++            role="listitem"
++            aria-posinset={row.index + 1}
++            aria-setsize={items.length}
++            data-index={row.index}
++            ref={virtual.measureElement}
++            className="absolute inset-x-0 top-0 flow-root"
++            style={{ transform: `translateY(${row.start}px)` }}
++          >
++            {renderItem(items[row.index])}
++          </div>
++        ))}
++      </div>
++    </div>
++  );
++}
+diff --git a/frontend/src/components/visitor/ChatWindow.tsx b/frontend/src/components/visitor/ChatWindow.tsx
+index c2814d5..04a132c 100644
+--- a/frontend/src/components/visitor/ChatWindow.tsx
++++ b/frontend/src/components/visitor/ChatWindow.tsx
+@@ -1,4 +1,6 @@
+-import { useEffect, useRef } from "react";
++import { useMemo } from "react";
++import { VirtualMessageList } from "@/components/shared/VirtualMessageList";
++import type { Message } from "@/types";
+ import { useChatStore } from "@/store/chatStore";
+ import { MessageBubble } from "@/components/shared/MessageBubble";
+ import { OlderMessagesButton } from "@/components/shared/OlderMessagesButton";
+@@ -6,6 +8,8 @@ import { MessageInput } from "@/components/shared/MessageInput";
+ import { chatConfig } from "@/config/chat";
+ import { startNewVisitorChat } from "@/lib/socket";
+ 
++const messageKey = (message: Message) => message.id;
++
+ interface ChatWindowProps {
+   conversationId: string;
+   onClose: () => void;
+@@ -14,18 +18,13 @@ interface ChatWindowProps {
+ /** Visitor-side chat panel: scrollable history, typing hint, and composer. */
+ export function ChatWindow({ conversationId, onClose }: ChatWindowProps) {
+   const { messages, user, typingUserIds } = useChatStore();
+-  const messagesEndRef = useRef<HTMLDivElement>(null);
+   const supportIsTyping = typingUserIds.has("operator");
+ 
+-  const conversationMessages = messages.filter(
+-    (msg) => msg.conversationId === conversationId,
++  const conversationMessages = useMemo(
++    () => messages.filter((msg) => msg.conversationId === conversationId),
++    [messages, conversationId],
+   );
+ 
+-  const latestMessageId = conversationMessages.at(-1)?.id;
+-  useEffect(() => {
+-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+-  }, [conversationId, latestMessageId, supportIsTyping]);
+-
+   return (
+     <div className="fixed bottom-0 right-0 w-full h-[calc(100vh-4rem)] sm:w-[380px] sm:h-[600px] sm:bottom-6 sm:right-6 bg-gray-100 dark:bg-gray-900 rounded-lg shadow-xl flex flex-col overflow-hidden transition-all duration-300 ease-in-out">
+       {/* Header */}
+@@ -91,16 +90,20 @@ export function ChatWindow({ conversationId, onClose }: ChatWindowProps) {
+       </div>
+ 
+       {/* Chat area - hidden on mobile when collapsed */}
+-      <div className="flex-1 overflow-y-auto p-4 bg-gray-50 dark:bg-gray-600 transition-all duration-300 ease-in-out max-h-[calc(100vh-12rem)]">
++      <div className="flex min-h-0 flex-1 flex-col bg-gray-50 dark:bg-gray-600">
+         <OlderMessagesButton conversationId={conversationId} />
+-        {conversationMessages.map((message) => (
+-          <MessageBubble
+-            key={message.id}
+-            message={message}
+-            isOwnMessage={message.senderId === user?.id}
+-            sender={message.senderId === user?.id ? user : undefined}
+-          />
+-        ))}
++        <VirtualMessageList
++          key={conversationId}
++          items={conversationMessages}
++          itemKey={messageKey}
++          renderItem={(message) => (
++            <MessageBubble
++              message={message}
++              isOwnMessage={message.senderId === user?.id}
++              sender={message.senderId === user?.id ? user : undefined}
++            />
++          )}
++        />
+         {supportIsTyping && (
+           <p
+             className="text-sm text-gray-500 dark:text-gray-400 mt-1 mb-2 italic"
+@@ -109,7 +112,6 @@ export function ChatWindow({ conversationId, onClose }: ChatWindowProps) {
+             {chatConfig.defaultAgentName} is typing…
+           </p>
+         )}
+-        <div ref={messagesEndRef} />
+       </div>
+ 
+       {/* Input area - hidden on mobile when collapsed */}
+diff --git a/package-lock.json b/package-lock.json
+index 4b6478a..0b90312 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -69,6 +69,7 @@
+       "name": "live-chat-support-demo-frontend",
+       "version": "2.0.0",
+       "dependencies": {
++        "@tanstack/react-virtual": "3.14.9",
+         "next": "^15.5.28",
+         "react": "^19.0.0",
+         "react-dom": "^19.0.0",
+@@ -2516,6 +2517,33 @@
+         "tslib": "^2.8.0"
+       }
+     },
++    "node_modules/@tanstack/react-virtual": {
++      "version": "3.14.9",
++      "resolved": "https://registry.npmjs.org/@tanstack/react-virtual/-/react-virtual-3.14.9.tgz",
++      "integrity": "sha512-qZyr0FZDP8rDC4WBhsryIZmAd9bveJvFGUJJtskWaew6/0dTRS6wZxnR6VQ5bY2KwL3LjerrHqQLk3a0GKcPXQ==",
++      "license": "MIT",
++      "dependencies": {
++        "@tanstack/virtual-core": "3.17.7"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/tannerlinsley"
++      },
++      "peerDependencies": {
++        "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
++        "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0"
++      }
++    },
++    "node_modules/@tanstack/virtual-core": {
++      "version": "3.17.7",
++      "resolved": "https://registry.npmjs.org/@tanstack/virtual-core/-/virtual-core-3.17.7.tgz",
++      "integrity": "sha512-bp+v10y65sp2H7WpWfIMyxTNfl8ZVfxFTLRjPIFRryi6FV/J33z4IS53WO4pTk36KlvJ4iLiQz+oaydDC1xbcA==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/tannerlinsley"
++      }
++    },
+     "node_modules/@tokenizer/inflate": {
+       "version": "0.4.1",
+       "resolved": "https://registry.npmjs.org/@tokenizer/inflate/-/inflate-0.4.1.tgz",

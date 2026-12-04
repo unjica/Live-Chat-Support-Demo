@@ -1,0 +1,30 @@
+final-vertical-comparison/RESULTS.json: exact regeneration
+final-vertical-comparison/individual-runs.csv: exact regeneration
+final-vertical-comparison/run-medians.csv: exact regeneration
+final-vertical-comparison/TABLES.md: exact regeneration
+frontend-history/RESULTS.json: exact regeneration
+frontend-history/individual-runs.csv: exact regeneration
+frontend-history/run-medians.csv: exact regeneration
+handshake-buckets/RESULTS.json: exact regeneration
+handshake-buckets/individual-runs.csv: exact regeneration
+handshake-buckets/run-medians.csv: exact regeneration
+incremental-joins/RESULTS.json: exact regeneration
+incremental-joins/individual-runs.csv: exact regeneration
+incremental-joins/run-medians.csv: exact regeneration
+read-receipts/RESULTS.json: exact regeneration
+read-receipts/individual-runs.csv: exact regeneration
+read-receipts/run-medians.csv: exact regeneration
+send-authorization/RESULTS.json: exact regeneration
+send-authorization/individual-runs.csv: exact regeneration
+send-authorization/run-medians.csv: exact regeneration
+send-authorization/TABLES.md: exact regeneration
+vertical-docker/RESULTS.json: exact regeneration
+virtualized-threads/RESULTS.json: exact regeneration
+virtualized-threads/individual-runs.csv: exact regeneration
+virtualized-threads/run-medians.csv: exact regeneration
+
+Original source checksums verified: 335 prior-evidence entries and 2,130 final-comparison entries. Publication files have a separate manifest because large measurements use gzip and text paths were sanitized. Generated build checksums are retained for provenance. Compiled binaries and runtime databases are excluded.
+
+The incremental-join high-fanout rerun uses the explicit drain barrier; first attempts remain in the archive. The read-receipt matrix covers 100 messages only. The original scaling experiment used one attempt per supported point. The final matrix contains 144 scheduled attempts plus a separately archived interrupted attempt. L was not supported in either scaling experiment. Browser timings do not include transport, and sustained capacity was not measured.
+
+The archived experimental source patches were applied in a temporary Git index and all eight resulting Git tree IDs matched. The exact Git bundle is retained locally. No benchmarks were rerun.

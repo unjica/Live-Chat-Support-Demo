@@ -1,0 +1,70 @@
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are enabled.
+
+fixing permissions on existing directory /var/lib/postgresql/18/docker ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+sh: locale: not found
+2026-12-03 15:18:44.533 UTC [46] WARNING:  no usable system locales were found
+performing post-bootstrap initialization ... ok
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/18/docker -l logfile start
+
+waiting for server to start....2026-12-03 15:18:44.768 UTC [58] LOG:  starting PostgreSQL 18.6 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-03 15:18:44.769 UTC [58] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-03 15:18:44.771 UTC [64] LOG:  database system was shut down at 2026-12-03 15:18:44 UTC
+2026-12-03 15:18:44.773 UTC [58] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-12-03 15:18:44.905 UTC [58] LOG:  received fast shutdown request
+2026-12-03 15:18:44.905 UTC [58] LOG:  aborting any active transactions
+2026-12-03 15:18:44.907 UTC [58] LOG:  background worker "logical replication launcher" (PID 67) exited with exit code 1
+2026-12-03 15:18:44.907 UTC [62] LOG:  shutting down
+2026-12-03 15:18:44.907 UTC [62] LOG:  checkpoint starting: shutdown immediate
+2026-12-03 15:18:44.927 UTC [62] LOG:  checkpoint complete: wrote 943 buffers (5.8%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.008 s, sync=0.011 s, total=0.020 s; sync files=303, longest=0.004 s, average=0.001 s; distance=4362 kB, estimate=4362 kB; lsn=0/1BA8880, redo lsn=0/1BA8880
+2026-12-03 15:18:44.932 UTC [58] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-12-03 15:18:45.017 UTC [1] LOG:  starting PostgreSQL 18.6 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-03 15:18:45.018 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-03 15:18:45.018 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-03 15:18:45.019 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-03 15:18:45.022 UTC [86] LOG:  database system was shut down at 2026-12-03 15:18:44 UTC
+2026-12-03 15:18:45.024 UTC [1] LOG:  database system is ready to accept connections
+2026-12-03 15:18:50.105 UTC [84] LOG:  checkpoint starting: immediate force wait
+2026-12-03 15:18:50.110 UTC [84] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.003 s, sync=0.001 s, total=0.006 s; sync files=5, longest=0.001 s, average=0.001 s; distance=19734 kB, estimate=19734 kB; lsn=0/2EEE108, redo lsn=0/2EEE0B0
+2026-12-03 15:19:11.649 UTC [84] LOG:  checkpoint starting: immediate force wait
+2026-12-03 15:19:11.655 UTC [84] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=0.001 s, sync=0.001 s, total=0.007 s; sync files=4, longest=0.001 s, average=0.001 s; distance=19722 kB, estimate=19732 kB; lsn=0/4230CE0, redo lsn=0/4230C88
+2026-12-03 15:19:32.841 UTC [84] LOG:  checkpoint starting: immediate force wait
+2026-12-03 15:19:32.846 UTC [84] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.002 s, sync=0.001 s, total=0.005 s; sync files=4, longest=0.001 s, average=0.001 s; distance=19862 kB, estimate=19862 kB; lsn=0/5596890, redo lsn=0/5596838
+2026-12-03 15:19:37.221 UTC [84] LOG:  checkpoint starting: immediate force wait
+2026-12-03 15:19:37.224 UTC [84] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.004 s; sync files=4, longest=0.001 s, average=0.001 s; distance=19731 kB, estimate=19849 kB; lsn=0/68DB520, redo lsn=0/68DB4C8
+2026-12-03 15:19:41.516 UTC [84] LOG:  checkpoint starting: immediate force wait
+2026-12-03 15:19:41.520 UTC [84] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.002 s, total=0.004 s; sync files=4, longest=0.002 s, average=0.001 s; distance=19727 kB, estimate=19837 kB; lsn=0/7C1F288, redo lsn=0/7C1F230
+2026-12-03 15:20:03.145 UTC [84] LOG:  checkpoint starting: immediate force wait
+2026-12-03 15:20:03.151 UTC [84] LOG:  checkpoint complete: wrote 43 buffers (0.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.002 s, total=0.007 s; sync files=13, longest=0.002 s, average=0.001 s; distance=20050 kB, estimate=20050 kB; lsn=0/8FB3CA8, redo lsn=0/8FB3C50

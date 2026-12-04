@@ -1,0 +1,8 @@
+8ea091da3c5e07d22437f666da5413260240e8e6 perf: avoid duplicate database authorization on sends
+c133d4192f213c34874b0487dfd0ba87e593aa53 perf: update operator conversation lists incrementally
+27bd72645c8d6e7b034be4d61db9252288466321 perf: coalesce read receipts and suppress unchanged updates
+e960d21814815594ed44e4c1407ee2e12ed99067 perf: avoid rebuilding frontend message histories on live delivery
+e8a5d98eb67eb0c7e9e33a01d3de69b84b7eb556 perf: retain reconnect alerts without flattening histories
+6e2dbd423e044c22d98e00c3c8fc19d714ac0d47 perf: index handshake bucket expirations
+9dd3de8b916713e01de5c9f360bd98954210a6a8 perf: virtualize operator and visitor message threads
+8de09779d473070f472a6b5a5daed43588f51aef fix: keep the chat scroll viewport stable during pagination

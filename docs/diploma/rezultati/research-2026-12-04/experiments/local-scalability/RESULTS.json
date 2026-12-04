@@ -1,0 +1,2014 @@
+{
+  "commit": "f953eb334493c1f70465966ec5c0e9e250b7f227",
+  "productionServicesAccessed": false,
+  "environmentFile": "environment.txt",
+  "primary": {
+    "throughput": [
+      {
+        "kind": "throughput",
+        "level": 100,
+        "api": "http://127.0.0.1:43519",
+        "origin": "http://127.0.0.1:43520",
+        "postgresHost": "127.0.0.1:55519",
+        "requestedSockets": 10,
+        "joined": 10,
+        "sendWindowMs": 3991.812,
+        "targetWindowSeconds": 4,
+        "offeredRate": 100,
+        "plannedMessages": 400,
+        "achievedSendRate": 100.20511988039517,
+        "messagesEmittedInTargetWindow": 400,
+        "drainMs": 3.7863750000001346,
+        "goodputPerSecond": 100.11016184778582,
+        "deliveredDuringOffer": 400,
+        "schedulingLagMs": {
+          "n": 400,
+          "p50": 1.0193749999998545,
+          "p95": 2.0388340000000085,
+          "p99": 2.1357920000000377,
+          "max": 2.306500000000142,
+          "mean": 1.0476057450000509
+        },
+        "correctness": {
+          "missing": 0,
+          "duplicate": 0,
+          "cross": 0,
+          "ordering": 0,
+          "mismatches": 0,
+          "persisted": 401,
+          "verifiedSixMessageConversations": null,
+          "verificationMs": 15.417457999999897
+        },
+        "messages": {
+          "sent": 400,
+          "accepted": 400,
+          "acks": 400,
+          "persisted": 400,
+          "delivered": 400,
+          "rejected": 0,
+          "rateLimited": 0,
+          "timedOut": 0,
+          "ackLatencyMs": {
+            "n": 400,
+            "p50": 2.7188750000000255,
+            "p95": 3.6922089999999343,
+            "p99": 4.122292000000016,
+            "max": 6.429791999999907,
+            "mean": 2.7316855325000033
+          },
+          "deliveryLatencyMs": {
+            "n": 400,
+            "p50": 2.728541999999834,
+            "p95": 3.7302499999999554,
+            "p99": 4.160292000000027,
+            "max": 6.466792000000169,
+            "mean": 2.7370897999999984
+          },
+          "operatorToVisitorMs": null
+        },
+        "connections": {
+          "successful": 10,
+          "failed": 0
+        },
+        "elapsedMs": 4300.652625000001,
+        "unexpectedDisconnects": 0,
+        "evidencePrefix": "throughput-100",
+        "resources": {
+          "backend": {
+            "samples": 1,
+            "maxObservedCpuPercent": 22,
+            "maxObservedRssMiB": 99.25,
+            "cpuTimeFirst": "0:00.28",
+            "cpuTimeLast": "0:00.28"
+          },
+          "driver": {
+            "samples": 1,
+            "maxObservedCpuPercent": 10.7,
+            "maxObservedRssMiB": 59.40625,
+            "cpuTimeFirst": "0:00.06",
+            "cpuTimeLast": "0:00.06"
+          },
+          "databaseSamples": 0,
+          "maxActiveSessions": null,
+          "maxDbSessions": null,
+          "minMemoryFreePercent": 48,
+          "swapOutPagesDelta": null
+        },
+        "oneSecondBins": [
+          {
+            "second": 1,
+            "emitted": 100,
+            "delivered": 100
+          },
+          {
+            "second": 2,
+            "emitted": 100,
+            "delivered": 100
+          },
+          {
+            "second": 3,
+            "emitted": 100,
+            "delivered": 100
+          },
+          {
+            "second": 4,
+            "emitted": 100,
+            "delivered": 100
+          }
+        ]
+      },
+      {
+        "kind": "throughput",
+        "level": 500,
+        "api": "http://127.0.0.1:43519",
+        "origin": "http://127.0.0.1:43520",
+        "postgresHost": "127.0.0.1:55519",
+        "requestedSockets": 20,
+        "joined": 20,
+        "sendWindowMs": 3999.2151249999997,
+        "targetWindowSeconds": 4,
+        "offeredRate": 500,
+        "plannedMessages": 2000,
+        "achievedSendRate": 500.0981286296771,
+        "messagesEmittedInTargetWindow": 2000,
+        "drainMs": 1.1781250000003638,
+        "goodputPerSecond": 499.9508485821988,
+        "deliveredDuringOffer": 1999,
+        "schedulingLagMs": {
+          "n": 2000,
+          "p50": 0.6627909999999702,
+          "p95": 1.2595000000001164,
+          "p99": 1.3345829999998386,
+          "max": 1.8791249999999309,
+          "mean": 0.6618697199999239
+        },
+        "correctness": {
+          "missing": 0,
+          "duplicate": 0,
+          "cross": 0,
+          "ordering": 0,
+          "mismatches": 0,
+          "persisted": 2001,
+          "verifiedSixMessageConversations": null,
+          "verificationMs": 24.680708000000777
+        },
+        "messages": {
+          "sent": 2000,
+          "accepted": 2000,
+          "acks": 2000,
+          "persisted": 2000,
+          "delivered": 2000,
+          "rejected": 0,
+          "rateLimited": 0,
+          "timedOut": 0,
+          "ackLatencyMs": {
+            "n": 2000,
+            "p50": 1.0281660000000556,
+            "p95": 1.3912920000000213,
+            "p99": 2.270542000000205,
+            "max": 4.044040999999993,
+            "mean": 1.0462582385000074
+          },
+          "deliveryLatencyMs": {
+            "n": 2000,
+            "p50": 0.9998340000000212,
+            "p95": 1.3554589999998825,
+            "p99": 2.246499999999969,
+            "max": 4.028832999999963,
+            "mean": 1.0183608084999962
+          },
+          "operatorToVisitorMs": null
+        },
+        "connections": {
+          "successful": 20,
+          "failed": 0
+        },
+        "elapsedMs": 4325.524875,
+        "unexpectedDisconnects": 0,
+        "evidencePrefix": "throughput-500",
+        "resources": {
+          "backend": {
+            "samples": 1,
+            "maxObservedCpuPercent": 48.8,
+            "maxObservedRssMiB": 99.5,
+            "cpuTimeFirst": "0:00.21",
+            "cpuTimeLast": "0:00.21"
+          },
+          "driver": {
+            "samples": 1,
+            "maxObservedCpuPercent": 0,
+            "maxObservedRssMiB": 59.359375,
+            "cpuTimeFirst": "0:00.05",
+            "cpuTimeLast": "0:00.05"
+          },
+          "databaseSamples": 0,
+          "maxActiveSessions": null,
+          "maxDbSessions": null,
+          "minMemoryFreePercent": 48,
+          "swapOutPagesDelta": null
+        },
+        "oneSecondBins": [
+          {
+            "second": 1,
+            "emitted": 500,
+            "delivered": 500
+          },
+          {
+            "second": 2,
+            "emitted": 500,
+            "delivered": 500
+          },
+          {
+            "second": 3,
+            "emitted": 500,
+            "delivered": 500
+          },
+          {
+            "second": 4,
+            "emitted": 500,
+            "delivered": 499
+          }
+        ]
+      },
+      {
+        "kind": "throughput",
+        "level": 1000,
+        "api": "http://127.0.0.1:43519",
+        "origin": "http://127.0.0.1:43520",
+        "postgresHost": "127.0.0.1:55519",
+        "requestedSockets": 40,
+        "joined": 40,
+        "sendWindowMs": 3999.576167,
+        "targetWindowSeconds": 4,
+        "offeredRate": 1000,
+        "plannedMessages": 4000,
+        "achievedSendRate": 1000.1059694783404,
+        "messagesEmittedInTargetWindow": 4000,
+        "drainMs": 0.9961659999999029,
+        "goodputPerSecond": 999.8569372198875,
+        "deliveredDuringOffer": 3998,
+        "schedulingLagMs": {
+          "n": 4000,
+          "p50": 0.6108750000000782,
+          "p95": 1.6306250000002365,
+          "p99": 1.6607500000000073,
+          "max": 1.729791999999975,
+          "mean": 0.8353908010000947
+        },
+        "correctness": {
+          "missing": 0,
+          "duplicate": 0,
+          "cross": 0,
+          "ordering": 0,
+          "mismatches": 0,
+          "persisted": 4001,
+          "verifiedSixMessageConversations": null,
+          "verificationMs": 21.647415999999794
+        },
+        "messages": {
+          "sent": 4000,
+          "accepted": 4000,
+          "acks": 4000,
+          "persisted": 4000,
+          "delivered": 4000,
+          "rejected": 0,
+          "rateLimited": 0,
+          "timedOut": 0,
+          "ackLatencyMs": {
+            "n": 4000,
+            "p50": 0.8312089999999444,
+            "p95": 1.0915829999999005,
+            "p99": 1.6437499999999545,
+            "max": 3.3926660000001903,
+            "mean": 0.8506494347499982
+          },
+          "deliveryLatencyMs": {
+            "n": 4000,
+            "p50": 0.818834000000038,
+            "p95": 1.0625830000000178,
+            "p99": 1.6225000000000591,
+            "max": 3.383833000000095,
+            "mean": 0.8371879429999977
+          },
+          "operatorToVisitorMs": null
+        },
+        "connections": {
+          "successful": 40,
+          "failed": 0
+        },
+        "elapsedMs": 4339.258166,
+        "unexpectedDisconnects": 0,
+        "evidencePrefix": "throughput-1000",
+        "resources": {
+          "backend": {
+            "samples": 1,
+            "maxObservedCpuPercent": 40.6,
+            "maxObservedRssMiB": 99.6875,
+            "cpuTimeFirst": "0:00.20",
+            "cpuTimeLast": "0:00.20"
+          },
+          "driver": {
+            "samples": 1,
+            "maxObservedCpuPercent": 6.9,
+            "maxObservedRssMiB": 59.328125,
+            "cpuTimeFirst": "0:00.05",
+            "cpuTimeLast": "0:00.05"
+          },
+          "databaseSamples": 0,
+          "maxActiveSessions": null,
+          "maxDbSessions": null,
+          "minMemoryFreePercent": 48,
+          "swapOutPagesDelta": null
+        },
+        "oneSecondBins": [
+          {
+            "second": 1,
+            "emitted": 999,
+            "delivered": 999
+          },
+          {
+            "second": 2,
+            "emitted": 1000,
+            "delivered": 1000
+          },
+          {
+            "second": 3,
+            "emitted": 1001,
+            "delivered": 1000
+          },
+          {
+            "second": 4,
+            "emitted": 1000,
+            "delivered": 999
+          }
+        ]
+      },
+      {
+        "kind": "throughput",
+        "level": 2500,
+        "api": "http://127.0.0.1:43519",
+        "origin": "http://127.0.0.1:43520",
+        "postgresHost": "127.0.0.1:55519",
+        "requestedSockets": 100,
+        "joined": 100,
+        "sendWindowMs": 4000.3052089999996,
+        "targetWindowSeconds": 4,
+        "offeredRate": 2500,
+        "plannedMessages": 10000,
+        "achievedSendRate": 2499.809258928973,
+        "messagesEmittedInTargetWindow": 9999,
+        "drainMs": 1.0585410000003321,
+        "goodputPerSecond": 2499.1479467469057,
+        "deliveredDuringOffer": 9997,
+        "schedulingLagMs": {
+          "n": 10000,
+          "p50": 0.7191669999999704,
+          "p95": 1.9028339999995296,
+          "p99": 2.047958999999537,
+          "max": 2.147459000000026,
+          "mean": 0.8559682183999364
+        },
+        "correctness": {
+          "missing": 0,
+          "duplicate": 0,
+          "cross": 0,
+          "ordering": 0,
+          "mismatches": 0,
+          "persisted": 10001,
+          "verifiedSixMessageConversations": null,
+          "verificationMs": 62.94054099999994
+        },
+        "messages": {
+          "sent": 10000,
+          "accepted": 10000,
+          "acks": 10000,
+          "persisted": 10000,
+          "delivered": 10000,
+          "rejected": 0,
+          "rateLimited": 0,
+          "timedOut": 0,
+          "ackLatencyMs": {
+            "n": 10000,
+            "p50": 0.854041000000052,
+            "p95": 1.3285410000000866,
+            "p99": 1.845209000000068,
+            "max": 6.373916999999892,
+            "mean": 0.9085864224999961
+          },
+          "deliveryLatencyMs": {
+            "n": 10000,
+            "p50": 0.8440409999998337,
+            "p95": 1.293250000000171,
+            "p99": 1.8334590000001754,
+            "max": 6.386332999999922,
+            "mean": 0.8977204339999942
+          },
+          "operatorToVisitorMs": null
+        },
+        "connections": {
+          "successful": 100,
+          "failed": 0
+        },
+        "elapsedMs": 4426.349,
+        "unexpectedDisconnects": 0,
+        "evidencePrefix": "throughput-2500",
+        "resources": {
+          "backend": {
+            "samples": 1,
+            "maxObservedCpuPercent": 53.6,
+            "maxObservedRssMiB": 99.4375,
+            "cpuTimeFirst": "0:00.21",
+            "cpuTimeLast": "0:00.21"
+          },
+          "driver": {
+            "samples": 1,
+            "maxObservedCpuPercent": 0,
+            "maxObservedRssMiB": 59.375,
+            "cpuTimeFirst": "0:00.05",
+            "cpuTimeLast": "0:00.05"
+          },
+          "databaseSamples": 0,
+          "maxActiveSessions": null,
+          "maxDbSessions": null,
+          "minMemoryFreePercent": 48,
+          "swapOutPagesDelta": null
+        },
+        "oneSecondBins": [
+          {
+            "second": 1,
+            "emitted": 2499,
+            "delivered": 2494
+          },
+          {
+            "second": 2,
+            "emitted": 2500,
+            "delivered": 2500
+          },
+          {
+            "second": 3,
+            "emitted": 2500,
+            "delivered": 2505
+          },
+          {
+            "second": 4,
+            "emitted": 2500,
+            "delivered": 2498
+          }
+        ]
+      },
+      {
+        "kind": "throughput",
+        "level": 5000,
+        "api": "http://127.0.0.1:43519",
+        "origin": "http://127.0.0.1:43520",
+        "postgresHost": "127.0.0.1:55519",
+        "requestedSockets": 200,
+        "joined": 200,
+        "sendWindowMs": 4000.224875,
+        "targetWindowSeconds": 4,
+        "offeredRate": 5000,
+        "plannedMessages": 20000,
+        "achievedSendRate": 4999.718922051851,
+        "messagesEmittedInTargetWindow": 19991,
+        "drainMs": 1.5458340000004682,
+        "goodputPerSecond": 4997.787593132188,
+        "deliveredDuringOffer": 19991,
+        "schedulingLagMs": {
+          "n": 20000,
+          "p50": 0.6527089999999589,
+          "p95": 1.8263339999999744,
+          "p99": 2.0107090000001335,
+          "max": 2.116333999999995,
+          "mean": 0.7667049998499824
+        },
+        "correctness": {
+          "missing": 0,
+          "duplicate": 0,
+          "cross": 0,
+          "ordering": 0,
+          "mismatches": 0,
+          "persisted": 20001,
+          "verifiedSixMessageConversations": null,
+          "verificationMs": 94.05316700000003
+        },
+        "messages": {
+          "sent": 20000,
+          "accepted": 20000,
+          "acks": 20000,
+          "persisted": 20000,
+          "delivered": 20000,
+          "rejected": 0,
+          "rateLimited": 0,
+          "timedOut": 0,
+          "ackLatencyMs": {
+            "n": 20000,
+            "p50": 1.0157079999999041,
+            "p95": 1.6440829999999664,
+            "p99": 2.433415999999852,
+            "max": 6.025874999999985,
+            "mean": 1.0479309333999915
+          },
+          "deliveryLatencyMs": {
+            "n": 20000,
+            "p50": 0.9978750000000218,
+            "p95": 1.6244589999996606,
+            "p99": 2.394416000000092,
+            "max": 6.050792000000001,
+            "mean": 1.0354143126999813
+          },
+          "operatorToVisitorMs": null
+        },
+        "connections": {
+          "successful": 200,
+          "failed": 0
+        },
+        "elapsedMs": 4560.990375,
+        "unexpectedDisconnects": 0,
+        "evidencePrefix": "throughput-5000",
+        "resources": {
+          "backend": {
+            "samples": 1,
+            "maxObservedCpuPercent": 42.7,
+            "maxObservedRssMiB": 100.03125,
+            "cpuTimeFirst": "0:00.20",
+            "cpuTimeLast": "0:00.20"
+          },
+          "driver": {
+            "samples": 1,
+            "maxObservedCpuPercent": 0,
+            "maxObservedRssMiB": 59.203125,
+            "cpuTimeFirst": "0:00.05",
+            "cpuTimeLast": "0:00.05"
+          },
+          "databaseSamples": 0,
+          "maxActiveSessions": null,
+          "maxDbSessions": null,
+          "minMemoryFreePercent": 47,
+          "swapOutPagesDelta": null
+        },
+        "oneSecondBins": [
+          {
+            "second": 1,
+            "emitted": 4996,
+            "delivered": 4996
+          },
+          {
+            "second": 2,
+            "emitted": 5001,
+            "delivered": 4996
+          },
+          {
+            "second": 3,
+            "emitted": 4994,
+            "delivered": 4999
+          },
+          {
+            "second": 4,
+            "emitted": 5000,
+            "delivered": 5000
+          }
+        ]
+      },
+      {
+        "kind": "throughput",
+        "level": 10000,
+        "api": "http://127.0.0.1:43519",
+        "origin": "http://127.0.0.1:43520",
+        "postgresHost": "127.0.0.1:55519",
+        "requestedSockets": 400,
+        "joined": 400,
+        "sendWindowMs": 4000.1694589999997,
+        "targetWindowSeconds": 4,
+        "offeredRate": 10000,
+        "plannedMessages": 40000,
+        "achievedSendRate": 9999.576370446961,
+        "messagesEmittedInTargetWindow": 39988,
+        "drainMs": 19.943083000000115,
+        "goodputPerSecond": 9949.970201605367,
+        "deliveredDuringOffer": 39652,
+        "schedulingLagMs": {
+          "n": 40000,
+          "p50": 0.5798749999999018,
+          "p95": 1.314209000000119,
+          "p99": 1.7372089999998934,
+          "max": 2.355916999999863,
+          "mean": 0.6243230073749083
+        },
+        "correctness": {
+          "missing": 0,
+          "duplicate": 0,
+          "cross": 0,
+          "ordering": 0,
+          "mismatches": 0,
+          "persisted": 40001,
+          "verifiedSixMessageConversations": null,
+          "verificationMs": 182.2568340000007
+        },
+        "messages": {
+          "sent": 40000,
+          "accepted": 40000,
+          "acks": 40000,
+          "persisted": 40000,
+          "delivered": 40000,
+          "rejected": 0,
+          "rateLimited": 0,
+          "timedOut": 0,
+          "ackLatencyMs": {
+            "n": 40000,
+            "p50": 116.62750000000005,
+            "p95": 169.71437500000002,
+            "p99": 178.56404200000043,
+            "max": 185.6602499999999,
+            "mean": 116.17967911699982
+          },
+          "deliveryLatencyMs": {
+            "n": 40000,
+            "p50": 116.60237499999994,
+            "p95": 169.69366599999967,
+            "p99": 178.55295799999976,
+            "max": 185.63708399999996,
+            "mean": 116.15550331340029
+          },
+          "operatorToVisitorMs": null
+        },
+        "connections": {
+          "successful": 400,
+          "failed": 0
+        },
+        "elapsedMs": 4934.879958,
+        "unexpectedDisconnects": 0,
+        "evidencePrefix": "throughput-10000",
+        "resources": {
+          "backend": {
+            "samples": 1,
+            "maxObservedCpuPercent": 36.9,
+            "maxObservedRssMiB": 99.546875,
+            "cpuTimeFirst": "0:00.19",
+            "cpuTimeLast": "0:00.19"
+          },
+          "driver": {
+            "samples": 1,
+            "maxObservedCpuPercent": 13.3,
+            "maxObservedRssMiB": 59.265625,
+            "cpuTimeFirst": "0:00.05",
+            "cpuTimeLast": "0:00.05"
+          },
+          "databaseSamples": 0,
+          "maxActiveSessions": null,
+          "maxDbSessions": null,
+          "minMemoryFreePercent": 47,
+          "swapOutPagesDelta": null
+        },
+        "oneSecondBins": [
+          {
+            "second": 1,
+            "emitted": 9993,
+            "delivered": 8929
+          },
+          {
+            "second": 2,
+            "emitted": 10003,
+            "delivered": 9351
+          },
+          {
+            "second": 3,
+            "emitted": 9997,
+            "delivered": 10649
+          },
+          {
+            "second": 4,
+            "emitted": 9995,
+            "delivered": 10723
+          }
+        ]
+      }
+    ],
+    "visitors": [
+      {
+        "kind": "visitors",
+        "level": 100,
+        "api": "http://127.0.0.1:43519",
+        "origin": "http://127.0.0.1:43520",
+        "postgresHost": "127.0.0.1:55519",
+        "joined": 100,
+        "connectedAtWorkStart": 100,
+        "handshakeMs": {
+          "n": 100,
+          "p50": 22.848458,
+          "p95": 23.541958,
+          "p99": 23.692,
+          "max": 32.149665999999996,
+          "mean": 22.953215379999982
+        },
+        "joinAckMs": {
+          "n": 100,
+          "p50": 8.233249999999998,
+          "p95": 16.275166,
+          "p99": 18.434292000000013,
+          "max": 18.854749999999996,
+          "mean": 8.969731220000002
+        },
+        "connectionFailures": 0,
+        "joinFailures": 0,
+        "activeVisitorSeconds": 0.074026916,
+        "activeWorkMs": 335.997166,
+        "correctness": {
+          "missing": 0,
+          "duplicate": 0,
+          "cross": 0,
+          "ordering": 0,
+          "mismatches": 0,
+          "persisted": 600,
+          "verifiedSixMessageConversations": 100,
+          "verificationMs": 14.886666999999989
+        },
+        "messages": {
+          "sent": 600,
+          "accepted": 600,
+          "acks": 600,
+          "persisted": 600,
+          "delivered": 600,
+          "rejected": 0,
+          "rateLimited": 0,
+          "timedOut": 0,
+          "ackLatencyMs": {
+            "n": 600,
+            "p50": 14.10345799999999,
+            "p95": 15.003500000000003,
+            "p99": 15.510749999999987,
+            "max": 18.580709,
+            "mean": 12.929719656666666
+          },
+          "deliveryLatencyMs": {
+            "n": 600,
+            "p50": 14.090875000000011,
+            "p95": 14.959500000000006,
+            "p99": 15.493290999999985,
+            "max": 18.548665999999983,
+            "mean": 12.891933508333333
+          },
+          "operatorToVisitorMs": {
+            "n": 100,
+            "p50": 7.787207999999993,
+            "p95": 9.224666000000013,
+            "p99": 9.296084000000008,
+            "max": 9.332083000000011,
+            "mean": 7.0644854200000005
+          }
+        },
+        "connections": {
+          "successful": 100,
+          "failed": 0
+        },
+        "elapsedMs": 444.59954200000004,
+        "unexpectedDisconnects": 0,
+        "evidencePrefix": "visitors-100",
+        "resources": {
+          "backend": {
+            "samples": 1,
+            "maxObservedCpuPercent": 43,
+            "maxObservedRssMiB": 100.09375,
+            "cpuTimeFirst": "0:00.21",
+            "cpuTimeLast": "0:00.21"
+          },
+          "driver": {
+            "samples": 1,
+            "maxObservedCpuPercent": 6.9,
+            "maxObservedRssMiB": 59.328125,
+            "cpuTimeFirst": "0:00.05",
+            "cpuTimeLast": "0:00.05"
+          },
+          "databaseSamples": 0,
+          "maxActiveSessions": null,
+          "maxDbSessions": null,
+          "minMemoryFreePercent": 47,
+          "swapOutPagesDelta": null
+        }
+      },
+      {
+        "kind": "visitors",
+        "level": 250,
+        "api": "http://127.0.0.1:43519",
+        "origin": "http://127.0.0.1:43520",
+        "postgresHost": "127.0.0.1:55519",
+        "joined": 250,
+        "connectedAtWorkStart": 250,
+        "handshakeMs": {
+          "n": 250,
+          "p50": 41.15675000000001,
+          "p95": 44.81816599999999,
+          "p99": 45.055708,
+          "max": 58.959500000000006,
+          "mean": 41.981721839999985
+        },
+        "joinAckMs": {
+          "n": 250,
+          "p50": 9.34675,
+          "p95": 18.453415999999976,
+          "p99": 19.995583999999994,
+          "max": 20.885583999999994,
+          "mean": 10.194740331999999
+        },
+        "connectionFailures": 0,
+        "joinFailures": 0,
+        "activeVisitorSeconds": 0.18698658399999998,
+        "activeWorkMs": 477.575959,
+        "correctness": {
+          "missing": 0,
+          "duplicate": 0,
+          "cross": 0,
+          "ordering": 0,
+          "mismatches": 0,
+          "persisted": 1500,
+          "verifiedSixMessageConversations": 250,
+          "verificationMs": 25.65745800000002
+        },
+        "messages": {
+          "sent": 1500,
+          "accepted": 1500,
+          "acks": 1500,
+          "persisted": 1500,
+          "delivered": 1500,
+          "rejected": 0,
+          "rateLimited": 0,
+          "timedOut": 0,
+          "ackLatencyMs": {
+            "n": 1500,
+            "p50": 33.26754199999999,
+            "p95": 54.17358300000001,
+            "p99": 54.447625000000016,
+            "max": 54.57050000000004,
+            "mean": 32.65724828733335
+          },
+          "deliveryLatencyMs": {
+            "n": 1500,
+            "p50": 33.23058299999997,
+            "p95": 53.967291999999986,
+            "p99": 54.36770799999999,
+            "max": 54.55229099999997,
+            "mean": 32.61346418666663
+          },
+          "operatorToVisitorMs": {
+            "n": 250,
+            "p50": 16.677166999999997,
+            "p95": 19.150416000000007,
+            "p99": 19.370791999999994,
+            "max": 19.978208999999993,
+            "mean": 16.251484988000005
+          }
+        },
+        "connections": {
+          "successful": 250,
+          "failed": 0
+        },
+        "elapsedMs": 729.8623749999999,
+        "unexpectedDisconnects": 0,
+        "evidencePrefix": "visitors-250",
+        "resources": {
+          "backend": {
+            "samples": 1,
+            "maxObservedCpuPercent": 52.7,
+            "maxObservedRssMiB": 99.546875,
+            "cpuTimeFirst": "0:00.20",
+            "cpuTimeLast": "0:00.20"
+          },
+          "driver": {
+            "samples": 1,
+            "maxObservedCpuPercent": 0,
+            "maxObservedRssMiB": 59.21875,
+            "cpuTimeFirst": "0:00.05",
+            "cpuTimeLast": "0:00.05"
+          },
+          "databaseSamples": 0,
+          "maxActiveSessions": null,
+          "maxDbSessions": null,
+          "minMemoryFreePercent": 47,
+          "swapOutPagesDelta": null
+        }
+      },
+      {
+        "kind": "visitors",
+        "level": 500,
+        "api": "http://127.0.0.1:43519",
+        "origin": "http://127.0.0.1:43520",
+        "postgresHost": "127.0.0.1:55519",
+        "joined": 500,
+        "connectedAtWorkStart": 500,
+        "handshakeMs": {
+          "n": 500,
+          "p50": 73.612041,
+          "p95": 76.18324999999999,
+          "p99": 76.20975000000001,
+          "max": 91.136291,
+          "mean": 68.25859541800001
+        },
+        "joinAckMs": {
+          "n": 500,
+          "p50": 13.556375000000003,
+          "p95": 32.79933299999999,
+          "p99": 38.864791999999966,
+          "max": 44.45208400000001,
+          "mean": 15.708530747999998
+        },
+        "connectionFailures": 0,
+        "joinFailures": 0,
+        "activeVisitorSeconds": 0.311296333,
+        "activeWorkMs": 673.731292,
+        "correctness": {
+          "missing": 0,
+          "duplicate": 0,
+          "cross": 0,
+          "ordering": 0,
+          "mismatches": 0,
+          "persisted": 3000,
+          "verifiedSixMessageConversations": 500,
+          "verificationMs": 33.757915999999796
+        },
+        "messages": {
+          "sent": 3000,
+          "accepted": 3000,
+          "acks": 3000,
+          "persisted": 3000,
+          "delivered": 3000,
+          "rejected": 0,
+          "rateLimited": 0,
+          "timedOut": 0,
+          "ackLatencyMs": {
+            "n": 3000,
+            "p50": 57.00045899999998,
+            "p95": 72.707,
+            "p99": 74.29425000000003,
+            "max": 74.454834,
+            "mean": 54.85264865466668
+          },
+          "deliveryLatencyMs": {
+            "n": 3000,
+            "p50": 56.99166700000001,
+            "p95": 72.65125,
+            "p99": 74.23300000000006,
+            "max": 74.41766699999994,
+            "mean": 54.80248999633337
+          },
+          "operatorToVisitorMs": {
+            "n": 500,
+            "p50": 30.247874999999908,
+            "p95": 41.69866699999989,
+            "p99": 42.35916699999984,
+            "max": 42.61520800000005,
+            "mean": 31.532006609999982
+          }
+        },
+        "connections": {
+          "successful": 500,
+          "failed": 0
+        },
+        "elapsedMs": 1317.003208,
+        "unexpectedDisconnects": 0,
+        "evidencePrefix": "visitors-500",
+        "resources": {
+          "backend": {
+            "samples": 1,
+            "maxObservedCpuPercent": 38.5,
+            "maxObservedRssMiB": 99.625,
+            "cpuTimeFirst": "0:00.20",
+            "cpuTimeLast": "0:00.20"
+          },
+          "driver": {
+            "samples": 1,
+            "maxObservedCpuPercent": 10,
+            "maxObservedRssMiB": 59.140625,
+            "cpuTimeFirst": "0:00.05",
+            "cpuTimeLast": "0:00.05"
+          },
+          "databaseSamples": 0,
+          "maxActiveSessions": null,
+          "maxDbSessions": null,
+          "minMemoryFreePercent": 47,
+          "swapOutPagesDelta": null
+        }
+      },
+      {
+        "kind": "visitors",
+        "level": 750,
+        "api": "http://127.0.0.1:43519",
+        "origin": "http://127.0.0.1:43520",
+        "postgresHost": "127.0.0.1:55519",
+        "joined": 750,
+        "connectedAtWorkStart": 750,
+        "handshakeMs": {
+          "n": 750,
+          "p50": 105.55783299999999,
+          "p95": 108.827417,
+          "p99": 126.478458,
+          "max": 126.51274999999998,
+          "mean": 99.67572882933328
+        },
+        "joinAckMs": {
+          "n": 750,
+          "p50": 17.605041999999997,
+          "p95": 44.359958000000006,
+          "p99": 53.47004100000004,
+          "max": 58.588708,
+          "mean": 20.361130104000008
+        },
+        "connectionFailures": 0,
+        "joinFailures": 0,
+        "activeVisitorSeconds": 0.42078070900000014,
+        "activeWorkMs": 904.88725,
+        "correctness": {
+          "missing": 0,
+          "duplicate": 0,
+          "cross": 0,
+          "ordering": 0,
+          "mismatches": 0,
+          "persisted": 4500,
+          "verifiedSixMessageConversations": 750,
+          "verificationMs": 44.613834000000224
+        },
+        "messages": {
+          "sent": 4500,
+          "accepted": 4500,
+          "acks": 4500,
+          "persisted": 4500,
+          "delivered": 4500,
+          "rejected": 0,
+          "rateLimited": 0,
+          "timedOut": 0,
+          "ackLatencyMs": {
+            "n": 4500,
+            "p50": 76.67358300000001,
+            "p95": 100.01570800000013,
+            "p99": 107.62179100000003,
+            "max": 107.93904100000009,
+            "mean": 74.9259777982222
+          },
+          "deliveryLatencyMs": {
+            "n": 4500,
+            "p50": 76.64208299999996,
+            "p95": 99.90149999999994,
+            "p99": 107.55154199999993,
+            "max": 107.94445900000005,
+            "mean": 74.87737234755559
+          },
+          "operatorToVisitorMs": {
+            "n": 750,
+            "p50": 44.30687499999999,
+            "p95": 63.16425000000004,
+            "p99": 64.15379099999996,
+            "max": 64.49049999999988,
+            "mean": 47.01395644800001
+          }
+        },
+        "connections": {
+          "successful": 750,
+          "failed": 0
+        },
+        "elapsedMs": 2090.988584,
+        "unexpectedDisconnects": 0,
+        "evidencePrefix": "visitors-750",
+        "resources": {
+          "backend": {
+            "samples": 1,
+            "maxObservedCpuPercent": 42.7,
+            "maxObservedRssMiB": 99.6875,
+            "cpuTimeFirst": "0:00.20",
+            "cpuTimeLast": "0:00.20"
+          },
+          "driver": {
+            "samples": 1,
+            "maxObservedCpuPercent": 0,
+            "maxObservedRssMiB": 59.234375,
+            "cpuTimeFirst": "0:00.05",
+            "cpuTimeLast": "0:00.05"
+          },
+          "databaseSamples": 0,
+          "maxActiveSessions": null,
+          "maxDbSessions": null,
+          "minMemoryFreePercent": 47,
+          "swapOutPagesDelta": null
+        }
+      },
+      {
+        "kind": "visitors",
+        "level": 1000,
+        "api": "http://127.0.0.1:43519",
+        "origin": "http://127.0.0.1:43520",
+        "postgresHost": "127.0.0.1:55519",
+        "joined": 1000,
+        "connectedAtWorkStart": 1000,
+        "handshakeMs": {
+          "n": 1000,
+          "p50": 129.671875,
+          "p95": 165.95225,
+          "p99": 166.132584,
+          "max": 166.458667,
+          "mean": 128.65875158400007
+        },
+        "joinAckMs": {
+          "n": 1000,
+          "p50": 21.83791700000006,
+          "p95": 57.72633300000007,
+          "p99": 71.06841699999995,
+          "max": 83.91670900000008,
+          "mean": 25.75342263500002
+        },
+        "connectionFailures": 0,
+        "joinFailures": 0,
+        "activeVisitorSeconds": 0.5199251659999997,
+        "activeWorkMs": 1159.167791,
+        "correctness": {
+          "missing": 0,
+          "duplicate": 0,
+          "cross": 0,
+          "ordering": 0,
+          "mismatches": 0,
+          "persisted": 6000,
+          "verifiedSixMessageConversations": 1000,
+          "verificationMs": 57.25970899999993
+        },
+        "messages": {
+          "sent": 6000,
+          "accepted": 6000,
+          "acks": 6000,
+          "persisted": 6000,
+          "delivered": 6000,
+          "rejected": 0,
+          "rateLimited": 0,
+          "timedOut": 0,
+          "ackLatencyMs": {
+            "n": 6000,
+            "p50": 98.38579100000015,
+            "p95": 117.02075000000013,
+            "p99": 120.54504199999997,
+            "max": 121.07641699999999,
+            "mean": 91.9250117478334
+          },
+          "deliveryLatencyMs": {
+            "n": 6000,
+            "p50": 98.38458300000002,
+            "p95": 117.00591700000018,
+            "p99": 120.52604100000008,
+            "max": 121.066959,
+            "mean": 91.86206186850008
+          },
+          "operatorToVisitorMs": {
+            "n": 1000,
+            "p50": 60.55662500000017,
+            "p95": 89.01062499999989,
+            "p99": 90.44145799999978,
+            "max": 90.87954099999979,
+            "mean": 62.52577317000003
+          }
+        },
+        "connections": {
+          "successful": 1000,
+          "failed": 0
+        },
+        "elapsedMs": 3097.4718749999997,
+        "unexpectedDisconnects": 0,
+        "evidencePrefix": "visitors-1000",
+        "resources": {
+          "backend": {
+            "samples": 1,
+            "maxObservedCpuPercent": 35.7,
+            "maxObservedRssMiB": 99.671875,
+            "cpuTimeFirst": "0:00.20",
+            "cpuTimeLast": "0:00.20"
+          },
+          "driver": {
+            "samples": 1,
+            "maxObservedCpuPercent": 14.8,
+            "maxObservedRssMiB": 59.28125,
+            "cpuTimeFirst": "0:00.05",
+            "cpuTimeLast": "0:00.05"
+          },
+          "databaseSamples": 0,
+          "maxActiveSessions": null,
+          "maxDbSessions": null,
+          "minMemoryFreePercent": 47,
+          "swapOutPagesDelta": null
+        }
+      }
+    ],
+    "history": [
+      {
+        "kind": "history",
+        "level": 10000,
+        "api": "http://127.0.0.1:43519",
+        "origin": "http://127.0.0.1:43520",
+        "postgresHost": "127.0.0.1:55519",
+        "seedMs": 164.67587500000002,
+        "sendAckMs": 0.9437079999999867,
+        "sendToOperatorMs": 0.9285830000000033,
+        "pages": [
+          {
+            "label": "warmup",
+            "ms": 2.323750000000018,
+            "bytes": 10857,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "open/latest50",
+            "ms": 1.8109159999999918,
+            "bytes": 10857,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "open/latest50",
+            "ms": 1.756292000000002,
+            "bytes": 10857,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "open/latest50",
+            "ms": 1.5201249999999789,
+            "bytes": 10857,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 50",
+            "ms": 2.1048330000000135,
+            "bytes": 10856,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 50",
+            "ms": 1.5398339999999848,
+            "bytes": 10856,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 50",
+            "ms": 1.3876249999999857,
+            "bytes": 10856,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 5000",
+            "ms": 1.2478749999999934,
+            "bytes": 10856,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 5000",
+            "ms": 1.1278330000000096,
+            "bytes": 10856,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 5000",
+            "ms": 0.7703329999999937,
+            "bytes": 10856,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 9950",
+            "ms": 0.7644170000000088,
+            "bytes": 10638,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 9950",
+            "ms": 0.7611660000000029,
+            "bytes": 10638,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 9950",
+            "ms": 0.7563750000000198,
+            "bytes": 10638,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "mark_read",
+            "ms": 1.709083000000021,
+            "bytes": 100,
+            "ok": true
+          },
+          {
+            "label": "latest50 after send",
+            "ms": 0.7738750000000039,
+            "bytes": 10874,
+            "ok": true,
+            "rows": 50
+          }
+        ],
+        "correctness": {
+          "sampledPages": 13,
+          "orderUniqueIsolationAndReadState": "passed",
+          "totalPersisted": 10001
+        },
+        "connections": {
+          "successful": 2,
+          "failed": 0
+        },
+        "elapsedMs": 218.34183299999998,
+        "unexpectedDisconnects": 0,
+        "evidencePrefix": "history-10000",
+        "resources": {
+          "backend": {
+            "samples": 1,
+            "maxObservedCpuPercent": 45.6,
+            "maxObservedRssMiB": 100.078125,
+            "cpuTimeFirst": "0:00.20",
+            "cpuTimeLast": "0:00.20"
+          },
+          "driver": {
+            "samples": 1,
+            "maxObservedCpuPercent": 0,
+            "maxObservedRssMiB": 59.5625,
+            "cpuTimeFirst": "0:00.06",
+            "cpuTimeLast": "0:00.06"
+          },
+          "databaseSamples": 0,
+          "maxActiveSessions": null,
+          "maxDbSessions": null,
+          "minMemoryFreePercent": 46,
+          "swapOutPagesDelta": null
+        }
+      },
+      {
+        "kind": "history",
+        "level": 50000,
+        "api": "http://127.0.0.1:43519",
+        "origin": "http://127.0.0.1:43520",
+        "postgresHost": "127.0.0.1:55519",
+        "seedMs": 770.390292,
+        "sendAckMs": 2.2185000000000628,
+        "sendToOperatorMs": 2.200708000000077,
+        "pages": [
+          {
+            "label": "warmup",
+            "ms": 1.305166999999983,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "open/latest50",
+            "ms": 1.0795409999999492,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "open/latest50",
+            "ms": 0.8888749999999845,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "open/latest50",
+            "ms": 0.7577909999999974,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 50",
+            "ms": 1.4321670000000495,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 50",
+            "ms": 0.9188749999999573,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 50",
+            "ms": 0.7863750000000209,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 25000",
+            "ms": 0.8926249999999527,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 25000",
+            "ms": 0.7795839999999998,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 25000",
+            "ms": 0.8036250000000109,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 49950",
+            "ms": 0.7218749999999545,
+            "bytes": 10638,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 49950",
+            "ms": 0.6651669999999967,
+            "bytes": 10638,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 49950",
+            "ms": 0.6674580000000105,
+            "bytes": 10638,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "mark_read",
+            "ms": 1.573709000000008,
+            "bytes": 100,
+            "ok": true
+          },
+          {
+            "label": "latest50 after send",
+            "ms": 0.7490420000000313,
+            "bytes": 10972,
+            "ok": true,
+            "rows": 50
+          }
+        ],
+        "correctness": {
+          "sampledPages": 13,
+          "orderUniqueIsolationAndReadState": "passed",
+          "totalPersisted": 50001
+        },
+        "connections": {
+          "successful": 2,
+          "failed": 0
+        },
+        "elapsedMs": 825.6828330000001,
+        "unexpectedDisconnects": 0,
+        "evidencePrefix": "history-50000",
+        "resources": {
+          "backend": {
+            "samples": 1,
+            "maxObservedCpuPercent": 46,
+            "maxObservedRssMiB": 100.125,
+            "cpuTimeFirst": "0:00.20",
+            "cpuTimeLast": "0:00.20"
+          },
+          "driver": {
+            "samples": 1,
+            "maxObservedCpuPercent": 0,
+            "maxObservedRssMiB": 59.328125,
+            "cpuTimeFirst": "0:00.05",
+            "cpuTimeLast": "0:00.05"
+          },
+          "databaseSamples": 0,
+          "maxActiveSessions": null,
+          "maxDbSessions": null,
+          "minMemoryFreePercent": 46,
+          "swapOutPagesDelta": null
+        }
+      },
+      {
+        "kind": "history",
+        "level": 100000,
+        "api": "http://127.0.0.1:43519",
+        "origin": "http://127.0.0.1:43520",
+        "postgresHost": "127.0.0.1:55519",
+        "seedMs": 1574.2492080000002,
+        "sendAckMs": 1.0396249999998872,
+        "sendToOperatorMs": 1.0257080000001224,
+        "pages": [
+          {
+            "label": "warmup",
+            "ms": 1.218417000000045,
+            "bytes": 10958,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "open/latest50",
+            "ms": 1.119957999999997,
+            "bytes": 10958,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "open/latest50",
+            "ms": 0.8197079999999914,
+            "bytes": 10958,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "open/latest50",
+            "ms": 0.9656659999998283,
+            "bytes": 10958,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 50",
+            "ms": 1.8642500000000837,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 50",
+            "ms": 0.9518329999998514,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 50",
+            "ms": 0.8031670000000304,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 50000",
+            "ms": 1.0591660000000047,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 50000",
+            "ms": 0.8553750000000946,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 50000",
+            "ms": 0.7527079999999842,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 99950",
+            "ms": 0.8353750000001128,
+            "bytes": 10638,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 99950",
+            "ms": 0.7249589999998989,
+            "bytes": 10638,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 99950",
+            "ms": 0.6928340000001754,
+            "bytes": 10638,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "mark_read",
+            "ms": 2.798082999999906,
+            "bytes": 101,
+            "ok": true
+          },
+          {
+            "label": "latest50 after send",
+            "ms": 0.780083999999988,
+            "bytes": 10974,
+            "ok": true,
+            "rows": 50
+          }
+        ],
+        "correctness": {
+          "sampledPages": 13,
+          "orderUniqueIsolationAndReadState": "passed",
+          "totalPersisted": 100001
+        },
+        "connections": {
+          "successful": 2,
+          "failed": 0
+        },
+        "elapsedMs": 1640.663167,
+        "unexpectedDisconnects": 0,
+        "evidencePrefix": "history-100000",
+        "resources": {
+          "backend": {
+            "samples": 1,
+            "maxObservedCpuPercent": 40.9,
+            "maxObservedRssMiB": 99.78125,
+            "cpuTimeFirst": "0:00.20",
+            "cpuTimeLast": "0:00.20"
+          },
+          "driver": {
+            "samples": 1,
+            "maxObservedCpuPercent": 8.6,
+            "maxObservedRssMiB": 59.171875,
+            "cpuTimeFirst": "0:00.05",
+            "cpuTimeLast": "0:00.05"
+          },
+          "databaseSamples": 0,
+          "maxActiveSessions": null,
+          "maxDbSessions": null,
+          "minMemoryFreePercent": 46,
+          "swapOutPagesDelta": null
+        }
+      }
+    ]
+  },
+  "resourceFollowup": {
+    "throughput": [
+      {
+        "kind": "throughput",
+        "level": 10000,
+        "api": "http://127.0.0.1:43519",
+        "origin": "http://127.0.0.1:43520",
+        "postgresHost": "127.0.0.1:55519",
+        "requestedSockets": 400,
+        "joined": 400,
+        "sendWindowMs": 4000.7317090000006,
+        "targetWindowSeconds": 4,
+        "offeredRate": 10000,
+        "plannedMessages": 40000,
+        "achievedSendRate": 9998.171062062585,
+        "messagesEmittedInTargetWindow": 39994,
+        "drainMs": 468.8272909999996,
+        "goodputPerSecond": 8949.428791520595,
+        "deliveredDuringOffer": 32903,
+        "schedulingLagMs": {
+          "n": 40000,
+          "p50": 0.5793749999993452,
+          "p95": 1.3405840000000353,
+          "p99": 3.5525840000000244,
+          "max": 9.411583999999948,
+          "mean": 0.6718574805500684
+        },
+        "correctness": {
+          "missing": 0,
+          "duplicate": 0,
+          "cross": 0,
+          "ordering": 0,
+          "mismatches": 0,
+          "persisted": 40001,
+          "verifiedSixMessageConversations": null,
+          "verificationMs": 179.40587500000038
+        },
+        "messages": {
+          "sent": 40000,
+          "accepted": 40000,
+          "acks": 40000,
+          "persisted": 40000,
+          "delivered": 40000,
+          "rejected": 0,
+          "rateLimited": 0,
+          "timedOut": 0,
+          "ackLatencyMs": {
+            "n": 40000,
+            "p50": 467.1755830000002,
+            "p95": 690.41725,
+            "p99": 715.9392500000004,
+            "max": 723.9058749999999,
+            "mean": 401.9645973833982
+          },
+          "deliveryLatencyMs": {
+            "n": 40000,
+            "p50": 467.161791,
+            "p95": 690.4098749999998,
+            "p99": 715.9328329999998,
+            "max": 723.8308749999997,
+            "mean": 401.9274904382002
+          },
+          "operatorToVisitorMs": null
+        },
+        "connections": {
+          "successful": 400,
+          "failed": 0
+        },
+        "elapsedMs": 5426.788208,
+        "unexpectedDisconnects": 0,
+        "evidencePrefix": "resources-followup/throughput-10000",
+        "resources": {
+          "backend": {
+            "samples": 12,
+            "maxObservedCpuPercent": 483.5,
+            "maxObservedRssMiB": 505.75,
+            "cpuTimeFirst": "0:00.22",
+            "cpuTimeLast": "0:21.21"
+          },
+          "driver": {
+            "samples": 12,
+            "maxObservedCpuPercent": 48.4,
+            "maxObservedRssMiB": 387.015625,
+            "cpuTimeFirst": "0:00.05",
+            "cpuTimeLast": "0:02.49"
+          },
+          "databaseSamples": 11,
+          "maxActiveSessions": 1,
+          "maxDbSessions": 31,
+          "minMemoryFreePercent": 44,
+          "swapOutPagesDelta": 0
+        },
+        "oneSecondBins": [
+          {
+            "second": 1,
+            "emitted": 9996,
+            "delivered": 8611
+          },
+          {
+            "second": 2,
+            "emitted": 10000,
+            "delivered": 7125
+          },
+          {
+            "second": 3,
+            "emitted": 9995,
+            "delivered": 9167
+          },
+          {
+            "second": 4,
+            "emitted": 10003,
+            "delivered": 8000
+          }
+        ]
+      }
+    ],
+    "visitors": [
+      {
+        "kind": "visitors",
+        "level": 1000,
+        "api": "http://127.0.0.1:43519",
+        "origin": "http://127.0.0.1:43520",
+        "postgresHost": "127.0.0.1:55519",
+        "joined": 1000,
+        "connectedAtWorkStart": 1000,
+        "handshakeMs": {
+          "n": 1000,
+          "p50": 140.341291,
+          "p95": 191.985667,
+          "p99": 192.54420800000003,
+          "max": 192.723334,
+          "mean": 148.31892171199996
+        },
+        "joinAckMs": {
+          "n": 1000,
+          "p50": 22.989209000000017,
+          "p95": 58.80987499999992,
+          "p99": 70.24812500000007,
+          "max": 77.67258300000003,
+          "mean": 26.976508466000027
+        },
+        "connectionFailures": 0,
+        "joinFailures": 0,
+        "activeVisitorSeconds": 0.5316629579999999,
+        "activeWorkMs": 1191.9689170000001,
+        "correctness": {
+          "missing": 0,
+          "duplicate": 0,
+          "cross": 0,
+          "ordering": 0,
+          "mismatches": 0,
+          "persisted": 6000,
+          "verifiedSixMessageConversations": 1000,
+          "verificationMs": 50.19291699999985
+        },
+        "messages": {
+          "sent": 6000,
+          "accepted": 6000,
+          "acks": 6000,
+          "persisted": 6000,
+          "delivered": 6000,
+          "rejected": 0,
+          "rateLimited": 0,
+          "timedOut": 0,
+          "ackLatencyMs": {
+            "n": 6000,
+            "p50": 101.26833299999998,
+            "p95": 119.86225000000013,
+            "p99": 123.16541699999993,
+            "max": 123.67425000000003,
+            "mean": 96.41924022233331
+          },
+          "deliveryLatencyMs": {
+            "n": 6000,
+            "p50": 101.222667,
+            "p95": 119.7942079999998,
+            "p99": 123.11133299999983,
+            "max": 123.67270800000006,
+            "mean": 96.3535588723335
+          },
+          "operatorToVisitorMs": {
+            "n": 1000,
+            "p50": 71.93954200000007,
+            "p95": 104.48450000000003,
+            "p99": 106.17158400000017,
+            "max": 106.63549999999987,
+            "mean": 75.70055428399998
+          }
+        },
+        "connections": {
+          "successful": 1000,
+          "failed": 0
+        },
+        "elapsedMs": 3228.478375,
+        "unexpectedDisconnects": 0,
+        "evidencePrefix": "resources-followup/visitors-1000",
+        "resources": {
+          "backend": {
+            "samples": 8,
+            "maxObservedCpuPercent": 485.1,
+            "maxObservedRssMiB": 502.296875,
+            "cpuTimeFirst": "0:00.22",
+            "cpuTimeLast": "0:09.45"
+          },
+          "driver": {
+            "samples": 8,
+            "maxObservedCpuPercent": 44.3,
+            "maxObservedRssMiB": 235.640625,
+            "cpuTimeFirst": "0:00.05",
+            "cpuTimeLast": "0:00.90"
+          },
+          "databaseSamples": 7,
+          "maxActiveSessions": 0,
+          "maxDbSessions": 31,
+          "minMemoryFreePercent": 44,
+          "swapOutPagesDelta": 0
+        }
+      }
+    ],
+    "history": [
+      {
+        "kind": "history",
+        "level": 100000,
+        "api": "http://127.0.0.1:43519",
+        "origin": "http://127.0.0.1:43520",
+        "postgresHost": "127.0.0.1:55519",
+        "seedMs": 1304.708416,
+        "sendAckMs": 1.0796669999999722,
+        "sendToOperatorMs": 1.068625000000111,
+        "pages": [
+          {
+            "label": "warmup",
+            "ms": 1.1860000000001492,
+            "bytes": 10958,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "open/latest50",
+            "ms": 1.1634999999998854,
+            "bytes": 10958,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "open/latest50",
+            "ms": 0.9728339999999207,
+            "bytes": 10958,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "open/latest50",
+            "ms": 0.9487920000001395,
+            "bytes": 10958,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 50",
+            "ms": 1.7201659999998355,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 50",
+            "ms": 0.956916000000092,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 50",
+            "ms": 0.8137080000001333,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 50000",
+            "ms": 1.0543749999999363,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 50000",
+            "ms": 0.8592499999999745,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 50000",
+            "ms": 0.7560419999999795,
+            "bytes": 10957,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 99950",
+            "ms": 0.8181249999997817,
+            "bytes": 10638,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 99950",
+            "ms": 0.6982500000001437,
+            "bytes": 10638,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "older depth 99950",
+            "ms": 1.8250829999999496,
+            "bytes": 10638,
+            "ok": true,
+            "rows": 50
+          },
+          {
+            "label": "mark_read",
+            "ms": 1.689875000000029,
+            "bytes": 101,
+            "ok": true
+          },
+          {
+            "label": "latest50 after send",
+            "ms": 0.7765419999998358,
+            "bytes": 10974,
+            "ok": true,
+            "rows": 50
+          }
+        ],
+        "correctness": {
+          "sampledPages": 13,
+          "orderUniqueIsolationAndReadState": "passed",
+          "totalPersisted": 100001
+        },
+        "connections": {
+          "successful": 2,
+          "failed": 0
+        },
+        "elapsedMs": 1377.349417,
+        "unexpectedDisconnects": 0,
+        "evidencePrefix": "resources-followup/history-100000",
+        "resources": {
+          "backend": {
+            "samples": 4,
+            "maxObservedCpuPercent": 49.4,
+            "maxObservedRssMiB": 104.671875,
+            "cpuTimeFirst": "0:00.20",
+            "cpuTimeLast": "0:00.23"
+          },
+          "driver": {
+            "samples": 4,
+            "maxObservedCpuPercent": 57.7,
+            "maxObservedRssMiB": 148.109375,
+            "cpuTimeFirst": "0:00.05",
+            "cpuTimeLast": "0:00.86"
+          },
+          "databaseSamples": 3,
+          "maxActiveSessions": 1,
+          "maxDbSessions": 3,
+          "minMemoryFreePercent": 44,
+          "swapOutPagesDelta": 0
+        }
+      }
+    ]
+  }
+}

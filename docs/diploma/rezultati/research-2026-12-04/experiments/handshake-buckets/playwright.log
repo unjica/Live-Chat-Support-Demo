@@ -1,0 +1,21 @@
+
+> live-chat-support-demo-monorepo@2.0.0 test:e2e
+> playwright test
+
+[WebServer] (node:56983) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer]  ⚠ "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+
+Running 7 tests using 1 worker
+
+(node:56984) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/chat.spec.ts:22:5 › H3: ordered two-way display and reconnect without page reload (2.7s)
+  ✓  2 e2e/chat.spec.ts:123:5 › expired visitor token recovers with a new conversation (215ms)
+  ✓  3 e2e/chat.spec.ts:136:5 › admin sort, mark-read persists, leave notice, visitor localStorage return (1.1s)
+  ✓  4 e2e/chat.spec.ts:220:5 › both interfaces page older history while live messages keep arriving (2.5s)
+  ✓  5 e2e/chat.spec.ts:311:5 › large reconnect gap pauses at the socket limit and resumes its remaining pages (1.0m)
+  ✓  6 e2e/chat.spec.ts:353:5 › operator receives a targeted update for a visitor joining after login (424ms)
+  ✓  7 e2e/chat.spec.ts:383:5 › read receipts coalesce delayed ACKs, retry rate limits and recover after disconnect (2.6s)
+
+  7 passed (1.2m)

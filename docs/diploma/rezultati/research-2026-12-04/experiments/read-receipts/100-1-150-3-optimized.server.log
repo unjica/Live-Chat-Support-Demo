@@ -1,0 +1,140 @@
+{"level":"log","pid":1,"timestamp":1796312447826,"message":"Starting Nest application...","context":"NestFactory"}
+{"level":"log","pid":1,"timestamp":1796312447831,"message":"ConfigHostModule dependencies initialized","context":"InstanceLoader"}
+{"level":"log","pid":1,"timestamp":1796312447831,"message":"ConfigModule dependencies initialized","context":"InstanceLoader"}
+{"level":"log","pid":1,"timestamp":1796312447831,"message":"AppModule dependencies initialized","context":"InstanceLoader"}
+{"level":"log","pid":1,"timestamp":1796312447834,"message":"ChatGateway subscribed to the \"user_join\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796312447834,"message":"ChatGateway subscribed to the \"select_conversation\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796312447834,"message":"ChatGateway subscribed to the \"mark_read\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796312447834,"message":"ChatGateway subscribed to the \"send_message\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796312447834,"message":"ChatGateway subscribed to the \"typing_start\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796312447835,"message":"ChatGateway subscribed to the \"typing_stop\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796312447835,"message":"HealthController {/}:","context":"RoutesResolver"}
+{"level":"log","pid":1,"timestamp":1796312447836,"message":"Mapped {/, GET} route","context":"RouterExplorer"}
+{"level":"log","pid":1,"timestamp":1796312447868,"message":"Nest application successfully started","context":"NestApplication"}
+{"probe":"loop","epochMs":1796312447951,"p95Ms":15.958015,"maxMs":15.958015,"samples":8}
+{"probe":"loop","epochMs":1796312448204,"p95Ms":16.564223,"maxMs":16.629759,"samples":18}
+{"probe":"loop","epochMs":1796312448456,"p95Ms":15.237119,"maxMs":15.794175,"samples":19}
+{"probe":"broadcast","epochMs":1796312448552,"event":"conversation_updated"}
+{"probe":"broadcast","epochMs":1796312448554,"event":"visitor_presence"}
+{"probe":"broadcast","epochMs":1796312448559,"event":"conversation_updated"}
+{"probe":"broadcast","epochMs":1796312448559,"event":"visitor_presence"}
+{"probe":"loop","epochMs":1796312448706,"p95Ms":15.949823,"maxMs":16.252927,"samples":19}
+{"probe":"loop","epochMs":1796312448959,"p95Ms":15.056895,"maxMs":16.564223,"samples":20}
+{"probe":"broadcast","epochMs":1796312449094,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449100,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449109,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449119,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449128,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449129,"event":"conversation_read"}
+{"probe":"broadcast","epochMs":1796312449139,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449147,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449157,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449168,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449179,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449188,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449197,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449208,"event":"receive_message"}
+{"probe":"loop","epochMs":1796312449209,"p95Ms":13.205503,"maxMs":14.163967,"samples":22}
+{"probe":"broadcast","epochMs":1796312449218,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449229,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449237,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449249,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449258,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449267,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449278,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449287,"event":"conversation_read"}
+{"probe":"broadcast","epochMs":1796312449287,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449300,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449308,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449317,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449328,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449340,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449347,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449358,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449367,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449379,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449387,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449399,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449409,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449418,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449429,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449438,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449446,"event":"conversation_read"}
+{"probe":"broadcast","epochMs":1796312449448,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449458,"event":"receive_message"}
+{"probe":"loop","epochMs":1796312449458,"p95Ms":12.337151,"maxMs":12.943359,"samples":22}
+{"probe":"broadcast","epochMs":1796312449470,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449477,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449489,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449498,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449509,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449517,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449527,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449538,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449548,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449558,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449569,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449580,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449590,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449597,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449603,"event":"conversation_read"}
+{"probe":"broadcast","epochMs":1796312449607,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449618,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449629,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449638,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449650,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449658,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449667,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449681,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449687,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449699,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449708,"event":"receive_message"}
+{"probe":"loop","epochMs":1796312449709,"p95Ms":12.001279,"maxMs":12.099583,"samples":22}
+{"probe":"broadcast","epochMs":1796312449718,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449727,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449737,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449750,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449757,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449759,"event":"conversation_read"}
+{"probe":"broadcast","epochMs":1796312449769,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449779,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449787,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449798,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449810,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449817,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449829,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449840,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449849,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449858,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449868,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449879,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449887,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449898,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449909,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449916,"event":"conversation_read"}
+{"probe":"broadcast","epochMs":1796312449917,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449927,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449938,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449947,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449958,"event":"receive_message"}
+{"probe":"loop","epochMs":1796312449958,"p95Ms":12.599295,"maxMs":12.681215,"samples":22}
+{"probe":"broadcast","epochMs":1796312449968,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449979,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449987,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312449997,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312450008,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312450017,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312450028,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312450038,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312450048,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312450059,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312450068,"event":"receive_message"}
+{"probe":"broadcast","epochMs":1796312450075,"event":"conversation_read"}
+{"probe":"broadcast","epochMs":1796312450077,"event":"receive_message"}
+{"probe":"loop","epochMs":1796312450214,"p95Ms":15.704063,"maxMs":15.835135,"samples":20}
+{"probe":"broadcast","epochMs":1796312450238,"event":"conversation_read"}
+{"probe":"loop","epochMs":1796312450465,"p95Ms":15.179775,"maxMs":15.695871,"samples":20}
+{"probe":"broadcast","epochMs":1796312450477,"event":"user_stopped_typing"}
+{"probe":"broadcast","epochMs":1796312450477,"event":"visitor_presence"}
+{"probe":"broadcast","epochMs":1796312450478,"event":"user_stopped_typing"}
+{"probe":"broadcast","epochMs":1796312450479,"event":"visitor_presence"}

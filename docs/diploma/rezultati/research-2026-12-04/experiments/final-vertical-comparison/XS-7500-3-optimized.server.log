@@ -1,0 +1,62 @@
+{"level":"log","pid":1,"timestamp":1796328605137,"message":"Starting Nest application...","context":"NestFactory"}
+{"level":"log","pid":1,"timestamp":1796328605142,"message":"ConfigHostModule dependencies initialized","context":"InstanceLoader"}
+{"level":"log","pid":1,"timestamp":1796328605142,"message":"ConfigModule dependencies initialized","context":"InstanceLoader"}
+{"level":"log","pid":1,"timestamp":1796328605142,"message":"AppModule dependencies initialized","context":"InstanceLoader"}
+{"level":"log","pid":1,"timestamp":1796328605145,"message":"ChatGateway subscribed to the \"user_join\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328605145,"message":"ChatGateway subscribed to the \"select_conversation\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328605145,"message":"ChatGateway subscribed to the \"mark_read\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328605145,"message":"ChatGateway subscribed to the \"send_message\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328605145,"message":"ChatGateway subscribed to the \"typing_start\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328605145,"message":"ChatGateway subscribed to the \"typing_stop\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328605146,"message":"HealthController {/}:","context":"RoutesResolver"}
+{"level":"log","pid":1,"timestamp":1796328605147,"message":"Mapped {/, GET} route","context":"RouterExplorer"}
+{"level":"log","pid":1,"timestamp":1796328605179,"message":"Nest application successfully started","context":"NestApplication"}
+{"probe":"loop","epochMs":1796328605217,"p95Ms":12.607487,"maxMs":12.607487,"samples":6}
+{"probe":"loop","epochMs":1796328605467,"p95Ms":15.687679,"maxMs":31.195135,"samples":19}
+{"probe":"loop","epochMs":1796328605718,"p95Ms":13.844479,"maxMs":15.712255,"samples":18}
+{"probe":"loop","epochMs":1796328606012,"p95Ms":15.040511,"maxMs":84.148223,"samples":19}
+{"probe":"loop","epochMs":1796328606310,"p95Ms":0.000511,"maxMs":0,"samples":0}
+{"probe":"loop","epochMs":1796328606652,"p95Ms":227.016703,"maxMs":227.016703,"samples":1}
+{"probe":"loop","epochMs":1796328606907,"p95Ms":170.524671,"maxMs":170.524671,"samples":1}
+{"probe":"loop","epochMs":1796328607222,"p95Ms":103.481343,"maxMs":103.481343,"samples":2}
+{"probe":"loop","epochMs":1796328607522,"p95Ms":185.991167,"maxMs":185.991167,"samples":1}
+{"probe":"loop","epochMs":1796328607812,"p95Ms":90.243071,"maxMs":90.243071,"samples":3}
+{"probe":"loop","epochMs":1796328608205,"p95Ms":286.261247,"maxMs":286.261247,"samples":2}
+{"probe":"loop","epochMs":1796328608537,"p95Ms":87.949311,"maxMs":87.949311,"samples":4}
+{"probe":"loop","epochMs":1796328608842,"p95Ms":222.822399,"maxMs":222.822399,"samples":2}
+{"probe":"loop","epochMs":1796328609130,"p95Ms":101.777407,"maxMs":101.777407,"samples":3}
+{"probe":"loop","epochMs":1796328609418,"p95Ms":80.084991,"maxMs":80.084991,"samples":4}
+{"probe":"loop","epochMs":1796328609724,"p95Ms":0.000511,"maxMs":0,"samples":0}
+{"probe":"loop","epochMs":1796328610007,"p95Ms":97.189887,"maxMs":97.189887,"samples":3}
+{"probe":"loop","epochMs":1796328610258,"p95Ms":71.172095,"maxMs":71.172095,"samples":7}
+{"probe":"loop","epochMs":1796328610509,"p95Ms":61.308927,"maxMs":61.308927,"samples":7}
+{"probe":"loop","epochMs":1796328610814,"p95Ms":24.264703,"maxMs":25.903103,"samples":18}
+{"probe":"loop","epochMs":1796328611126,"p95Ms":111.083519,"maxMs":111.083519,"samples":7}
+{"probe":"loop","epochMs":1796328611376,"p95Ms":11.624447,"maxMs":11.624447,"samples":4}
+{"probe":"loop","epochMs":1796328611633,"p95Ms":85.327871,"maxMs":85.327871,"samples":10}
+{"probe":"loop","epochMs":1796328611923,"p95Ms":87.621631,"maxMs":87.621631,"samples":6}
+{"probe":"loop","epochMs":1796328612213,"p95Ms":93.978623,"maxMs":93.978623,"samples":6}
+{"probe":"loop","epochMs":1796328612516,"p95Ms":41.287679,"maxMs":68.026367,"samples":14}
+{"probe":"loop","epochMs":1796328612767,"p95Ms":15.589375,"maxMs":47.218687,"samples":16}
+{"probe":"loop","epochMs":1796328613028,"p95Ms":25.722879,"maxMs":43.745279,"samples":17}
+{"probe":"loop","epochMs":1796328613334,"p95Ms":217.972735,"maxMs":217.972735,"samples":1}
+{"probe":"loop","epochMs":1796328613651,"p95Ms":92.667903,"maxMs":92.667903,"samples":8}
+{"probe":"loop","epochMs":1796328613905,"p95Ms":33.030143,"maxMs":56.393727,"samples":13}
+{"probe":"loop","epochMs":1796328614215,"p95Ms":94.961663,"maxMs":94.961663,"samples":7}
+{"probe":"loop","epochMs":1796328614518,"p95Ms":79.495167,"maxMs":79.495167,"samples":9}
+{"probe":"loop","epochMs":1796328614924,"p95Ms":202.768383,"maxMs":202.768383,"samples":6}
+{"probe":"loop","epochMs":1796328615239,"p95Ms":89.260031,"maxMs":89.653247,"samples":12}
+{"probe":"loop","epochMs":1796328615488,"p95Ms":42.467327,"maxMs":66.355199,"samples":13}
+{"probe":"loop","epochMs":1796328615815,"p95Ms":82.116607,"maxMs":82.116607,"samples":9}
+{"probe":"loop","epochMs":1796328616122,"p95Ms":166.723583,"maxMs":166.723583,"samples":8}
+{"probe":"loop","epochMs":1796328616373,"p95Ms":87.490559,"maxMs":87.490559,"samples":5}
+{"probe":"loop","epochMs":1796328616645,"p95Ms":35.586047,"maxMs":97.779711,"samples":11}
+{"probe":"loop","epochMs":1796328616896,"p95Ms":71.499775,"maxMs":71.499775,"samples":9}
+{"probe":"loop","epochMs":1796328617216,"p95Ms":26.673151,"maxMs":85.983231,"samples":12}
+{"probe":"loop","epochMs":1796328617466,"p95Ms":27.443199,"maxMs":70.647807,"samples":15}
+{"probe":"loop","epochMs":1796328617719,"p95Ms":81.985535,"maxMs":81.985535,"samples":10}
+{"probe":"loop","epochMs":1796328617970,"p95Ms":30.818303,"maxMs":65.667071,"samples":14}
+{"probe":"loop","epochMs":1796328618231,"p95Ms":33.406975,"maxMs":64.716799,"samples":13}
+{"probe":"loop","epochMs":1796328618518,"p95Ms":82.378751,"maxMs":82.378751,"samples":8}
+{"probe":"loop","epochMs":1796328618769,"p95Ms":15.540223,"maxMs":19.644415,"samples":20}
+{"probe":"loop","epochMs":1796328619022,"p95Ms":15.761407,"maxMs":15.982591,"samples":19}

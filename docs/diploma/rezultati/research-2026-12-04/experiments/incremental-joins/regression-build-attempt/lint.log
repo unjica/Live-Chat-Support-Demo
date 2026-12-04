@@ -1,0 +1,18 @@
+
+> live-chat-support-demo-monorepo@2.0.0 lint
+> npm run lint --workspaces
+
+
+> live-chat-support-demo-frontend@2.0.0 lint
+> eslint .
+
+
+/path/to/research-user/Documents/Live-Chat-Support-Demo-send-authorization/frontend/src/lib/socket.ts
+  3:24  warning  'ConversationMeta' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)
+
+
+> live-chat-support-demo-backend@2.0.0 lint
+> eslint src test
+

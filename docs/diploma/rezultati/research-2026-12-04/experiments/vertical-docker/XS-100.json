@@ -1,0 +1,72 @@
+{
+  "kind": "throughput",
+  "level": 100,
+  "api": "http://127.0.0.1:43519",
+  "origin": "http://127.0.0.1:43520",
+  "postgresHost": "127.0.0.1:55519",
+  "requestedSockets": 10,
+  "joined": 10,
+  "offerStartEpochMs": 1796281513760.5044,
+  "sendWindowMs": 3990.625708,
+  "targetWindowSeconds": 4,
+  "offeredRate": 100,
+  "plannedMessages": 400,
+  "achievedSendRate": 100.23490782363295,
+  "messagesEmittedInTargetWindow": 400,
+  "lastDeliveryEpochMs": 1796281517755.9727,
+  "offerEndEpochMs": 1796281517751.1313,
+  "drainMs": 4.8414169999996375,
+  "goodputPerSecond": 100.11345043916486,
+  "deliveredDuringOffer": 400,
+  "schedulingLagMs": {
+    "n": 400,
+    "p50": 0.6289160000000038,
+    "p95": 1.1550830000000474,
+    "p99": 1.3592080000000806,
+    "max": 1.6722909999998592,
+    "mean": 0.6163617474999559
+  },
+  "correctness": {
+    "missing": 0,
+    "duplicate": 0,
+    "cross": 0,
+    "ordering": 0,
+    "mismatches": 0,
+    "persisted": 401,
+    "verifiedSixMessageConversations": null,
+    "verificationMs": 47.26645800000006
+  },
+  "messages": {
+    "sent": 400,
+    "accepted": 400,
+    "acks": 400,
+    "persisted": 400,
+    "delivered": 400,
+    "rejected": 0,
+    "rateLimited": 0,
+    "timedOut": 0,
+    "ackLatencyMs": {
+      "n": 400,
+      "p50": 2.848750000000109,
+      "p95": 4.789417000000412,
+      "p99": 5.555292000000009,
+      "max": 11.01600000000002,
+      "mean": 3.0147619850000016
+    },
+    "deliveryLatencyMs": {
+      "n": 400,
+      "p50": 2.8323749999999563,
+      "p95": 4.752707999999984,
+      "p99": 5.478250000000116,
+      "max": 11.107458000000008,
+      "mean": 2.999248447500007
+    },
+    "operatorToVisitorMs": null
+  },
+  "connections": {
+    "successful": 10,
+    "failed": 0
+  },
+  "elapsedMs": 4394.969959,
+  "unexpectedDisconnects": 0
+}

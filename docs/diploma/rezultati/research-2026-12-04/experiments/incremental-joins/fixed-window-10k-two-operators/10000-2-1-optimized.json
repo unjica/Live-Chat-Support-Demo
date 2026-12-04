@@ -1,0 +1,1858 @@
+{
+  "seed": 10000,
+  "operators": 2,
+  "phases": {
+    "operators": {
+      "startEpochMs": 1796311010853,
+      "endEpochMs": 1796311011379,
+      "statements": [
+        {
+          "query": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"createdAt\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"conversationId\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" IN ($1 /*, ... */) ORDER BY \"public\".\"Message\".\"sequence\" DESC OFFSET $2",
+          "calls": 2,
+          "rows": 20000
+        },
+        {
+          "query": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE $2=$3 OFFSET $1",
+          "calls": 2,
+          "rows": 20000
+        }
+      ]
+    },
+    "join": {
+      "startEpochMs": 1796311011593,
+      "endEpochMs": 1796311011989,
+      "statements": [
+        {
+          "query": "INSERT INTO \"public\".\"Conversation\" (\"id\",\"visitorId\",\"tokenHash\",\"status\",\"createdAt\") VALUES ($1,$2,$3,$4,$5) RETURNING \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\"",
+          "calls": 100,
+          "rows": 100
+        },
+        {
+          "query": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" = $1 ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3",
+          "calls": 100,
+          "rows": 0
+        }
+      ]
+    },
+    "disconnect": {
+      "startEpochMs": 1796311012191,
+      "endEpochMs": 1796311012446,
+      "statements": []
+    },
+    "reconnect": {
+      "startEpochMs": 1796311012616,
+      "endEpochMs": 1796311012942,
+      "statements": [
+        {
+          "query": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"tokenHash\" = $1 AND $4=$5) LIMIT $2 OFFSET $3",
+          "calls": 100,
+          "rows": 100
+        },
+        {
+          "query": "SELECT \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\" FROM \"public\".\"Message\" WHERE \"public\".\"Message\".\"conversationId\" = $1 ORDER BY \"public\".\"Message\".\"sequence\" DESC LIMIT $2 OFFSET $3",
+          "calls": 100,
+          "rows": 0
+        }
+      ]
+    }
+  },
+  "wire": {
+    "operators": {
+      "admin_ack": {
+        "bytes": 8878056,
+        "packets": 2
+      }
+    },
+    "join": {
+      "admin_event": {
+        "bytes": 73000,
+        "packets": 400
+      },
+      "visitor_ack": {
+        "bytes": 32200,
+        "packets": 100
+      }
+    },
+    "disconnect": {
+      "admin_event": {
+        "bytes": 43600,
+        "packets": 400
+      }
+    },
+    "reconnect": {
+      "admin_event": {
+        "bytes": 18400,
+        "packets": 200
+      },
+      "visitor_ack": {
+        "bytes": 32200,
+        "packets": 100
+      }
+    },
+    "multi_tab": {
+      "visitor_ack": {
+        "bytes": 322,
+        "packets": 1
+      },
+      "visitor_event": {
+        "bytes": 125,
+        "packets": 1
+      },
+      "admin_event": {
+        "bytes": 686,
+        "packets": 6
+      }
+    }
+  },
+  "clients": [
+    {
+      "role": "admin",
+      "phase": "operators",
+      "index": 1,
+      "handshakeMs": 7.955207999999999,
+      "joinMs": 252.970291,
+      "totalMs": 260.929417
+    },
+    {
+      "role": "admin",
+      "phase": "operators",
+      "index": 2,
+      "handshakeMs": 9.017957999999993,
+      "joinMs": 259.196417,
+      "totalMs": 268.21579099999997
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 3,
+      "handshakeMs": 15.767624999999953,
+      "joinMs": 31.130791000000045,
+      "totalMs": 46.90312499999993
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 4,
+      "handshakeMs": 15.478207999999995,
+      "joinMs": 15.532083000000057,
+      "totalMs": 31.011082999999985
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 5,
+      "handshakeMs": 15.590958,
+      "joinMs": 31.34287500000005,
+      "totalMs": 46.93475000000001
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 6,
+      "handshakeMs": 19.481249999999932,
+      "joinMs": 33.55183299999999,
+      "totalMs": 53.034042
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 7,
+      "handshakeMs": 15.865042000000017,
+      "joinMs": 31.145834000000036,
+      "totalMs": 47.01162499999998
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 8,
+      "handshakeMs": 15.853917000000024,
+      "joinMs": 31.233790999999997,
+      "totalMs": 47.08854199999996
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 9,
+      "handshakeMs": 15.915583000000083,
+      "joinMs": 31.252749999999992,
+      "totalMs": 47.1701250000001
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 10,
+      "handshakeMs": 14.544083999999998,
+      "joinMs": 31.222415999999953,
+      "totalMs": 45.76700000000005
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 11,
+      "handshakeMs": 18.24599999999998,
+      "joinMs": 33.37037499999997,
+      "totalMs": 51.616874999999936
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 12,
+      "handshakeMs": 18.692332999999962,
+      "joinMs": 32.777250000000095,
+      "totalMs": 51.47033299999998
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 13,
+      "handshakeMs": 20.26145900000006,
+      "joinMs": 21.563499999999976,
+      "totalMs": 41.82604200000003
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 14,
+      "handshakeMs": 20.866957999999954,
+      "joinMs": 32.48774999999989,
+      "totalMs": 53.35537499999998
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 15,
+      "handshakeMs": 21.52329199999997,
+      "joinMs": 30.228750000000105,
+      "totalMs": 51.752624999999966
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 16,
+      "handshakeMs": 22.248291999999992,
+      "joinMs": 29.620374999999967,
+      "totalMs": 51.86916700000006
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 17,
+      "handshakeMs": 22.969291999999996,
+      "joinMs": 28.92954199999997,
+      "totalMs": 51.89929200000006
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 18,
+      "handshakeMs": 23.61370899999997,
+      "joinMs": 29.66970900000001,
+      "totalMs": 53.28399999999999
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 19,
+      "handshakeMs": 24.237874999999917,
+      "joinMs": 29.11824999999999,
+      "totalMs": 53.35662500000001
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 20,
+      "handshakeMs": 25.346165999999926,
+      "joinMs": 22.270083999999997,
+      "totalMs": 47.617665999999986
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 21,
+      "handshakeMs": 40.484707999999955,
+      "joinMs": 11.715084000000047,
+      "totalMs": 52.201167000000055
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 22,
+      "handshakeMs": 41.87716599999999,
+      "joinMs": 11.684333000000038,
+      "totalMs": 53.56279099999995
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 23,
+      "handshakeMs": 43.07095800000002,
+      "joinMs": 10.27550000000008,
+      "totalMs": 53.34741699999995
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 24,
+      "handshakeMs": 48.12766700000009,
+      "joinMs": 7.276000000000067,
+      "totalMs": 55.40674999999999
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 25,
+      "handshakeMs": 52.37358299999994,
+      "joinMs": 2.866999999999962,
+      "totalMs": 55.240999999999985
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 26,
+      "handshakeMs": 53.64329099999998,
+      "joinMs": 2.868624999999952,
+      "totalMs": 56.51233300000001
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 27,
+      "handshakeMs": 54.673625000000015,
+      "joinMs": 2.2522920000000113,
+      "totalMs": 56.926417000000015
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 28,
+      "handshakeMs": 56.25587500000006,
+      "joinMs": 3.0975830000000997,
+      "totalMs": 59.35383300000001
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 29,
+      "handshakeMs": 56.438625,
+      "joinMs": 3.09699999999998,
+      "totalMs": 59.535833000000025
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 30,
+      "handshakeMs": 57.04733299999998,
+      "joinMs": 2.3630829999999605,
+      "totalMs": 59.41062499999998
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 31,
+      "handshakeMs": 57.755499999999984,
+      "joinMs": 2.501333000000045,
+      "totalMs": 60.25720899999999
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 32,
+      "handshakeMs": 61.53483300000005,
+      "joinMs": 2.6826670000000377,
+      "totalMs": 64.21787500000005
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 33,
+      "handshakeMs": 62.96633399999996,
+      "joinMs": 2.259666999999922,
+      "totalMs": 65.22649999999999
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 34,
+      "handshakeMs": 64.68658399999993,
+      "joinMs": 2.2379580000000487,
+      "totalMs": 66.92479199999991
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 35,
+      "handshakeMs": 67.31166700000006,
+      "joinMs": 2.683540999999991,
+      "totalMs": 69.9954580000001
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 36,
+      "handshakeMs": 68.37099999999998,
+      "joinMs": 2.3987500000000637,
+      "totalMs": 70.77020799999991
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 37,
+      "handshakeMs": 70.24783400000001,
+      "joinMs": 2.2672919999999976,
+      "totalMs": 72.51549999999997
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 38,
+      "handshakeMs": 72.00199999999995,
+      "joinMs": 2.8704159999999774,
+      "totalMs": 74.87275
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 39,
+      "handshakeMs": 73.35445800000002,
+      "joinMs": 2.273916999999983,
+      "totalMs": 75.62875000000008
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 40,
+      "handshakeMs": 75.09899999999993,
+      "joinMs": 1.9548330000000078,
+      "totalMs": 77.05425000000002
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 41,
+      "handshakeMs": 76.60283299999992,
+      "joinMs": 2.9271250000000464,
+      "totalMs": 79.53029099999992
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 42,
+      "handshakeMs": 77.75274999999999,
+      "joinMs": 2.226750000000038,
+      "totalMs": 79.97970899999996
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 43,
+      "handshakeMs": 79.13816699999995,
+      "joinMs": 3.1962499999999636,
+      "totalMs": 82.33474999999999
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 44,
+      "handshakeMs": 80.642833,
+      "joinMs": 2.4805840000000217,
+      "totalMs": 83.12379099999998
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 45,
+      "handshakeMs": 82.487166,
+      "joinMs": 2.189292000000023,
+      "totalMs": 84.67675000000008
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 46,
+      "handshakeMs": 84.14941699999997,
+      "joinMs": 2.12600000000009,
+      "totalMs": 86.27579199999991
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 47,
+      "handshakeMs": 85.84825000000001,
+      "joinMs": 2.4183329999999614,
+      "totalMs": 88.26687500000003
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 48,
+      "handshakeMs": 87.65695800000003,
+      "joinMs": 2.0879170000000613,
+      "totalMs": 89.74516600000004
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 49,
+      "handshakeMs": 88.47275000000002,
+      "joinMs": 1.9185420000000022,
+      "totalMs": 90.39166699999998
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 50,
+      "handshakeMs": 89.26129099999991,
+      "joinMs": 1.9076669999999467,
+      "totalMs": 91.16937499999995
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 51,
+      "handshakeMs": 59.08645799999999,
+      "joinMs": 2.2097080000000915,
+      "totalMs": 61.29654199999993
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 52,
+      "handshakeMs": 58.02962500000001,
+      "joinMs": 2.383250000000089,
+      "totalMs": 60.41341699999998
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 53,
+      "handshakeMs": 59.895083,
+      "joinMs": 2.1968749999999773,
+      "totalMs": 62.092457999999965
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 54,
+      "handshakeMs": 61.58133399999997,
+      "joinMs": 2.039291999999932,
+      "totalMs": 63.62099999999998
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 55,
+      "handshakeMs": 62.95004200000005,
+      "joinMs": 2.260084000000006,
+      "totalMs": 65.210417
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 56,
+      "handshakeMs": 64.667958,
+      "joinMs": 2.2195410000000493,
+      "totalMs": 66.8879169999999
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 57,
+      "handshakeMs": 65.56908399999998,
+      "joinMs": 2.587083000000007,
+      "totalMs": 68.15649999999994
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 58,
+      "handshakeMs": 66.91337500000009,
+      "joinMs": 2.1490830000000187,
+      "totalMs": 69.06283400000007
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 59,
+      "handshakeMs": 68.56620899999996,
+      "joinMs": 2.3535000000000537,
+      "totalMs": 70.91995900000006
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 60,
+      "handshakeMs": 70.24708299999998,
+      "joinMs": 2.0381250000000364,
+      "totalMs": 72.28558299999997
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 61,
+      "handshakeMs": 71.84379200000001,
+      "joinMs": 2.039957999999956,
+      "totalMs": 73.88404200000002
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 62,
+      "handshakeMs": 73.35337500000003,
+      "joinMs": 2.1131659999999783,
+      "totalMs": 75.46691699999997
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 63,
+      "handshakeMs": 75.080334,
+      "joinMs": 1.6725420000000213,
+      "totalMs": 76.7532500000001
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 64,
+      "handshakeMs": 76.39445799999999,
+      "joinMs": 2.761416000000054,
+      "totalMs": 79.15620799999999
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 65,
+      "handshakeMs": 77.50487499999997,
+      "joinMs": 2.9492910000000165,
+      "totalMs": 80.45449999999994
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 66,
+      "handshakeMs": 79.12233400000002,
+      "joinMs": 2.2452500000000555,
+      "totalMs": 81.36795900000004
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 67,
+      "handshakeMs": 80.82487500000002,
+      "joinMs": 2.310958000000028,
+      "totalMs": 83.13620800000001
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 68,
+      "handshakeMs": 82.62083400000006,
+      "joinMs": 3.040832999999907,
+      "totalMs": 85.66191700000002
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 69,
+      "handshakeMs": 84.08699999999999,
+      "joinMs": 2.5270839999999453,
+      "totalMs": 86.61424999999997
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 70,
+      "handshakeMs": 85.96970799999997,
+      "joinMs": 2.2314999999999827,
+      "totalMs": 88.20150000000001
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 71,
+      "handshakeMs": 94.03041699999994,
+      "joinMs": 2.109958000000006,
+      "totalMs": 96.14075000000003
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 72,
+      "handshakeMs": 92.18950000000007,
+      "joinMs": 2.344541999999933,
+      "totalMs": 94.53429200000005
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 73,
+      "handshakeMs": 91.42724999999996,
+      "joinMs": 2.892417000000023,
+      "totalMs": 94.31999999999994
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 74,
+      "handshakeMs": 93.07945800000005,
+      "joinMs": 3.0659580000000233,
+      "totalMs": 96.145666
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 75,
+      "handshakeMs": 89.80145800000003,
+      "joinMs": 2.0071669999999813,
+      "totalMs": 91.80891600000007
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 76,
+      "handshakeMs": 89.07987500000002,
+      "joinMs": 2.784084000000007,
+      "totalMs": 91.86433299999999
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 77,
+      "handshakeMs": 90.47216700000001,
+      "joinMs": 1.9023329999999987,
+      "totalMs": 92.37470800000006
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 78,
+      "handshakeMs": 92.5625,
+      "joinMs": 1.8716249999999945,
+      "totalMs": 94.43429200000003
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 79,
+      "handshakeMs": 94.65274999999997,
+      "joinMs": 2.0952909999999747,
+      "totalMs": 96.748333
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 80,
+      "handshakeMs": 95.33320800000001,
+      "joinMs": 1.989041000000043,
+      "totalMs": 97.32262500000002
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 81,
+      "handshakeMs": 97.62216699999999,
+      "joinMs": 27.125625000000014,
+      "totalMs": 124.74795899999992
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 82,
+      "handshakeMs": 124.86450000000002,
+      "joinMs": 4.450375000000008,
+      "totalMs": 129.31537500000002
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 83,
+      "handshakeMs": 96.126709,
+      "joinMs": 27.504583000000025,
+      "totalMs": 123.63150000000007
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 84,
+      "handshakeMs": 96.73249999999996,
+      "joinMs": 26.81645800000001,
+      "totalMs": 123.54929199999992
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 85,
+      "handshakeMs": 123.02504199999998,
+      "joinMs": 4.880541999999991,
+      "totalMs": 127.90604199999996
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 86,
+      "handshakeMs": 123.68262499999992,
+      "joinMs": 4.041207999999983,
+      "totalMs": 127.72429199999999
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 87,
+      "handshakeMs": 125.20208400000001,
+      "joinMs": 4.134415999999987,
+      "totalMs": 129.33675000000005
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 88,
+      "handshakeMs": 124.537417,
+      "joinMs": 4.4205839999999625,
+      "totalMs": 128.95829200000003
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 89,
+      "handshakeMs": 128.525666,
+      "joinMs": 2.2544169999999895,
+      "totalMs": 130.78033300000004
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 90,
+      "handshakeMs": 130.35229200000003,
+      "joinMs": 2.641958000000045,
+      "totalMs": 132.994458
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 91,
+      "handshakeMs": 131.48341700000003,
+      "joinMs": 3.2539580000000115,
+      "totalMs": 134.737708
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 92,
+      "handshakeMs": 134.10358400000007,
+      "joinMs": 1.7678750000000036,
+      "totalMs": 135.87175000000002
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 93,
+      "handshakeMs": 134.94733300000007,
+      "joinMs": 2.4171669999999494,
+      "totalMs": 137.36475000000007
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 94,
+      "handshakeMs": 135.48345800000004,
+      "joinMs": 1.5512919999999895,
+      "totalMs": 137.03499999999997
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 95,
+      "handshakeMs": 125.87625000000003,
+      "joinMs": 3.923583000000008,
+      "totalMs": 129.80012499999998
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 96,
+      "handshakeMs": 125.97308299999997,
+      "joinMs": 4.006917000000044,
+      "totalMs": 129.98029199999996
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 97,
+      "handshakeMs": 129.36016700000005,
+      "joinMs": 3.140625,
+      "totalMs": 132.501083
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 98,
+      "handshakeMs": 130.617709,
+      "joinMs": 1.9959160000000793,
+      "totalMs": 132.613792
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 99,
+      "handshakeMs": 132.059709,
+      "joinMs": 2.283166000000051,
+      "totalMs": 134.34308399999998
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 100,
+      "handshakeMs": 132.93075,
+      "joinMs": 2.1485830000000306,
+      "totalMs": 135.07970899999998
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 101,
+      "handshakeMs": 135.897292,
+      "joinMs": 2.1234589999999116,
+      "totalMs": 138.02108299999998
+    },
+    {
+      "role": "visitor",
+      "phase": "join",
+      "index": 102,
+      "handshakeMs": 136.22183299999995,
+      "joinMs": 1.9378749999999627,
+      "totalMs": 138.15991599999995
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 103,
+      "handshakeMs": 15.577625000000126,
+      "joinMs": 7.009915999999976,
+      "totalMs": 22.587958999999955
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 104,
+      "handshakeMs": 15.37129200000004,
+      "joinMs": 7.055250000000115,
+      "totalMs": 22.426749999999856
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 105,
+      "handshakeMs": 15.461624999999913,
+      "joinMs": 7.038000000000011,
+      "totalMs": 22.499791999999843
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 106,
+      "handshakeMs": 15.388292000000092,
+      "joinMs": 7.212167000000136,
+      "totalMs": 22.600583000000142
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 107,
+      "handshakeMs": 14.686500000000024,
+      "joinMs": 7.084667000000081,
+      "totalMs": 21.77141699999993
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 108,
+      "handshakeMs": 14.328333000000157,
+      "joinMs": 9.476833999999826,
+      "totalMs": 23.80533300000002
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 109,
+      "handshakeMs": 13.824833000000126,
+      "joinMs": 9.454250000000002,
+      "totalMs": 23.279541999999992
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 110,
+      "handshakeMs": 14.014541000000008,
+      "joinMs": 9.421125000000075,
+      "totalMs": 23.43579100000011
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 111,
+      "handshakeMs": 14.18466599999988,
+      "joinMs": 9.401124999999865,
+      "totalMs": 23.586041000000023
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 112,
+      "handshakeMs": 14.249041000000034,
+      "joinMs": 6.99941600000011,
+      "totalMs": 21.24895800000013
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 113,
+      "handshakeMs": 14.591458999999986,
+      "joinMs": 6.998249999999871,
+      "totalMs": 21.589917000000014
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 114,
+      "handshakeMs": 14.394125000000031,
+      "joinMs": 9.29512499999987,
+      "totalMs": 23.68945800000006
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 115,
+      "handshakeMs": 13.740082999999913,
+      "joinMs": 9.436374999999998,
+      "totalMs": 23.176625000000058
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 116,
+      "handshakeMs": 14.701999999999998,
+      "joinMs": 6.985750000000053,
+      "totalMs": 21.688041999999996
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 117,
+      "handshakeMs": 16.796041999999943,
+      "joinMs": 7.7775000000001455,
+      "totalMs": 24.574208999999883
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 118,
+      "handshakeMs": 17.69208300000014,
+      "joinMs": 6.963582999999971,
+      "totalMs": 24.656124999999975
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 119,
+      "handshakeMs": 20.08166600000004,
+      "joinMs": 5.343249999999898,
+      "totalMs": 25.425125000000207
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 120,
+      "handshakeMs": 22.386417000000165,
+      "joinMs": 2.9715830000000096,
+      "totalMs": 25.3581250000002
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 121,
+      "handshakeMs": 23.950416000000132,
+      "joinMs": 1.919208000000026,
+      "totalMs": 25.87004100000013
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 122,
+      "handshakeMs": 24.810208999999986,
+      "joinMs": 2.2409170000000813,
+      "totalMs": 27.051375000000007
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 123,
+      "handshakeMs": 25.35112500000014,
+      "joinMs": 2.369207999999844,
+      "totalMs": 27.720584000000144
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 124,
+      "handshakeMs": 25.937791999999945,
+      "joinMs": 1.6564160000000356,
+      "totalMs": 27.594499999999925
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 125,
+      "handshakeMs": 26.597667,
+      "joinMs": 2.4282090000001517,
+      "totalMs": 29.02604199999996
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 126,
+      "handshakeMs": 27.129457999999886,
+      "joinMs": 1.8538330000001224,
+      "totalMs": 28.983457999999928
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 127,
+      "handshakeMs": 27.920000000000073,
+      "joinMs": 1.8394160000000284,
+      "totalMs": 29.75974999999994
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 128,
+      "handshakeMs": 28.39695800000004,
+      "joinMs": 1.8648340000002008,
+      "totalMs": 30.2622080000001
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 129,
+      "handshakeMs": 29.197791000000052,
+      "joinMs": 2.345166000000063,
+      "totalMs": 31.543125000000146
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 130,
+      "handshakeMs": 29.788167000000158,
+      "joinMs": 2.4792919999999867,
+      "totalMs": 32.267750000000206
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 131,
+      "handshakeMs": 31.003625000000056,
+      "joinMs": 2.236708000000135,
+      "totalMs": 33.240625000000136
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 132,
+      "handshakeMs": 31.82095799999979,
+      "joinMs": 2.089416999999912,
+      "totalMs": 33.91058299999986
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 133,
+      "handshakeMs": 32.33829199999991,
+      "joinMs": 2.1292080000000624,
+      "totalMs": 34.46766700000012
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 134,
+      "handshakeMs": 32.73433299999988,
+      "joinMs": 2.4277920000001814,
+      "totalMs": 35.162415999999894
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 135,
+      "handshakeMs": 33.437458000000106,
+      "joinMs": 2.379666000000043,
+      "totalMs": 35.817458000000215
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 136,
+      "handshakeMs": 30.282417000000123,
+      "joinMs": 2.873209000000088,
+      "totalMs": 33.15587500000015
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 137,
+      "handshakeMs": 33.921959000000015,
+      "joinMs": 1.6877499999998236,
+      "totalMs": 35.609916999999996
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 138,
+      "handshakeMs": 34.63516600000003,
+      "joinMs": 1.5487499999999272,
+      "totalMs": 36.184124999999995
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 139,
+      "handshakeMs": 35.19283299999984,
+      "joinMs": 1.5149169999999685,
+      "totalMs": 36.70812499999988
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 140,
+      "handshakeMs": 35.76287500000012,
+      "joinMs": 1.8757089999999152,
+      "totalMs": 37.6388750000001
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 141,
+      "handshakeMs": 36.203874999999925,
+      "joinMs": 1.8624589999999444,
+      "totalMs": 38.06658300000004
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 142,
+      "handshakeMs": 36.76637500000015,
+      "joinMs": 1.8529579999999441,
+      "totalMs": 38.61954200000014
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 143,
+      "handshakeMs": 37.14433299999996,
+      "joinMs": 2.2062909999999647,
+      "totalMs": 39.35087500000009
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 144,
+      "handshakeMs": 37.66537499999981,
+      "joinMs": 1.5594160000000556,
+      "totalMs": 39.22504200000003
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 145,
+      "handshakeMs": 41.49979099999996,
+      "joinMs": 1.9104580000000624,
+      "totalMs": 43.41062499999998
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 146,
+      "handshakeMs": 42.469333000000006,
+      "joinMs": 2.633750000000191,
+      "totalMs": 45.10333300000002
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 147,
+      "handshakeMs": 43.67779100000007,
+      "joinMs": 1.8269579999998768,
+      "totalMs": 45.50495799999999
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 148,
+      "handshakeMs": 44.4692500000001,
+      "joinMs": 1.5034170000001268,
+      "totalMs": 45.97291599999994
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 149,
+      "handshakeMs": 45.604958000000124,
+      "joinMs": 1.450790999999981,
+      "totalMs": 47.05604100000005
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 150,
+      "handshakeMs": 46.66975000000002,
+      "joinMs": 2.173917000000074,
+      "totalMs": 48.843875000000025
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 151,
+      "handshakeMs": 47.78304200000002,
+      "joinMs": 1.6369170000000395,
+      "totalMs": 49.4201250000001
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 152,
+      "handshakeMs": 48.99754200000007,
+      "joinMs": 1.7887499999999363,
+      "totalMs": 50.786542000000054
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 153,
+      "handshakeMs": 50.014666000000034,
+      "joinMs": 1.9155419999999594,
+      "totalMs": 51.93041600000015
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 154,
+      "handshakeMs": 51.04791699999987,
+      "joinMs": 1.986791999999923,
+      "totalMs": 53.03491699999995
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 155,
+      "handshakeMs": 52.074749999999995,
+      "joinMs": 2.1774169999998776,
+      "totalMs": 54.25237500000003
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 156,
+      "handshakeMs": 53.14216699999997,
+      "joinMs": 2.3821670000002086,
+      "totalMs": 55.524584000000004
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 157,
+      "handshakeMs": 54.51920800000016,
+      "joinMs": 3.2477080000001024,
+      "totalMs": 57.76745800000003
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 158,
+      "handshakeMs": 55.67816700000003,
+      "joinMs": 3.3377080000000205,
+      "totalMs": 59.0162499999999
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 159,
+      "handshakeMs": 58.03558300000009,
+      "joinMs": 2.140625,
+      "totalMs": 60.17650000000003
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 160,
+      "handshakeMs": 59.23670900000002,
+      "joinMs": 1.880916999999954,
+      "totalMs": 61.11783400000013
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 161,
+      "handshakeMs": 60.306542000000036,
+      "joinMs": 2.1803749999999127,
+      "totalMs": 62.487292000000025
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 162,
+      "handshakeMs": 60.66520799999989,
+      "joinMs": 2.3264590000001135,
+      "totalMs": 62.99191699999983
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 163,
+      "handshakeMs": 61.24433299999987,
+      "joinMs": 1.7267080000001442,
+      "totalMs": 62.97116699999992
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 164,
+      "handshakeMs": 62.50116700000012,
+      "joinMs": 2.134875000000193,
+      "totalMs": 64.63637500000004
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 165,
+      "handshakeMs": 63.099249999999984,
+      "joinMs": 1.4316660000001775,
+      "totalMs": 64.53125
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 166,
+      "handshakeMs": 64.20612499999993,
+      "joinMs": 1.8849579999998696,
+      "totalMs": 66.09137499999997
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 167,
+      "handshakeMs": 65.09329200000002,
+      "joinMs": 1.5647080000001097,
+      "totalMs": 66.65812499999993
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 168,
+      "handshakeMs": 66.19787500000007,
+      "joinMs": 1.9926249999998618,
+      "totalMs": 68.190834
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 169,
+      "handshakeMs": 67.34962500000006,
+      "joinMs": 1.9206249999999727,
+      "totalMs": 69.27045900000007
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 170,
+      "handshakeMs": 38.902250000000095,
+      "joinMs": 1.5581670000001395,
+      "totalMs": 40.46066599999995
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 171,
+      "handshakeMs": 37.29949999999985,
+      "joinMs": 2.2032910000000356,
+      "totalMs": 39.50320899999997
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 172,
+      "handshakeMs": 37.87200000000007,
+      "joinMs": 2.2872919999999795,
+      "totalMs": 40.159583999999995
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 173,
+      "handshakeMs": 38.43987500000003,
+      "joinMs": 2.4875409999999647,
+      "totalMs": 40.927625000000035
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 174,
+      "handshakeMs": 39.69541699999991,
+      "joinMs": 2.2045000000000528,
+      "totalMs": 41.90012499999989
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 175,
+      "handshakeMs": 40.996417000000065,
+      "joinMs": 2.089542000000165,
+      "totalMs": 43.08620800000017
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 176,
+      "handshakeMs": 42.00079200000005,
+      "joinMs": 2.0684590000000753,
+      "totalMs": 44.06958400000008
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 177,
+      "handshakeMs": 43.300416999999925,
+      "joinMs": 1.7726250000000618,
+      "totalMs": 45.07329199999981
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 178,
+      "handshakeMs": 44.17595899999992,
+      "joinMs": 2.002292000000125,
+      "totalMs": 46.17841700000008
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 179,
+      "handshakeMs": 45.25437499999998,
+      "joinMs": 2.0074580000000424,
+      "totalMs": 47.261999999999944
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 180,
+      "handshakeMs": 46.297250000000076,
+      "joinMs": 2.229583000000048,
+      "totalMs": 48.528375000000096
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 181,
+      "handshakeMs": 47.452790999999934,
+      "joinMs": 1.458750000000009,
+      "totalMs": 48.91183299999989
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 182,
+      "handshakeMs": 48.57433399999991,
+      "joinMs": 1.9449169999998048,
+      "totalMs": 50.51949999999988
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 183,
+      "handshakeMs": 49.577375000000075,
+      "joinMs": 1.952541999999994,
+      "totalMs": 51.53037500000005
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 184,
+      "handshakeMs": 50.63604200000009,
+      "joinMs": 1.9390840000000935,
+      "totalMs": 52.575333999999884
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 185,
+      "handshakeMs": 51.653458,
+      "joinMs": 2.3569159999999556,
+      "totalMs": 54.01070800000002
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 186,
+      "handshakeMs": 52.71291700000006,
+      "joinMs": 2.4989590000000135,
+      "totalMs": 55.21216699999991
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 187,
+      "handshakeMs": 54.19220799999994,
+      "joinMs": 3.2282910000001266,
+      "totalMs": 57.42079100000001
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 188,
+      "handshakeMs": 55.359916999999996,
+      "joinMs": 2.511250000000018,
+      "totalMs": 57.87149999999997
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 189,
+      "handshakeMs": 57.51274999999987,
+      "joinMs": 1.52862499999992,
+      "totalMs": 59.04166699999996
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 190,
+      "handshakeMs": 58.61070800000016,
+      "joinMs": 2.158916999999974,
+      "totalMs": 60.76991700000008
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 191,
+      "handshakeMs": 60.99641699999984,
+      "joinMs": 2.1582089999999425,
+      "totalMs": 63.15474999999992
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 192,
+      "handshakeMs": 62.809749999999894,
+      "joinMs": 1.3485000000000582,
+      "totalMs": 64.158459
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 193,
+      "handshakeMs": 63.8103329999999,
+      "joinMs": 2.1568750000001273,
+      "totalMs": 65.96758299999988
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 194,
+      "handshakeMs": 64.79158299999995,
+      "joinMs": 1.5416250000000673,
+      "totalMs": 66.33349999999996
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 195,
+      "handshakeMs": 65.97245799999996,
+      "joinMs": 1.8951669999999012,
+      "totalMs": 67.86779100000012
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 196,
+      "handshakeMs": 66.97591599999987,
+      "joinMs": 1.8619999999998527,
+      "totalMs": 68.8382079999999
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 197,
+      "handshakeMs": 67.46804099999986,
+      "joinMs": 1.794208000000026,
+      "totalMs": 69.26262499999984
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 198,
+      "handshakeMs": 67.99683299999992,
+      "joinMs": 1.7819160000001375,
+      "totalMs": 69.779
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 199,
+      "handshakeMs": 68.46091700000011,
+      "joinMs": 1.7615829999999733,
+      "totalMs": 70.22270800000001
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 200,
+      "handshakeMs": 68.832042,
+      "joinMs": 1.296666999999843,
+      "totalMs": 70.128917
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 201,
+      "handshakeMs": 69.36833300000012,
+      "joinMs": 1.2009169999998903,
+      "totalMs": 70.56962500000009
+    },
+    {
+      "role": "visitor",
+      "phase": "reconnect",
+      "index": 202,
+      "handshakeMs": 69.46129100000007,
+      "joinMs": 1.1521249999998417,
+      "totalMs": 70.61362499999996
+    },
+    {
+      "role": "visitor",
+      "phase": "multi_tab",
+      "index": 203,
+      "handshakeMs": 5.034625000000233,
+      "joinMs": 3.833499999999731,
+      "totalMs": 8.868625000000065
+    }
+  ],
+  "failures": [],
+  "checks": [
+    {
+      "check": "operator snapshot",
+      "operator": 1,
+      "listCorrect": true,
+      "presenceCorrect": true,
+      "observedConversations": 10000,
+      "expectedConversations": 10000,
+      "observedOnline": 0,
+      "expectedOnline": 0
+    },
+    {
+      "check": "operator snapshot",
+      "operator": 2,
+      "listCorrect": true,
+      "presenceCorrect": true,
+      "observedConversations": 10000,
+      "expectedConversations": 10000,
+      "observedOnline": 0,
+      "expectedOnline": 0
+    },
+    {
+      "check": "burst join",
+      "operator": 1,
+      "listCorrect": true,
+      "presenceCorrect": true,
+      "observedConversations": 10100,
+      "expectedConversations": 10100,
+      "observedOnline": 100,
+      "expectedOnline": 100
+    },
+    {
+      "check": "burst join",
+      "operator": 2,
+      "listCorrect": true,
+      "presenceCorrect": true,
+      "observedConversations": 10100,
+      "expectedConversations": 10100,
+      "observedOnline": 100,
+      "expectedOnline": 100
+    },
+    {
+      "check": "burst disconnect",
+      "operator": 1,
+      "listCorrect": true,
+      "presenceCorrect": true,
+      "observedConversations": 10100,
+      "expectedConversations": 10100,
+      "observedOnline": 0,
+      "expectedOnline": 0
+    },
+    {
+      "check": "burst disconnect",
+      "operator": 2,
+      "listCorrect": true,
+      "presenceCorrect": true,
+      "observedConversations": 10100,
+      "expectedConversations": 10100,
+      "observedOnline": 0,
+      "expectedOnline": 0
+    },
+    {
+      "check": "burst reconnect",
+      "operator": 1,
+      "listCorrect": true,
+      "presenceCorrect": true,
+      "observedConversations": 10100,
+      "expectedConversations": 10100,
+      "observedOnline": 100,
+      "expectedOnline": 100
+    },
+    {
+      "check": "burst reconnect",
+      "operator": 2,
+      "listCorrect": true,
+      "presenceCorrect": true,
+      "observedConversations": 10100,
+      "expectedConversations": 10100,
+      "observedOnline": 100,
+      "expectedOnline": 100
+    },
+    {
+      "check": "one tab remains",
+      "operator": 1,
+      "listCorrect": true,
+      "presenceCorrect": true,
+      "observedConversations": 10100,
+      "expectedConversations": 10100,
+      "observedOnline": 100,
+      "expectedOnline": 100
+    },
+    {
+      "check": "one tab remains",
+      "operator": 2,
+      "listCorrect": true,
+      "presenceCorrect": true,
+      "observedConversations": 10100,
+      "expectedConversations": 10100,
+      "observedOnline": 100,
+      "expectedOnline": 100
+    },
+    {
+      "check": "last tab closes",
+      "operator": 1,
+      "listCorrect": true,
+      "presenceCorrect": true,
+      "observedConversations": 10100,
+      "expectedConversations": 10100,
+      "observedOnline": 99,
+      "expectedOnline": 99
+    },
+    {
+      "check": "last tab closes",
+      "operator": 2,
+      "listCorrect": true,
+      "presenceCorrect": true,
+      "observedConversations": 10100,
+      "expectedConversations": 10100,
+      "observedOnline": 99,
+      "expectedOnline": 99
+    }
+  ],
+  "failure": null,
+  "elapsedMs": 3141.93525
+}

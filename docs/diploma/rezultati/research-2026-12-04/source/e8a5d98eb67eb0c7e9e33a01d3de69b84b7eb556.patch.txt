@@ -1,0 +1,25 @@
+diff --git a/frontend/src/lib/socket.ts b/frontend/src/lib/socket.ts
+index 8c1b103..36cde05 100644
+--- a/frontend/src/lib/socket.ts
++++ b/frontend/src/lib/socket.ts
+@@ -405,7 +405,20 @@ async function synchronizeHistory(id: string, initial?: Reply) {
+   } while (after !== undefined && reply.hasMore && cursor !== undefined);
+ 
+   const state = useChatStore.getState();
++  let recoveredInbound: Message | undefined;
++  if (after !== undefined && state.user) {
++    // Restore the alert for newly recovered inbound messages. Broadcasts already
++    // merged during catch-up must not notify a second time.
++    const loaded = state.role === UserRole.ADMIN ? state.conversations[id] ?? [] : state.messages;
++    const known = new Set(loaded.map((message) => message.id));
++    for (const message of messages) {
++      if (!known.has(message.id) && message.senderId !== state.user.id &&
++          (message.sequence ?? 0) > (recoveredInbound?.sequence ?? after))
++        recoveredInbound = message;
++    }
++  }
+   state.mergeHistory(id, messages, after === undefined && reply.hasMore ? cursor : undefined);
++  if (recoveredInbound) useChatStore.setState({ liveNotification: recoveredInbound });
+   const merged = useChatStore.getState();
+   const thread = state.role === UserRole.ADMIN ? merged.conversations[id] : merged.messages;
+   rememberSequence(id, thread?.at(-1)?.sequence ?? 0);
