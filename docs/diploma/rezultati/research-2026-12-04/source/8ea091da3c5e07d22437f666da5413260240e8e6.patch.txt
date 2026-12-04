@@ -1,0 +1,127 @@
+diff --git a/backend/src/chat.gateway.ts b/backend/src/chat.gateway.ts
+index b364fdc..5a80c9d 100644
+--- a/backend/src/chat.gateway.ts
++++ b/backend/src/chat.gateway.ts
+@@ -209,14 +209,14 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
+     const dto = await this.dto(MessageDto, raw);
+     if (!dto.content.trim()) throw new Error("Empty message");
+     const user = this.user(s);
+-    await this.chat.authorize(user, dto.conversationId);
++    this.chat.authorizeSocket(user, dto.conversationId);
+     const id = dto.conversationId;
+     // Sequence allocation, commit and broadcast must stay ordered per thread
+     // so the browser can checkpoint the last delivered sequence.
+     const previous = this.pendingSends.get(id);
+     const sending = (async () => {
+       await previous?.catch(() => {});
+-      const saved = await this.chat.save(user!, dto);
++      const saved = await this.chat.save(user, dto);
+       const message = this.chat.format(saved.message);
+       if (saved.created)
+         this.server.to(`conv:${id}`).to("operators").emit("receive_message", message);
+diff --git a/backend/src/chat.service.ts b/backend/src/chat.service.ts
+index 0fd686b..ded821d 100644
+--- a/backend/src/chat.service.ts
++++ b/backend/src/chat.service.ts
+@@ -49,11 +49,17 @@ export class ChatService {
+       token,
+     };
+   }
+-  async authorize(user: Identity | undefined, id: string) {
++  authorizeSocket(user: Identity | undefined, id: string): asserts user is Identity {
+     if (!user || (user.role === "visitor" && (user.conversationId !== id ||
+       !user.expiresAt || user.expiresAt <= Date.now())))
+       throw new UnauthorizedException();
+-    const conversation = await this.db.conversation.findUnique({ where: { id } });
++  }
++  async authorize(user: Identity | undefined, id: string) {
++    this.authorizeSocket(user, id);
++    const conversation = await this.db.conversation.findUnique({
++      where: { id },
++      select: { status: true },
++    });
+     if (user.role === "visitor" && conversation?.status !== "active")
+       throw new UnauthorizedException();
+     if (!conversation)
+diff --git a/backend/test/chat.spec.ts b/backend/test/chat.spec.ts
+index 50cb610..4bb5ec9 100644
+--- a/backend/test/chat.spec.ts
++++ b/backend/test/chat.spec.ts
+@@ -525,3 +525,77 @@ test("invalid history parameters are rejected", async () => {
+     expect(reply.history).toBeUndefined();
+   }
+ });
++
++test.each(["inactive", "expired"] as const)(
++  "a queued send rechecks authorization when the conversation becomes %s",
++  async (change) => {
++    const { s, r } = await visitor();
++    const conversationId = r.identity.conversationId;
++    const chat = app.get(ChatService);
++    const save = chat.save.bind(chat);
++    let release!: () => void;
++    let entered!: () => void;
++    let enqueued!: () => void;
++    const held = new Promise<void>((resolve) => { release = resolve; });
++    const firstEntered = new Promise<void>((resolve) => { entered = resolve; });
++    const secondEnqueued = new Promise<void>((resolve) => { enqueued = resolve; });
++    const saveSpy = jest.spyOn(chat, "save").mockImplementationOnce(async (identity, dto) => {
++      const saved = await save(identity, dto);
++      entered();
++      await held;
++      return saved;
++    });
++    const first = ack(s, "send_message", { conversationId, clientMessageId: randomUUID(), content: "queue blocker" });
++    try {
++      await firstEntered;
++      const check: (...args: Parameters<ChatService["authorizeSocket"]>) => void =
++        chat.authorizeSocket.bind(chat);
++      const scopeSpy = jest.spyOn(chat, "authorizeSocket").mockImplementationOnce((identity, id) => {
++        check(identity, id);
++        // Wait until the synchronous handler has placed this send in the queue.
++        queueMicrotask(() => {
++          if (change === "expired" && identity) identity.expiresAt = Date.now() - 1;
++          enqueued();
++        });
++      });
++      try {
++        const secondId = randomUUID();
++        const second = ack(s, "send_message", { conversationId, clientMessageId: secondId, content: "queued message" });
++        await secondEnqueued;
++        if (change === "inactive")
++          await db.conversation.update({ where: { id: conversationId }, data: { status: "inactive" } });
++        release();
++        expect((await first).ok).toBe(true);
++        expect((await second).ok).toBe(false);
++        expect(await db.message.findMany({ where: { conversationId }, select: { content: true } }))
++          .toEqual([{ content: "queue blocker" }]);
++      } finally {
++        scopeSpy.mockRestore();
++      }
++    } finally {
++      release();
++      saveSpy.mockRestore();
++    }
++  },
++);
++
++test("send checks conversation status once and rejects foreign scope before database lookup", async () => {
++  const { s, r } = await visitor();
++  const foreign = await visitor();
++  const lookup = jest.spyOn(db.conversation, "findUnique");
++  try {
++    const payload = { clientMessageId: randomUUID(), content: "narrow authorization" };
++    expect((await ack(s, "send_message", {
++      ...payload, conversationId: foreign.r.identity.conversationId,
++    })).ok).toBe(false);
++    expect(lookup).not.toHaveBeenCalled();
++    expect((await ack(s, "send_message", {
++      ...payload, conversationId: r.identity.conversationId,
++    })).ok).toBe(true);
++    expect(lookup.mock.calls).toEqual([[{
++      where: { id: r.identity.conversationId }, select: { status: true },
++    }]]);
++  } finally {
++    lookup.mockRestore();
++  }
++});

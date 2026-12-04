@@ -1,0 +1,127 @@
+{
+  "kind": "history",
+  "level": 100000,
+  "api": "http://127.0.0.1:43519",
+  "origin": "http://127.0.0.1:43520",
+  "postgresHost": "127.0.0.1:55519",
+  "seedMs": 1304.708416,
+  "sendAckMs": 1.0796669999999722,
+  "sendToOperatorMs": 1.068625000000111,
+  "pages": [
+    {
+      "label": "warmup",
+      "ms": 1.1860000000001492,
+      "bytes": 10958,
+      "ok": true,
+      "rows": 50
+    },
+    {
+      "label": "open/latest50",
+      "ms": 1.1634999999998854,
+      "bytes": 10958,
+      "ok": true,
+      "rows": 50
+    },
+    {
+      "label": "open/latest50",
+      "ms": 0.9728339999999207,
+      "bytes": 10958,
+      "ok": true,
+      "rows": 50
+    },
+    {
+      "label": "open/latest50",
+      "ms": 0.9487920000001395,
+      "bytes": 10958,
+      "ok": true,
+      "rows": 50
+    },
+    {
+      "label": "older depth 50",
+      "ms": 1.7201659999998355,
+      "bytes": 10957,
+      "ok": true,
+      "rows": 50
+    },
+    {
+      "label": "older depth 50",
+      "ms": 0.956916000000092,
+      "bytes": 10957,
+      "ok": true,
+      "rows": 50
+    },
+    {
+      "label": "older depth 50",
+      "ms": 0.8137080000001333,
+      "bytes": 10957,
+      "ok": true,
+      "rows": 50
+    },
+    {
+      "label": "older depth 50000",
+      "ms": 1.0543749999999363,
+      "bytes": 10957,
+      "ok": true,
+      "rows": 50
+    },
+    {
+      "label": "older depth 50000",
+      "ms": 0.8592499999999745,
+      "bytes": 10957,
+      "ok": true,
+      "rows": 50
+    },
+    {
+      "label": "older depth 50000",
+      "ms": 0.7560419999999795,
+      "bytes": 10957,
+      "ok": true,
+      "rows": 50
+    },
+    {
+      "label": "older depth 99950",
+      "ms": 0.8181249999997817,
+      "bytes": 10638,
+      "ok": true,
+      "rows": 50
+    },
+    {
+      "label": "older depth 99950",
+      "ms": 0.6982500000001437,
+      "bytes": 10638,
+      "ok": true,
+      "rows": 50
+    },
+    {
+      "label": "older depth 99950",
+      "ms": 1.8250829999999496,
+      "bytes": 10638,
+      "ok": true,
+      "rows": 50
+    },
+    {
+      "label": "mark_read",
+      "ms": 1.689875000000029,
+      "bytes": 101,
+      "ok": true
+    },
+    {
+      "label": "latest50 after send",
+      "ms": 0.7765419999998358,
+      "bytes": 10974,
+      "ok": true,
+      "rows": 50
+    }
+  ],
+  "correctness": {
+    "sampledPages": 13,
+    "orderUniqueIsolationAndReadState": "passed",
+    "totalPersisted": 100001
+  },
+  "connections": {
+    "successful": 2,
+    "failed": 0
+  },
+  "elapsedMs": 1377.349417,
+  "unexpectedDisconnects": 0
+}

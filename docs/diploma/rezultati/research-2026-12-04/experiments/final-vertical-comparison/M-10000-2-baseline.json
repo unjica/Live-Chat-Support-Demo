@@ -1,0 +1,95 @@
+{
+  "kind": "throughput",
+  "level": 10000,
+  "api": "http://127.0.0.1:43519",
+  "origin": "http://127.0.0.1:43520",
+  "postgresHost": "127.0.0.1:55519",
+  "requestedSockets": 400,
+  "joined": 400,
+  "offerStartEpochMs": 1796342826304.5073,
+  "sendWindowMs": 4000.4556249999996,
+  "targetWindowSeconds": 4,
+  "offeredRate": 10000,
+  "plannedMessages": 40000,
+  "achievedSendRate": 9998.86106723156,
+  "messagesEmittedInTargetWindow": 39994,
+  "lastDeliveryEpochMs": 1796342834323.8926,
+  "offerEndEpochMs": 1796342830304.9668,
+  "drainMs": 4018.9258330000002,
+  "goodputPerSecond": 4987.915864769929,
+  "deliveredDuringOffer": 14884,
+  "schedulingLagMs": {
+    "n": 40000,
+    "p50": 0.547291999999743,
+    "p95": 1.2413750000000618,
+    "p99": 1.5019580000000587,
+    "max": 2.225041999999803,
+    "mean": 0.5809004448999354
+  },
+  "sql": [
+    {
+      "query": "INSERT INTO \"public\".\"Message\" (\"id\",\"conversationId\",\"clientMessageId\",\"senderId\",\"content\",\"createdAt\") VALUES ($1,$2,$3,$4,$5,$6) RETURNING \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\"",
+      "calls": 40000
+    },
+    {
+      "query": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND $4=$5) LIMIT $2 OFFSET $3",
+      "calls": 42021
+    },
+    {
+      "query": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE \"public\".\"Conversation\".\"id\" IN ($1 /*, ... */) OFFSET $2",
+      "calls": 5075
+    },
+    {
+      "query": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE \"public\".\"Conversation\".\"id\" IN ($1 /*, ... */) OFFSET $2",
+      "calls": 371
+    },
+    {
+      "query": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE \"public\".\"Conversation\".\"id\" IN ($1 /*, ... */) OFFSET $2",
+      "calls": 10635
+    }
+  ],
+  "correctness": {
+    "missing": 0,
+    "duplicate": 0,
+    "cross": 0,
+    "ordering": 0,
+    "mismatches": 0,
+    "persisted": 40001,
+    "verifiedSixMessageConversations": null,
+    "verificationMs": 183.5259160000005
+  },
+  "messages": {
+    "sent": 40000,
+    "accepted": 40000,
+    "acks": 40000,
+    "persisted": 40000,
+    "delivered": 40000,
+    "rejected": 0,
+    "rateLimited": 0,
+    "timedOut": 0,
+    "ackLatencyMs": {
+      "n": 40000,
+      "p50": 2827.066375,
+      "p95": 3945.6963750000004,
+      "p99": 4021.456792000001,
+      "max": 4031.146917,
+      "mean": 2556.750551740128
+    },
+    "deliveryLatencyMs": {
+      "n": 40000,
+      "p50": 2827.028625,
+      "p95": 3945.8077920000005,
+      "p99": 4021.4463749999995,
+      "max": 4031.1221669999995,
+      "mean": 2556.704689539263
+    },
+    "operatorToVisitorMs": null
+  },
+  "sqlStatementsPerAccepted": 2.45255,
+  "connections": {
+    "successful": 400,
+    "failed": 0
+  },
+  "elapsedMs": 9266.64125,
+  "unexpectedDisconnects": 0
+}

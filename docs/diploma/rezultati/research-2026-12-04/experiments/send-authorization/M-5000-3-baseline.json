@@ -1,0 +1,87 @@
+{
+  "kind": "throughput",
+  "level": 5000,
+  "api": "http://127.0.0.1:43519",
+  "origin": "http://127.0.0.1:43520",
+  "postgresHost": "127.0.0.1:55519",
+  "requestedSockets": 200,
+  "joined": 200,
+  "offerStartEpochMs": 1796309681397.7974,
+  "sendWindowMs": 3999.8465,
+  "targetWindowSeconds": 4,
+  "offeredRate": 5000,
+  "plannedMessages": 20000,
+  "achievedSendRate": 5000.191882363485,
+  "messagesEmittedInTargetWindow": 20000,
+  "lastDeliveryEpochMs": 1796309686013.6978,
+  "offerEndEpochMs": 1796309685397.6465,
+  "drainMs": 616.0510420000005,
+  "goodputPerSecond": 4332.851805747468,
+  "deliveredDuringOffer": 16346,
+  "schedulingLagMs": {
+    "n": 20000,
+    "p50": 0.5393339999998261,
+    "p95": 1.1594999999997526,
+    "p99": 1.5452920000000177,
+    "max": 2.264874999999961,
+    "mean": 0.5537343529999664
+  },
+  "sql": [
+    {
+      "query": "INSERT INTO \"public\".\"Message\" (\"id\",\"conversationId\",\"clientMessageId\",\"senderId\",\"content\",\"createdAt\") VALUES ($1,$2,$3,$4,$5,$6) RETURNING \"public\".\"Message\".\"id\", \"public\".\"Message\".\"sequence\", \"public\".\"Message\".\"conversationId\", \"public\".\"Message\".\"clientMessageId\", \"public\".\"Message\".\"senderId\", \"public\".\"Message\".\"content\", \"public\".\"Message\".\"createdAt\"",
+      "calls": 20000
+    },
+    {
+      "query": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE (\"public\".\"Conversation\".\"id\" = $1 AND $4=$5) LIMIT $2 OFFSET $3",
+      "calls": 32494
+    },
+    {
+      "query": "SELECT \"public\".\"Conversation\".\"id\", \"public\".\"Conversation\".\"visitorId\", \"public\".\"Conversation\".\"tokenHash\", \"public\".\"Conversation\".\"status\", \"public\".\"Conversation\".\"createdAt\", \"public\".\"Conversation\".\"operatorLastReadSequence\" FROM \"public\".\"Conversation\" WHERE \"public\".\"Conversation\".\"id\" IN ($1 /*, ... */) OFFSET $2",
+      "calls": 3753
+    }
+  ],
+  "correctness": {
+    "missing": 0,
+    "duplicate": 0,
+    "cross": 0,
+    "ordering": 0,
+    "mismatches": 0,
+    "persisted": 20001,
+    "verifiedSixMessageConversations": null,
+    "verificationMs": 100.98004200000014
+  },
+  "messages": {
+    "sent": 20000,
+    "accepted": 20000,
+    "acks": 20000,
+    "persisted": 20000,
+    "delivered": 20000,
+    "rejected": 0,
+    "rateLimited": 0,
+    "timedOut": 0,
+    "ackLatencyMs": {
+      "n": 20000,
+      "p50": 383.4561249999997,
+      "p95": 718.3027910000001,
+      "p99": 730.6680000000001,
+      "max": 734.6412080000005,
+      "mean": 394.26796289914813
+    },
+    "deliveryLatencyMs": {
+      "n": 20000,
+      "p50": 383.46854200000007,
+      "p95": 718.2739169999995,
+      "p99": 730.555417,
+      "max": 734.6568750000001,
+      "mean": 394.21917051419734
+    },
+    "operatorToVisitorMs": null
+  },
+  "sqlStatementsPerAccepted": 2.81235,
+  "connections": {
+    "successful": 200,
+    "failed": 0
+  },
+  "elapsedMs": 5384.312959,
+  "unexpectedDisconnects": 0
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "throughput",
+  "level": 10000,
+  "api": "http://127.0.0.1:43519",
+  "origin": "http://127.0.0.1:43520",
+  "postgresHost": "127.0.0.1:55519",
+  "requestedSockets": 400,
+  "joined": 371,
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n371 !== 400\n\n    at throughput (/path/to/research-user/Documents/Live-Chat-Support-Demo-local-scalability/final-vertical-comparison/throughput.cjs:172:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async /path/to/research-user/Documents/Live-Chat-Support-Demo-local-scalability/final-vertical-comparison/throughput.cjs:285:29",
+  "elapsedMs": 491.98525000000006,
+  "unexpectedDisconnects": 0
+}

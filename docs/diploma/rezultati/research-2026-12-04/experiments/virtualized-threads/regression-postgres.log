@@ -1,0 +1,30 @@
+2026-12-03 20:54:56.676 CET [69011] LOG:  starting PostgreSQL 18.6 (Homebrew) on aarch64-apple-darwin25.6.0, compiled by Apple clang version 21.0.0 (clang-2100.1.1.101), 64-bit
+2026-12-03 20:54:56.676 CET [69011] LOG:  listening on IPv4 address "127.0.0.1", port 55528
+2026-12-03 20:54:56.676 CET [69011] LOG:  listening on Unix socket "/private/tmp/chat-auth-regression.7tVFNHLw/.s.PGSQL.55528"
+2026-12-03 20:54:56.682 CET [69017] LOG:  database system was shut down at 2026-12-03 20:54:56 CET
+2026-12-03 20:54:56.683 CET [69011] LOG:  database system is ready to accept connections
+2026-12-03 20:54:59.010 CET [69125] ERROR:  duplicate key value violates unique constraint "Message_conversationId_senderId_clientMessageId_key"
+2026-12-03 20:54:59.010 CET [69125] DETAIL:  Key ("conversationId", "senderId", "clientMessageId")=(c36f1be9-9700-4862-8266-286fa06bb67b, 4197042e-160e-483c-b1bd-6931e4697d2c, 1da81089-34d2-4b22-a40e-02099c9a803b) already exists.
+2026-12-03 20:54:59.010 CET [69125] STATEMENT:  INSERT INTO "public"."Message" ("id","conversationId","clientMessageId","senderId","content","createdAt") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Message"."id", "public"."Message"."sequence", "public"."Message"."conversationId", "public"."Message"."clientMessageId", "public"."Message"."senderId", "public"."Message"."content", "public"."Message"."createdAt"
+2026-12-03 20:54:59.046 CET [69125] ERROR:  duplicate key value violates unique constraint "Message_conversationId_senderId_clientMessageId_key"
+2026-12-03 20:54:59.046 CET [69125] DETAIL:  Key ("conversationId", "senderId", "clientMessageId")=(c36f1be9-9700-4862-8266-286fa06bb67b, 4197042e-160e-483c-b1bd-6931e4697d2c, 1da81089-34d2-4b22-a40e-02099c9a803b) already exists.
+2026-12-03 20:54:59.046 CET [69125] STATEMENT:  INSERT INTO "public"."Message" ("id","conversationId","clientMessageId","senderId","content","createdAt") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Message"."id", "public"."Message"."sequence", "public"."Message"."conversationId", "public"."Message"."clientMessageId", "public"."Message"."senderId", "public"."Message"."content", "public"."Message"."createdAt"
+2026-12-03 20:54:59.048 CET [69125] ERROR:  duplicate key value violates unique constraint "Message_conversationId_senderId_clientMessageId_key"
+2026-12-03 20:54:59.048 CET [69125] DETAIL:  Key ("conversationId", "senderId", "clientMessageId")=(c36f1be9-9700-4862-8266-286fa06bb67b, 4197042e-160e-483c-b1bd-6931e4697d2c, 1da81089-34d2-4b22-a40e-02099c9a803b) already exists.
+2026-12-03 20:54:59.048 CET [69125] STATEMENT:  INSERT INTO "public"."Message" ("id","conversationId","clientMessageId","senderId","content","createdAt") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Message"."id", "public"."Message"."sequence", "public"."Message"."conversationId", "public"."Message"."clientMessageId", "public"."Message"."senderId", "public"."Message"."content", "public"."Message"."createdAt"
+2026-12-03 20:54:59.294 CET [69125] ERROR:  duplicate key value violates unique constraint "Message_conversationId_senderId_clientMessageId_key"
+2026-12-03 20:54:59.294 CET [69125] DETAIL:  Key ("conversationId", "senderId", "clientMessageId")=(5342047d-3d95-4dc3-8f02-d33eedc8663b, a74a4c38-6001-48f4-99b8-6bb3233ae177, 57edf433-ef87-43cb-a556-60b997020726) already exists.
+2026-12-03 20:54:59.294 CET [69125] STATEMENT:  INSERT INTO "public"."Message" ("id","conversationId","clientMessageId","senderId","content","createdAt") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Message"."id", "public"."Message"."sequence", "public"."Message"."conversationId", "public"."Message"."clientMessageId", "public"."Message"."senderId", "public"."Message"."content", "public"."Message"."createdAt"
+2026-12-03 20:54:59.295 CET [69125] ERROR:  duplicate key value violates unique constraint "Message_conversationId_senderId_clientMessageId_key"
+2026-12-03 20:54:59.295 CET [69125] DETAIL:  Key ("conversationId", "senderId", "clientMessageId")=(5342047d-3d95-4dc3-8f02-d33eedc8663b, a74a4c38-6001-48f4-99b8-6bb3233ae177, 57edf433-ef87-43cb-a556-60b997020726) already exists.
+2026-12-03 20:54:59.295 CET [69125] STATEMENT:  INSERT INTO "public"."Message" ("id","conversationId","clientMessageId","senderId","content","createdAt") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Message"."id", "public"."Message"."sequence", "public"."Message"."conversationId", "public"."Message"."clientMessageId", "public"."Message"."senderId", "public"."Message"."content", "public"."Message"."createdAt"
+2026-12-03 20:54:59.296 CET [69125] ERROR:  duplicate key value violates unique constraint "Message_conversationId_senderId_clientMessageId_key"
+2026-12-03 20:54:59.296 CET [69125] DETAIL:  Key ("conversationId", "senderId", "clientMessageId")=(5342047d-3d95-4dc3-8f02-d33eedc8663b, a74a4c38-6001-48f4-99b8-6bb3233ae177, 57edf433-ef87-43cb-a556-60b997020726) already exists.
+2026-12-03 20:54:59.296 CET [69125] STATEMENT:  INSERT INTO "public"."Message" ("id","conversationId","clientMessageId","senderId","content","createdAt") VALUES ($1,$2,$3,$4,$5,$6) RETURNING "public"."Message"."id", "public"."Message"."sequence", "public"."Message"."conversationId", "public"."Message"."clientMessageId", "public"."Message"."senderId", "public"."Message"."content", "public"."Message"."createdAt"
+2026-12-03 20:56:39.251 CET [69011] LOG:  received fast shutdown request
+2026-12-03 20:56:39.251 CET [69011] LOG:  aborting any active transactions
+2026-12-03 20:56:39.252 CET [69011] LOG:  background worker "logical replication launcher" (PID 69020) exited with exit code 1
+2026-12-03 20:56:39.252 CET [69015] LOG:  shutting down
+2026-12-03 20:56:39.252 CET [69015] LOG:  checkpoint starting: shutdown immediate
+2026-12-03 20:56:39.262 CET [69015] LOG:  checkpoint complete: wrote 593 buffers (3.6%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.007 s, sync=0.002 s, total=0.010 s; sync files=75, longest=0.001 s, average=0.001 s; distance=6317 kB, estimate=6317 kB; lsn=0/1DB8770, redo lsn=0/1DB8770
+2026-12-03 20:56:39.264 CET [69011] LOG:  database system is shut down

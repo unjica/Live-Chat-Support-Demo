@@ -1,0 +1,47 @@
+
+> live-chat-support-demo-monorepo@2.0.0 test
+> npm test -w backend
+
+
+> live-chat-support-demo-backend@2.0.0 pretest
+> prisma generate
+
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to ./../../live-chat-audit.bwJuRtYh/final/node_modules/@prisma/client in 78ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+
+> live-chat-support-demo-backend@2.0.0 test
+> jest --runInBand
+
+FAIL test/chat.spec.ts
+  ● Test suite failed to run
+
+    [96mtest/chat.spec.ts[0m:[93m553[0m:[93m9[0m - [91merror[0m[90m TS2775: [0mAssertions require every name in the call target to be declared with an explicit type annotation.
+
+    [7m553[0m         check(identity, id);
+    [7m   [0m [91m        ~~~~~[0m
+
+      [96mtest/chat.spec.ts[0m:[93m551[0m:[93m13[0m
+        [7m551[0m       const check = chat.authorizeSocket.bind(chat);
+        [7m   [0m [96m            ~~~~~[0m
+        'check' needs an explicit type annotation.
+
+PASS test/security.spec.ts
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       13 passed, 13 total
+Snapshots:   0 total
+Time:        2.124 s
+Ran all test suites.
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /private/tmp/chat-send-auth.FF7uQN6e/backend
+npm error workspace live-chat-support-demo-backend@2.0.0
+npm error location /private/tmp/chat-send-auth.FF7uQN6e/backend
+npm error command failed
+npm error command sh -c jest --runInBand

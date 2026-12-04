@@ -1,0 +1,44 @@
+
+> live-chat-support-demo-monorepo@2.0.0 build
+> npm run build --workspaces
+
+
+> live-chat-support-demo-frontend@2.0.0 build
+> next build
+
+   ▲ Next.js 15.5.28
+
+   Creating an optimized production build ...
+Failed to compile.
+
+./
+Module not found: Can't resolve '../../live-chat-audit.bwJuRtYh/final/node_modules/next/dist/client/components/builtin/global-not-found.js'
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+> Build failed because of webpack errors
+npm error Lifecycle script `build` failed with error:
+npm error code 1
+npm error path /path/to/research-user/Documents/Live-Chat-Support-Demo-send-authorization/frontend
+npm error workspace live-chat-support-demo-frontend@2.0.0
+npm error location /path/to/research-user/Documents/Live-Chat-Support-Demo-send-authorization/frontend
+npm error command failed
+npm error command sh -c next build
+
+
+> live-chat-support-demo-backend@2.0.0 prebuild
+> prisma generate
+
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to ./../../../../../private/tmp/live-chat-audit.bwJuRtYh/final/node_modules/@prisma/client in 30ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+
+> live-chat-support-demo-backend@2.0.0 build
+> tsc -p tsconfig.json
+

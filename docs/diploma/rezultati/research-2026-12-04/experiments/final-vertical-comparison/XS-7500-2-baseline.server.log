@@ -1,0 +1,67 @@
+{"level":"log","pid":1,"timestamp":1796328570552,"message":"Starting Nest application...","context":"NestFactory"}
+{"level":"log","pid":1,"timestamp":1796328570557,"message":"ConfigHostModule dependencies initialized","context":"InstanceLoader"}
+{"level":"log","pid":1,"timestamp":1796328570557,"message":"ConfigModule dependencies initialized","context":"InstanceLoader"}
+{"level":"log","pid":1,"timestamp":1796328570557,"message":"AppModule dependencies initialized","context":"InstanceLoader"}
+{"level":"log","pid":1,"timestamp":1796328570560,"message":"ChatGateway subscribed to the \"user_join\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328570560,"message":"ChatGateway subscribed to the \"select_conversation\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328570560,"message":"ChatGateway subscribed to the \"mark_read\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328570560,"message":"ChatGateway subscribed to the \"send_message\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328570560,"message":"ChatGateway subscribed to the \"typing_start\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328570561,"message":"ChatGateway subscribed to the \"typing_stop\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328570561,"message":"HealthController {/}:","context":"RoutesResolver"}
+{"level":"log","pid":1,"timestamp":1796328570562,"message":"Mapped {/, GET} route","context":"RouterExplorer"}
+{"level":"log","pid":1,"timestamp":1796328570594,"message":"Nest application successfully started","context":"NestApplication"}
+{"probe":"loop","epochMs":1796328570630,"p95Ms":14.295039,"maxMs":14.295039,"samples":5}
+{"probe":"loop","epochMs":1796328570893,"p95Ms":21.692415,"maxMs":26.607615,"samples":19}
+{"probe":"loop","epochMs":1796328571144,"p95Ms":14.426111,"maxMs":14.884863,"samples":20}
+{"probe":"loop","epochMs":1796328571416,"p95Ms":30.277631,"maxMs":52.854783,"samples":16}
+{"probe":"loop","epochMs":1796328571665,"p95Ms":45.449215,"maxMs":76.873727,"samples":11}
+{"probe":"loop","epochMs":1796328572122,"p95Ms":285.999103,"maxMs":285.999103,"samples":9}
+{"probe":"loop","epochMs":1796328572518,"p95Ms":0.000511,"maxMs":0,"samples":0}
+{"probe":"loop","epochMs":1796328572847,"p95Ms":0.000511,"maxMs":0,"samples":0}
+{"probe":"loop","epochMs":1796328573141,"p95Ms":0.000511,"maxMs":0,"samples":0}
+{"probe":"loop","epochMs":1796328573652,"p95Ms":329.252863,"maxMs":329.252863,"samples":1}
+{"probe":"loop","epochMs":1796328574219,"p95Ms":387.448831,"maxMs":387.448831,"samples":1}
+{"probe":"loop","epochMs":1796328574718,"p95Ms":377.487359,"maxMs":377.487359,"samples":1}
+{"probe":"loop","epochMs":1796328575050,"p95Ms":122.224639,"maxMs":122.224639,"samples":1}
+{"probe":"loop","epochMs":1796328575420,"p95Ms":281.018367,"maxMs":281.018367,"samples":1}
+{"probe":"loop","epochMs":1796328575764,"p95Ms":0.000511,"maxMs":0,"samples":0}
+{"probe":"loop","epochMs":1796328576027,"p95Ms":92.340223,"maxMs":92.340223,"samples":2}
+{"probe":"loop","epochMs":1796328576278,"p95Ms":88.342527,"maxMs":88.342527,"samples":7}
+{"probe":"loop","epochMs":1796328576529,"p95Ms":93.847551,"maxMs":93.847551,"samples":8}
+{"probe":"loop","epochMs":1796328576825,"p95Ms":55.574527,"maxMs":84.869119,"samples":11}
+{"probe":"loop","epochMs":1796328577121,"p95Ms":201.981951,"maxMs":201.981951,"samples":2}
+{"probe":"loop","epochMs":1796328577427,"p95Ms":83.820543,"maxMs":83.820543,"samples":7}
+{"probe":"loop","epochMs":1796328577727,"p95Ms":65.634303,"maxMs":65.634303,"samples":10}
+{"probe":"loop","epochMs":1796328578028,"p95Ms":71.237631,"maxMs":71.237631,"samples":8}
+{"probe":"loop","epochMs":1796328578315,"p95Ms":79.888383,"maxMs":79.888383,"samples":8}
+{"probe":"loop","epochMs":1796328578627,"p95Ms":89.587711,"maxMs":89.587711,"samples":7}
+{"probe":"loop","epochMs":1796328578923,"p95Ms":80.674815,"maxMs":80.674815,"samples":9}
+{"probe":"loop","epochMs":1796328579428,"p95Ms":271.843327,"maxMs":271.843327,"samples":9}
+{"probe":"loop","epochMs":1796328579735,"p95Ms":87.293951,"maxMs":87.293951,"samples":3}
+{"probe":"loop","epochMs":1796328580015,"p95Ms":68.812799,"maxMs":68.812799,"samples":8}
+{"probe":"loop","epochMs":1796328580324,"p95Ms":71.499775,"maxMs":71.499775,"samples":7}
+{"probe":"loop","epochMs":1796328580627,"p95Ms":67.010559,"maxMs":67.010559,"samples":10}
+{"probe":"loop","epochMs":1796328580927,"p95Ms":72.941567,"maxMs":72.941567,"samples":7}
+{"probe":"loop","epochMs":1796328581225,"p95Ms":61.636607,"maxMs":88.080383,"samples":12}
+{"probe":"loop","epochMs":1796328581519,"p95Ms":88.604671,"maxMs":88.604671,"samples":5}
+{"probe":"loop","epochMs":1796328581825,"p95Ms":67.043327,"maxMs":67.043327,"samples":10}
+{"probe":"loop","epochMs":1796328582130,"p95Ms":62.881791,"maxMs":67.305471,"samples":17}
+{"probe":"loop","epochMs":1796328582380,"p95Ms":13.336575,"maxMs":68.091903,"samples":15}
+{"probe":"loop","epochMs":1796328582630,"p95Ms":23.216127,"maxMs":64.356351,"samples":15}
+{"probe":"loop","epochMs":1796328582951,"p95Ms":163.184639,"maxMs":163.184639,"samples":4}
+{"probe":"loop","epochMs":1796328583222,"p95Ms":62.423039,"maxMs":62.423039,"samples":9}
+{"probe":"loop","epochMs":1796328583521,"p95Ms":19.251199,"maxMs":58.949631,"samples":15}
+{"probe":"loop","epochMs":1796328583771,"p95Ms":26.034175,"maxMs":46.071807,"samples":16}
+{"probe":"loop","epochMs":1796328584047,"p95Ms":120.455167,"maxMs":120.455167,"samples":9}
+{"probe":"loop","epochMs":1796328584325,"p95Ms":75.890687,"maxMs":75.890687,"samples":7}
+{"probe":"loop","epochMs":1796328584575,"p95Ms":54.525951,"maxMs":56.885247,"samples":13}
+{"probe":"loop","epochMs":1796328584834,"p95Ms":66.879487,"maxMs":66.879487,"samples":8}
+{"probe":"loop","epochMs":1796328585137,"p95Ms":84.279295,"maxMs":84.279295,"samples":7}
+{"probe":"loop","epochMs":1796328585424,"p95Ms":53.116927,"maxMs":53.444607,"samples":16}
+{"probe":"loop","epochMs":1796328585723,"p95Ms":12.853247,"maxMs":58.720255,"samples":17}
+{"probe":"loop","epochMs":1796328585974,"p95Ms":77.332479,"maxMs":77.332479,"samples":9}
+{"probe":"loop","epochMs":1796328586225,"p95Ms":63.799295,"maxMs":64.520191,"samples":12}
+{"probe":"loop","epochMs":1796328586524,"p95Ms":77.201407,"maxMs":77.201407,"samples":10}
+{"probe":"loop","epochMs":1796328586776,"p95Ms":15.515647,"maxMs":16.007167,"samples":20}
+{"probe":"loop","epochMs":1796328587030,"p95Ms":16.007167,"maxMs":16.367615,"samples":18}

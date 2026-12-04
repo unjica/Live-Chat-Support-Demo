@@ -1,0 +1,79 @@
+diff --git a/backend/src/main.ts b/backend/src/main.ts
+index c490c76..b0171a4 100644
+--- a/backend/src/main.ts
++++ b/backend/src/main.ts
+@@ -5,8 +5,10 @@ import { ConsoleLogger, INestApplicationContext } from "@nestjs/common";
+ import { ServerOptions } from "socket.io";
+ import { AppModule } from "./app.module";
+ import { clientIpHeader, resolveClientIp, securityHeaders, trustedProxyHops } from "./security";
++import { HandshakeBuckets } from "./handshake-buckets";
++
+ export class OriginAdapter extends IoAdapter {
+-  private attempts = new Map<string, { count: number; reset: number }>();
++  private attempts = new HandshakeBuckets();
+   constructor(
+     app: INestApplicationContext,
+     private readonly hops = trustedProxyHops(),
+@@ -30,17 +32,14 @@ export class OriginAdapter extends IoAdapter {
+         done: (err: string | null, ok: boolean) => void,
+       ) => {
+         const now = Date.now();
+-        for (const [ip, bucket] of this.attempts) {
+-          if (bucket.reset <= now) this.attempts.delete(ip);
+-        }
++        this.attempts.cleanup(now);
+         // Forwarding headers are only honoured when explicitly configured
+         // (CLIENT_IP_HEADER or TRUST_PROXY_HOPS); otherwise the socket peer is used.
+         const ip = resolveClientIp(req.socket.remoteAddress, req.headers, this.hops, this.ipHeader);
+         let bucket = this.attempts.get(ip);
+         if (!bucket) {
+           if (this.attempts.size >= 10000) return done(null, false);
+-          bucket = { count: 0, reset: now + 60000 };
+-          this.attempts.set(ip, bucket);
++          bucket = this.attempts.add(ip, now + 60000);
+         }
+         done(null, ++bucket.count <= 60 && (!req.headers.origin || origins.includes(req.headers.origin)));
+       },
+diff --git a/backend/test/security.spec.ts b/backend/test/security.spec.ts
+index 604e6d4..8712325 100644
+--- a/backend/test/security.spec.ts
++++ b/backend/test/security.spec.ts
+@@ -147,3 +147,38 @@ describe("connection rate limit and headers (integration)", () => {
+     }
+   });
+ });
++
++test("expiry cleanup matches the scan with repeated IPs, capacity and non-monotonic timestamps", async () => {
++  const { HandshakeBuckets } = await import("../src/handshake-buckets");
++  const baseline = new Map<string, { count: number; reset: number }>();
++  const optimized = new HandshakeBuckets();
++  let mismatches = 0;
++  function compare(ip: string, now: number, validOrigin = true) {
++    for (const [id, bucket] of baseline)
++      if (bucket.reset <= now) baseline.delete(id);
++    optimized.cleanup(now);
++    let old = baseline.get(ip);
++    let next = optimized.get(ip);
++    if (!old && baseline.size < 10000) {
++      old = { count: 0, reset: now + 60000 };
++      baseline.set(ip, old);
++    }
++    if (!next && optimized.size < 10000) next = optimized.add(ip, now + 60000);
++    const a = !!old && ++old.count <= 60 && validOrigin;
++    const b = !!next && ++next.count <= 60 && validOrigin;
++    if (a !== b || baseline.size !== optimized.size || old?.reset !== next?.reset ||
++        old?.count !== next?.count) mismatches++;
++    return b;
++  }
++
++  expect(compare("first", 2000)).toBe(true);
++  for (let i = 0; i < 9999; i++) compare(String(i), 1000);
++  expect(compare("overflow", 60999)).toBe(false);
++  for (let i = 0; i < 59; i++) compare("first", 60999, i !== 0);
++  expect(compare("first", 61000)).toBe(false);
++  expect(compare("overflow", 61000)).toBe(true);
++  expect(compare("first", 61999)).toBe(false);
++  expect(compare("first", 62000)).toBe(true);
++  for (let i = 0; i < 2000; i++) compare(String(i % 71), 62000 + (i * 1703) % 120000, i % 5 !== 0);
++  expect(mismatches).toBe(0);
++});

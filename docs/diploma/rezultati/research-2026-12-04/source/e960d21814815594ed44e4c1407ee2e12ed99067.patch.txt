@@ -1,0 +1,296 @@
+diff --git a/frontend/src/app/admin/page.tsx b/frontend/src/app/admin/page.tsx
+index 787d824..716b0ba 100644
+--- a/frontend/src/app/admin/page.tsx
++++ b/frontend/src/app/admin/page.tsx
+@@ -23,6 +23,7 @@ export default function AdminPage() {
+     selectedVisitorId: selectedVisitor,
+     conversations,
+     conversationMeta,
++    newestInboundSequence,
+     presenceNotices,
+     isChatFocused,
+     setIsChatFocused,
+@@ -82,15 +83,7 @@ export default function AdminPage() {
+     selectedVisitor && onlineVisitors.has(selectedVisitor),
+   );
+ 
+-  const allMessages = useMemo(() => {
+-    return Object.values(conversations).flat();
+-  }, [conversations]);
+-
+-  const { resetUnreadCount } = useMessageNotifications(
+-    allMessages,
+-    isChatFocused,
+-    user?.id,
+-  );
++  const { resetUnreadCount } = useMessageNotifications(isChatFocused, user?.id);
+ 
+   const [secret, setSecret] = useState("");
+   useEffect(() => disconnectSocket, []);
+@@ -200,12 +193,8 @@ export default function AdminPage() {
+                 : null;
+             const readSeq =
+               conversationMeta[visitorId]?.operatorLastReadSequence ?? null;
+-            const unreadFromLoaded = conversation.some(
+-              (m) =>
+-                m.senderId !== "operator" &&
+-                m.senderId !== user?.id &&
+-                (readSeq == null || (m.sequence || 0) > readSeq),
+-            );
++            const lastInbound = newestInboundSequence[visitorId] ?? -1;
++            const unreadFromLoaded = lastInbound >= 0 && (readSeq == null || lastInbound > readSeq);
+             const meta = conversationMeta[visitorId];
+             const unreadFromMeta =
+               meta?.lastSenderId &&
+diff --git a/frontend/src/components/visitor/ChatWidget.tsx b/frontend/src/components/visitor/ChatWidget.tsx
+index a6024db..afd4cb4 100644
+--- a/frontend/src/components/visitor/ChatWidget.tsx
++++ b/frontend/src/components/visitor/ChatWidget.tsx
+@@ -13,12 +13,8 @@ export function ChatWidget() {
+   const conversationId = useConnectionStore((s) => s.conversationId);
+   const status = useConnectionStore((s) => s.status);
+   const [isOpen, setIsOpen] = useState(false);
+-  const { user, messages } = useChatStore();
+-  const { unreadCount, resetUnreadCount } = useMessageNotifications(
+-    messages,
+-    isOpen,
+-    user?.id,
+-  );
++  const user = useChatStore((s) => s.user);
++  const { unreadCount, resetUnreadCount } = useMessageNotifications(isOpen, user?.id);
+ 
+   // Reset unread count when chat is opened
+   useEffect(() => {
+diff --git a/frontend/src/hooks/useMessageNotifications.ts b/frontend/src/hooks/useMessageNotifications.ts
+index b48c846..8014c1d 100644
+--- a/frontend/src/hooks/useMessageNotifications.ts
++++ b/frontend/src/hooks/useMessageNotifications.ts
+@@ -1,49 +1,23 @@
+ 'use client';
+ 
+-import { useEffect, useState, useCallback, useRef } from 'react';
+-import { Message, UserRole } from '@/types';
++import { useEffect, useState, useCallback } from 'react';
++import { UserRole } from '@/types';
+ import { useSound } from '@/hooks/useSound';
+ import { useChatStore } from '@/store/chatStore';
+ 
+-/**
+- * Track unread message count and optionally play a sound when new messages arrive.
+- *
+- * @param messages - Current thread messages (flat list or derived).
+- * @param isChatFocused - When false (admin), still notifies on inbound messages.
+- * @param userId - Current user id; used to detect messages from others.
+- * @returns `{ unreadCount, resetUnreadCount }`.
+- */
+-export function useMessageNotifications(
+-  messages: Message[],
+-  isChatFocused: boolean,
+-  userId?: string
+-) {
++/** Notify once for each new live message. History loads do not generate alerts. */
++export function useMessageNotifications(isChatFocused: boolean, userId?: string) {
+   const [unreadCount, setUnreadCount] = useState(0);
+   const { playSound, hasInteracted } = useSound();
+-  const { user } = useChatStore();
+-  const lastSeenId = useRef<string | null>(null);
+-
+-  useEffect(() => {
+-    if (!userId || messages.length === 0) return;
+-
+-    const lastMessage = messages[messages.length - 1];
+-    if (!lastMessage || lastMessage.id === lastSeenId.current) return;
+-    lastSeenId.current = lastMessage.id;
+-
+-    const isNewMessage = lastMessage.senderId !== userId;
+-    const isVisitor = user?.role === UserRole.VISITOR;
+-    
+-    // For visitors: play sound on any admin message
+-    // For admin: play sound only when chat is not focused
+-    const shouldNotify = isNewMessage && (!isChatFocused || isVisitor);
+-
+-    if (shouldNotify) {
+-      setUnreadCount(prev => prev + 1);
+-      if (hasInteracted) {
+-        playSound();
+-      }
+-    }
+-  }, [messages, isChatFocused, userId, playSound, hasInteracted, user?.role]);
++  const role = useChatStore((s) => s.user?.role);
++
++  useEffect(() => useChatStore.subscribe((state, previous) => {
++    const message = state.liveNotification;
++    if (!userId || !message || message === previous.liveNotification || message.senderId === userId) return;
++    if (isChatFocused && role !== UserRole.VISITOR) return;
++    setUnreadCount((count) => count + 1);
++    if (hasInteracted) playSound();
++  }), [isChatFocused, userId, role, playSound, hasInteracted]);
+ 
+   const resetUnreadCount = useCallback(() => {
+     setUnreadCount(0);
+diff --git a/frontend/src/store/chatStore.ts b/frontend/src/store/chatStore.ts
+index cdf3725..434d1d8 100644
+--- a/frontend/src/store/chatStore.ts
++++ b/frontend/src/store/chatStore.ts
+@@ -23,6 +23,8 @@ interface ChatState {
+   messages: Message[];
+   user: User | null;
+   conversations: Record<string, Message[]>;
++  newestInboundSequence: Record<string, number>;
++  liveNotification: Message | null;
+   conversationMeta: Record<string, ConversationMeta>;
+   presenceNotices: Record<string, PresenceNotice[]>;
+   onlineVisitors: Set<string>;
+@@ -45,13 +47,55 @@ interface ChatState {
+   addPresenceNotice: (conversationId: string, kind: "left" | "returned") => void;
+   clearChat: () => void;
+ }
+-const merge = (existing: Message[], incoming: Message[]) =>
+-  [...new Map([...existing, ...incoming].map((message) => [message.id, message])).values()]
+-    .sort((a, b) => (a.sequence ?? 0) - (b.sequence ?? 0));
++const indexes = new WeakMap<Message[], Map<string, Message>>();
++function indexOf(messages: Message[]) {
++  let index = indexes.get(messages);
++  if (!index) {
++    index = new Map(messages.map((message) => [message.id, message]));
++    indexes.set(messages, index);
++  }
++  return index;
++}
++function sameMessage(a: Message, b: Message) {
++  return a.id === b.id && a.sequence === b.sequence && a.conversationId === b.conversationId &&
++    a.senderId === b.senderId && a.content === b.content && a.timestamp === b.timestamp && a.status === b.status;
++}
++function merge(existing: Message[], incoming: Message[]) {
++  const index = new Map(indexOf(existing));
++  for (const message of incoming) {
++    const previous = index.get(message.id);
++    if (!previous || !sameMessage(previous, message)) index.set(message.id, message);
++  }
++  const messages = [...index.values()].sort((a, b) => (a.sequence ?? 0) - (b.sequence ?? 0));
++  indexes.set(messages, index);
++  return messages;
++}
++function threadPatch(state: ChatState, id: string, messages: Message[], inbound: number) {
++  if (state.role !== UserRole.ADMIN) return { messages };
++  const last = messages.at(-1);
++  const meta = state.conversationMeta[id];
++  return {
++    conversations: { ...state.conversations, [id]: messages },
++    newestInboundSequence: state.newestInboundSequence[id] === inbound
++      ? state.newestInboundSequence : { ...state.newestInboundSequence, [id]: inbound },
++    conversationMeta: last && (last.sequence ?? 0) >= (meta?.lastSequence ?? 0) ? {
++      ...state.conversationMeta,
++      [id]: { ...meta, id, lastActivityAt: last.timestamp, lastPreview: last.content,
++        lastSenderId: last.senderId, lastSequence: last.sequence },
++    } : state.conversationMeta,
++  };
++}
++function inboundSequence(messages: Message[]) {
++  for (let i = messages.length - 1; i >= 0; i--)
++    if (messages[i].senderId !== "operator") return messages[i].sequence ?? 0;
++  return -1;
++}
+ export const useChatStore = create<ChatState>((set, get) => ({
+   messages: [],
+   user: null,
+   conversations: {},
++  newestInboundSequence: {},
++  liveNotification: null,
+   conversationMeta: {},
+   presenceNotices: {},
+   onlineVisitors: new Set(),
+@@ -62,40 +106,46 @@ export const useChatStore = create<ChatState>((set, get) => ({
+   setUser: (user) => set({ user, role: user.role }),
+   setRole: (role) => set({ role }),
+   sendMessage: (message) => sendChatMessage(message),
+-  receiveMessage: (m) => {
+-    get().setTypingUser(m.senderId, false);
+-    if (get().user?.role === UserRole.ADMIN)
+-      get().setTypingUser(m.conversationId, false);
+-    get().mergeHistory(m.conversationId, [m]);
+-  },
+-  mergeHistory: (id, incoming, oldest) =>
++  receiveMessage: (m) =>
+     set((s) => {
+-      if (s.role !== UserRole.ADMIN)
+-        return { messages: merge(s.messages, incoming) };
+-      const existing = s.conversations[id] || [];
+-      const messages = merge(
+-        oldest === undefined ? existing : existing.filter((m) => (m.sequence ?? 0) >= oldest),
+-        incoming,
+-      );
+-      const last = messages.at(-1);
+-      const meta = s.conversationMeta[id];
++      const admin = s.role === UserRole.ADMIN;
++      const existing = (admin ? s.conversations[m.conversationId] : s.messages) ?? [];
++      const index = indexOf(existing);
++      const previous = index.get(m.id);
++      if (previous && sameMessage(previous, m)) return s;
++      const append = !previous && (existing.length === 0 || (m.sequence ?? 0) > (existing.at(-1)?.sequence ?? 0));
++      const messages = append ? [...existing, m] : merge(existing, [m]);
++      if (append) {
++        index.set(m.id, m);
++        indexes.set(messages, index);
++      }
++      const inbound = append ? Math.max(s.newestInboundSequence[m.conversationId] ?? -1,
++        m.senderId === "operator" ? -1 : (m.sequence ?? 0)) : inboundSequence(messages);
++      let typingUserIds = s.typingUserIds;
++      if (typingUserIds.has(m.senderId) || (admin && typingUserIds.has(m.conversationId))) {
++        typingUserIds = new Set(typingUserIds);
++        typingUserIds.delete(m.senderId);
++        if (admin) typingUserIds.delete(m.conversationId);
++      }
+       return {
+-        conversations: { ...s.conversations, [id]: messages },
+-        conversationMeta: last && (last.sequence ?? 0) >= (meta?.lastSequence ?? 0)
+-          ? {
+-              ...s.conversationMeta,
+-              [id]: {
+-                ...meta,
+-                id,
+-                lastActivityAt: last.timestamp,
+-                lastPreview: last.content,
+-                lastSenderId: last.senderId,
+-                lastSequence: last.sequence,
+-              },
+-            }
+-          : s.conversationMeta,
++        ...threadPatch(s, m.conversationId, messages, inbound),
++        typingUserIds,
++        liveNotification: previous ? s.liveNotification : m,
+       };
+     }),
++  mergeHistory: (id, incoming, oldest) =>
++    set((s) => {
++      const admin = s.role === UserRole.ADMIN;
++      const existing = (admin ? s.conversations[id] : s.messages) ?? [];
++      const retained = admin && oldest !== undefined
++        ? existing.filter((m) => (m.sequence ?? 0) >= oldest) : existing;
++      if (retained.length === existing.length && incoming.every((m) => {
++        const previous = indexOf(existing).get(m.id);
++        return previous && sameMessage(previous, m);
++      })) return s;
++      const messages = merge(retained, incoming);
++      return threadPatch(s, id, messages, admin ? inboundSequence(messages) : -1);
++    }),
+   setSelectedVisitorId: (selectedVisitorId) =>
+     set({ selectedVisitorId, typingUserIds: new Set() }),
+   setIsChatFocused: (isChatFocused) => set({ isChatFocused }),
+@@ -109,6 +159,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
+   setOnlineVisitors: (ids) => set({ onlineVisitors: new Set(ids) }),
+   setTypingUser: (id, typing) =>
+     set((s) => {
++      if (s.typingUserIds.has(id) === typing) return s;
+       const ids = new Set(s.typingUserIds);
+       if (typing) ids.add(id);
+       else ids.delete(id);
+@@ -167,6 +218,8 @@ export const useChatStore = create<ChatState>((set, get) => ({
+     set({
+       messages: [],
+       conversations: {},
++      newestInboundSequence: {},
++      liveNotification: null,
+       conversationMeta: {},
+       presenceNotices: {},
+       typingUserIds: new Set(),

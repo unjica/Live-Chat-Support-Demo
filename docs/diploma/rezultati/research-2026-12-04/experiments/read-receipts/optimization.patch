@@ -1,0 +1,326 @@
+diff --git a/backend/src/chat.gateway.ts b/backend/src/chat.gateway.ts
+index bfd25b0..a7a53bb 100644
+--- a/backend/src/chat.gateway.ts
++++ b/backend/src/chat.gateway.ts
+@@ -206,9 +206,10 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
+     // The client acknowledges receipt, bounded by messages offered on this connection.
+     if (user?.role === "admin" && sequence > (this.offeredSequences.get(s)?.get(conversationId) ?? 0))
+       throw new Error("Read sequence was not offered");
+-    const marked = await this.chat.markRead(user, conversationId, sequence);
+-    this.server.to("operators").emit("conversation_read", marked);
+-    return { ok: true, ...marked };
++    const { advanced, operatorLastReadSequence } = await this.chat.markRead(user, conversationId, sequence);
++    if (advanced)
++      this.server.to("operators").emit("conversation_read", { conversationId, operatorLastReadSequence: sequence });
++    return { ok: true, conversationId, operatorLastReadSequence };
+   }
+   @SubscribeMessage("send_message")
+   async send(@ConnectedSocket() s: Socket, @MessageBody() raw: unknown) {
+diff --git a/backend/src/chat.service.ts b/backend/src/chat.service.ts
+index e002fa4..aebabdb 100644
+--- a/backend/src/chat.service.ts
++++ b/backend/src/chat.service.ts
+@@ -140,7 +140,7 @@ export class ChatService {
+       });
+       if (!received) throw new Error("Invalid read sequence");
+     }
+-    await this.db.conversation.updateMany({
++    const { count } = await this.db.conversation.updateMany({
+       where: {
+         id: conversationId,
+         OR: [
+@@ -155,7 +155,7 @@ export class ChatService {
+       select: { operatorLastReadSequence: true },
+     });
+     return {
+-      conversationId,
++      advanced: count > 0,
+       operatorLastReadSequence: row.operatorLastReadSequence ?? sequence,
+     };
+   }
+diff --git a/backend/test/chat.spec.ts b/backend/test/chat.spec.ts
+index 7378da9..1ffbdf4 100644
+--- a/backend/test/chat.spec.ts
++++ b/backend/test/chat.spec.ts
+@@ -421,7 +421,8 @@ test("conversation list sorts by activity; mark-read persists and syncs without
+   const conversationId = older.r.identity.conversationId;
+   const otherOperator = await connect();
+   await ack(otherOperator, "user_join", { role: "admin", secret });
+-  const readBroadcast = new Promise((resolve) => otherOperator.once("conversation_read", resolve));
++  const broadcasts: unknown[] = [];
++  otherOperator.on("conversation_read", (item) => broadcasts.push(item));
+   const selected = await ack(op, "select_conversation", { conversationId });
+   expect(selected.ok).toBe(true);
+   expect(selected.operatorLastReadSequence).toBeUndefined();
+@@ -434,15 +435,24 @@ test("conversation list sorts by activity; mark-read persists and syncs without
+       data: { conversationId, senderId: older.r.identity.id, clientMessageId: randomUUID(), content: "not delivered" },
+     });
+     const mark = { conversationId, operatorLastReadSequence: sequence };
++    const readBroadcast = new Promise((resolve) => otherOperator.once("conversation_read", resolve));
+     expect(await ack(op, "mark_read", { conversationId, sequence })).toEqual({ ok: true, ...mark });
+     expect(await readBroadcast).toEqual(mark);
+     expect(await ack(otherOperator, "mark_read", { conversationId, sequence: 0 })).toEqual({ ok: true, ...mark });
++    expect((await ack(otherOperator, "mark_read", { conversationId, sequence })).ok).toBe(false);
++    // Offer only the known sequence, excluding the deliberately unseen row.
++    await ack(otherOperator, "select_conversation", { conversationId, cursor: unseen.sequence });
++    const retry = await Promise.all([op, otherOperator].map((socket) =>
++      ack(socket, "mark_read", { conversationId, sequence }),
++    ));
++    expect(retry).toEqual([{ ok: true, ...mark }, { ok: true, ...mark }]);
++    // The operator's subsequent ACK follows any earlier broadcast on this socket.
++    expect(broadcasts).toEqual([mark]);
+     expect((await ack(op, "mark_read", { conversationId })).ok).toBe(false);
+     expect((await ack(op, "mark_read", { conversationId, sequence: unseen.sequence })).ok).toBe(false);
+-    expect((await ack(otherOperator, "mark_read", { conversationId, sequence })).ok).toBe(false);
+     const foreign = list.find((c) => c.id === newer.r.identity.conversationId)!.lastMessage!.sequence;
+     expect((await ack(op, "mark_read", { conversationId, sequence: foreign })).ok).toBe(false);
+-    expect(history).not.toHaveBeenCalled();
++    expect(history).toHaveBeenCalledTimes(1);
+     const again = await service.list();
+     expect(again.find((c) => c.id === conversationId)?.operatorLastReadSequence)
+       .toBe(mark.operatorLastReadSequence);
+diff --git a/e2e/chat.spec.ts b/e2e/chat.spec.ts
+index 5459182..9268106 100644
+--- a/e2e/chat.spec.ts
++++ b/e2e/chat.spec.ts
+@@ -379,3 +379,91 @@ test("operator receives a targeted update for a visitor joining after login", as
+     await db.$disconnect();
+   }
+ });
++
++test("read receipts coalesce delayed ACKs, retry rate limits and recover after disconnect", async ({ browser }) => {
++  const ops = await browser.newContext();
++  const visitors = await browser.newContext();
++  const db = new PrismaClient();
++  let token: string | null = null;
++  let upgraded = false;
++  let armed = false;
++  let limited = false;
++  let disconnectNext = false;
++  let release: (() => void) | undefined;
++  const receipts: number[] = [];
++  try {
++    await ops.routeWebSocket("ws://127.0.0.1:43101/**", (route) => {
++      const server = route.connectToServer();
++      let firstAck: string | undefined;
++      route.onMessage((message) => {
++        if (message === "5") upgraded = true;
++        const mark = typeof message === "string" && /^42(\d+)\["mark_read",(.+)\]$/.exec(message);
++        if (armed && mark) {
++          receipts.push(JSON.parse(mark[2]).sequence);
++          if (disconnectNext) {
++            disconnectNext = false;
++            void route.close({ code: 1012, reason: "reconnect test" });
++            return;
++          }
++          if (receipts.length === 1) firstAck = mark[1];
++          else if (!limited) {
++            limited = true;
++            route.send(`43${mark[1]}[{"ok":false,"code":"RATE_LIMITED","retryAfterMs":60}]`);
++            return;
++          }
++        }
++        server.send(message);
++      });
++      server.onMessage((message) => {
++        if (firstAck && typeof message === "string" && message.startsWith(`43${firstAck}[`)) {
++          firstAck = undefined;
++          release = () => route.send(message);
++        } else route.send(message);
++      });
++    });
++    const visitor = await visitors.newPage();
++    await visitor.goto("/visitor");
++    await expect.poll(async () => {
++      token = await visitor.evaluate(() => localStorage.getItem("chat-token"));
++      return token;
++    }).toBeTruthy();
++    await visitor.getByRole("button", { name: "Open chat" }).click();
++    const conversation = await db.conversation.findUniqueOrThrow({
++      where: { tokenHash: createHash("sha256").update(token!).digest("hex") },
++    });
++    const operator = await ops.newPage();
++    await loginOperator(operator);
++    await expect.poll(() => upgraded).toBe(true);
++    await operator.locator(`[data-conversation-id="${conversation.id}"]`).click();
++    await expect(composer(operator)).toBeEnabled();
++    armed = true;
++    await send(visitor, "first receipt");
++    await expect.poll(() => Boolean(release)).toBe(true);
++    await send(visitor, "pending receipt");
++    await send(visitor, "highest pending receipt");
++    await expect(operator.getByTestId("message-content").last()).toHaveText("highest pending receipt");
++    expect(receipts).toHaveLength(1);
++    release!();
++
++    const latest = async () => (await db.message.findFirstOrThrow({
++      where: { conversationId: conversation.id }, orderBy: { sequence: "desc" },
++    })).sequence;
++    const persisted = async () => (await db.conversation.findUniqueOrThrow({
++      where: { id: conversation.id },
++    })).operatorLastReadSequence;
++    const highest = await latest();
++    await expect.poll(persisted).toBe(highest);
++    expect(receipts.slice(1)).toEqual([highest, highest]);
++    disconnectNext = true;
++    await send(visitor, "receipt interrupted before persistence");
++    const interrupted = await latest();
++    await expect.poll(persisted).toBe(interrupted);
++    await expect(operator.getByTestId("message-content").last()).toHaveText("receipt interrupted before persistence");
++    expect(receipts.slice(-2)).toEqual([interrupted, interrupted]);
++  } finally {
++    await visitors.close();
++    await ops.close();
++    if (token) await db.conversation.deleteMany({ where: { tokenHash: createHash("sha256").update(token).digest("hex") } });
++    await db.$disconnect();
++  }
++});
+diff --git a/frontend/src/lib/socket.ts b/frontend/src/lib/socket.ts
+index ddcb4c3..8c1b103 100644
+--- a/frontend/src/lib/socket.ts
++++ b/frontend/src/lib/socket.ts
+@@ -36,6 +36,8 @@ function afterSnapshot(apply: () => void) {
+ }
+ const checkpoints = new Map<string, number>();
+ const synchronized = new Set<string>();
++const offeredReads = new Map<string, number>();
++const readRequests = new Map<string, { pending: number; inFlight: Promise<void> }>();
+ let credentials: {
+   role: "visitor" | "admin";
+   token?: string;
+@@ -163,6 +165,8 @@ export function initializeSocket() {
+     generation++;
+     beforeJoin = [];
+     synchronized.clear();
++    offeredReads.clear();
++    readRequests.clear();
+     useConnectionStore.setState((s) => ({
+       history: Object.fromEntries(
+         Object.entries(s.history).map(([id, page]) => [id, { ...page, loading: false, paused: false, recovery: undefined }]),
+@@ -276,21 +280,66 @@ export function disconnectSocket() {
+   useChatStore.getState().clearChat();
+   useChatStore.setState({ user: null });
+ }
+-async function persistRead(id: string) {
+-  const currentGeneration = generation;
++function persistRead(id: string) {
+   const sequence = checkpoints.get(id);
+-  if (sequence === undefined) return;
+-  const reply = await request("mark_read", { conversationId: id, sequence });
+-  if (currentGeneration !== generation || !reply.ok) return;
+-  if (typeof reply.operatorLastReadSequence === "number")
+-    useChatStore
+-      .getState()
+-      .setOperatorLastRead(id, reply.operatorLastReadSequence);
++  if (sequence === undefined || !synchronized.has(id) || !useConnectionStore.getState().ready)
++    return;
++  const queued = readRequests.get(id);
++  if (queued) {
++    queued.pending = Math.max(queued.pending, sequence);
++    return queued.inFlight;
++  }
++
++  const currentGeneration = generation;
++  const receipt = {
++    pending: sequence,
++    inFlight: Promise.resolve().then(async () => {
++      while (currentGeneration === generation &&
++          receipt.pending > (useChatStore.getState().conversationMeta[id]?.operatorLastReadSequence ?? 0)) {
++        const requested = receipt.pending;
++        if (requested > (offeredReads.get(id) ?? 0)) {
++          // A receipt pending on the old socket must be offered again on this socket.
++          const page = await request("select_conversation", {
++            conversationId: id,
++            after: requested - 1,
++            ...(requested < 2147483647 ? { cursor: requested + 1 } : {}),
++          });
++          if (currentGeneration !== generation) return;
++          if (await waitForReadLimit(page)) continue;
++          if (currentGeneration !== generation || !page.ok ||
++              !page.history?.some((message) => message.sequence === requested)) return;
++          noteReadOffer(id, requested);
++        }
++        const reply = await request("mark_read", { conversationId: id, sequence: requested });
++        if (currentGeneration !== generation) return;
++        if (await waitForReadLimit(reply)) continue;
++        if (currentGeneration !== generation || !reply.ok ||
++            typeof reply.operatorLastReadSequence !== "number" ||
++            reply.operatorLastReadSequence < requested) return;
++        useChatStore.getState().setOperatorLastRead(id, reply.operatorLastReadSequence);
++      }
++    }).finally(() => {
++      if (readRequests.get(id) === receipt) readRequests.delete(id);
++    }),
++  };
++  readRequests.set(id, receipt);
++  return receipt.inFlight;
++}
++async function waitForReadLimit(reply: Reply) {
++  if (reply.code !== "RATE_LIMITED" || typeof reply.retryAfterMs !== "number" ||
++      reply.retryAfterMs <= 0 || reply.retryAfterMs > 60000) return false;
++  await new Promise((resolve) => setTimeout(resolve, reply.retryAfterMs));
++  return true;
++}
++function noteReadOffer(id: string, sequence: number) {
++  offeredReads.set(id, Math.max(offeredReads.get(id) ?? 0, sequence));
+ }
+ function resetHistory() {
+   beforeJoin = [];
+   checkpoints.clear();
+   synchronized.clear();
++  offeredReads.clear();
++  readRequests.clear();
+   useConnectionStore.setState({ history: {} });
+ }
+ function updateHistory(id: string, patch: Partial<HistoryState>) {
+@@ -305,6 +354,7 @@ function receiveLive(message: Message) {
+   const state = useChatStore.getState();
+   const id = message.conversationId;
+   state.receiveMessage(message);
++  if (state.role === UserRole.ADMIN) noteReadOffer(id, message.sequence ?? 0);
+   if (!synchronized.has(id)) return;
+   rememberSequence(id, message.sequence ?? 0);
+   if (state.role === UserRole.ADMIN && state.selectedVisitorId === id)
+@@ -348,6 +398,8 @@ async function synchronizeHistory(id: string, initial?: Reply) {
+       useErrorStore.getState().setError(reply.error || "Could not load history");
+       return false;
+     }
++    if (useChatStore.getState().role === UserRole.ADMIN)
++      noteReadOffer(id, reply.history?.at(-1)?.sequence ?? 0);
+     messages.push(...(reply.history ?? []));
+     cursor = reply.nextCursor ?? undefined;
+   } while (after !== undefined && reply.hasMore && cursor !== undefined);
+diff --git a/frontend/src/store/chatStore.ts b/frontend/src/store/chatStore.ts
+index 6b82ff6..cdf3725 100644
+--- a/frontend/src/store/chatStore.ts
++++ b/frontend/src/store/chatStore.ts
+@@ -134,19 +134,17 @@ export const useChatStore = create<ChatState>((set, get) => ({
+       return { conversationMeta };
+     }),
+   setOperatorLastRead: (id, sequence) =>
+-    set((s) => ({
+-      conversationMeta: {
+-        ...s.conversationMeta,
+-        [id]: {
+-          ...(s.conversationMeta[id] || { id }),
+-          id,
+-          operatorLastReadSequence: Math.max(
+-            s.conversationMeta[id]?.operatorLastReadSequence ?? 0,
+-            sequence,
+-          ),
++    set((s) => {
++      const current = s.conversationMeta[id];
++      if (typeof current?.operatorLastReadSequence === "number" &&
++          current.operatorLastReadSequence >= sequence) return s;
++      return {
++        conversationMeta: {
++          ...s.conversationMeta,
++          [id]: { ...current, id, operatorLastReadSequence: sequence },
+         },
+-      },
+-    })),
++      };
++    }),
+   addPresenceNotice: (conversationId, kind) =>
+     set((s) => {
+       const notice: PresenceNotice = {

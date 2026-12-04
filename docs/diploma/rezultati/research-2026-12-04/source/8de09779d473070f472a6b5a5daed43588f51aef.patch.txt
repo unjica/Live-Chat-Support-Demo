@@ -1,0 +1,41 @@
+diff --git a/frontend/src/components/shared/OlderMessagesButton.tsx b/frontend/src/components/shared/OlderMessagesButton.tsx
+index 3a126f9..9cdc279 100644
+--- a/frontend/src/components/shared/OlderMessagesButton.tsx
++++ b/frontend/src/components/shared/OlderMessagesButton.tsx
+@@ -3,19 +3,23 @@ import { loadOlderMessages, useConnectionStore } from "@/lib/socket";
+ export function OlderMessagesButton({ conversationId }: { conversationId: string }) {
+   const page = useConnectionStore((s) => s.history[conversationId]);
+   const ready = useConnectionStore((s) => s.ready);
+-  if (page?.paused)
+-    return <p role="status">History recovery paused at the server rate limit. Resuming automatically.</p>;
+-  if (page?.loading) return <p role="status">Loading history…</p>;
+-  if (!page || (!page.failed && page.nextCursor === null)) return null;
+-
++  // Keep the viewport's top edge stable as loading text replaces the button.
+   return (
+-    <button
+-      type="button"
+-      disabled={!ready}
+-      className="block mx-auto mb-3 text-sm underline disabled:opacity-50"
+-      onClick={() => void loadOlderMessages(conversationId)}
+-    >
+-      {page.failed ? "Retry loading history" : "Load older messages"}
+-    </button>
++    <div className="flex h-8 shrink-0 items-center justify-center px-2 text-center text-xs">
++      {page?.paused ? (
++        <p role="status">History recovery paused at the server rate limit. Resuming automatically.</p>
++      ) : page?.loading ? (
++        <p role="status">Loading history…</p>
++      ) : page && (page.failed || page.nextCursor !== null) ? (
++        <button
++          type="button"
++          disabled={!ready}
++          className="underline disabled:opacity-50"
++          onClick={() => void loadOlderMessages(conversationId)}
++        >
++          {page.failed ? "Retry loading history" : "Load older messages"}
++        </button>
++      ) : null}
++    </div>
+   );
+ }

@@ -1,0 +1,57 @@
+
+> live-chat-support-demo-monorepo@2.0.0 build
+> npm run build --workspaces
+
+
+> live-chat-support-demo-frontend@2.0.0 build
+> next build
+
+   ▲ Next.js 15.5.28
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 1151ms
+   Linting and checking validity of types ...
+
+./src/store/chatStore.ts
+93:53  Warning: 'get' is defined but never used.  @typescript-eslint/no-unused-vars
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+   Collecting page data ...
+   Generating static pages (0/6) ...
+ ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+   Generating static pages (1/6) 
+   Generating static pages (2/6) 
+   Generating static pages (4/6) 
+ ✓ Generating static pages (6/6)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                     3.3 kB         110 kB
+├ ○ /_not-found                            994 B         103 kB
+├ ○ /admin                               5.89 kB         131 kB
+└ ○ /visitor                             5.63 kB         130 kB
++ First Load JS shared by all             102 kB
+  ├ chunks/131-445671fb2fcaaadf.js       45.7 kB
+  ├ chunks/c7879cf7-b5ab1053c1d9a2e7.js  54.2 kB
+  └ other shared chunks (total)          1.92 kB
+
+
+○  (Static)  prerendered as static content
+
+
+> live-chat-support-demo-backend@2.0.0 prebuild
+> prisma generate
+
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to ./../node_modules/@prisma/client in 24ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+
+> live-chat-support-demo-backend@2.0.0 build
+> tsc -p tsconfig.json
+

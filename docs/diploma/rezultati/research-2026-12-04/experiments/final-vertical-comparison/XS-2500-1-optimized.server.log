@@ -1,0 +1,32 @@
+{"level":"log","pid":1,"timestamp":1796328423101,"message":"Starting Nest application...","context":"NestFactory"}
+{"level":"log","pid":1,"timestamp":1796328423105,"message":"ConfigHostModule dependencies initialized","context":"InstanceLoader"}
+{"level":"log","pid":1,"timestamp":1796328423106,"message":"ConfigModule dependencies initialized","context":"InstanceLoader"}
+{"level":"log","pid":1,"timestamp":1796328423106,"message":"AppModule dependencies initialized","context":"InstanceLoader"}
+{"level":"log","pid":1,"timestamp":1796328423109,"message":"ChatGateway subscribed to the \"user_join\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328423109,"message":"ChatGateway subscribed to the \"select_conversation\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328423109,"message":"ChatGateway subscribed to the \"mark_read\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328423109,"message":"ChatGateway subscribed to the \"send_message\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328423109,"message":"ChatGateway subscribed to the \"typing_start\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328423109,"message":"ChatGateway subscribed to the \"typing_stop\" message","context":"WebSocketsController"}
+{"level":"log","pid":1,"timestamp":1796328423110,"message":"HealthController {/}:","context":"RoutesResolver"}
+{"level":"log","pid":1,"timestamp":1796328423110,"message":"Mapped {/, GET} route","context":"RouterExplorer"}
+{"level":"log","pid":1,"timestamp":1796328423146,"message":"Nest application successfully started","context":"NestApplication"}
+{"probe":"loop","epochMs":1796328423198,"p95Ms":15.212543,"maxMs":15.212543,"samples":6}
+{"probe":"loop","epochMs":1796328423450,"p95Ms":15.622143,"maxMs":22.724607,"samples":21}
+{"probe":"loop","epochMs":1796328423704,"p95Ms":20.709375,"maxMs":42.303487,"samples":18}
+{"probe":"loop","epochMs":1796328424002,"p95Ms":90.308607,"maxMs":90.308607,"samples":6}
+{"probe":"loop","epochMs":1796328424305,"p95Ms":88.801279,"maxMs":88.801279,"samples":7}
+{"probe":"loop","epochMs":1796328424595,"p95Ms":84.017151,"maxMs":84.017151,"samples":8}
+{"probe":"loop","epochMs":1796328424892,"p95Ms":94.765055,"maxMs":94.765055,"samples":7}
+{"probe":"loop","epochMs":1796328425204,"p95Ms":90.636287,"maxMs":90.636287,"samples":8}
+{"probe":"loop","epochMs":1796328425503,"p95Ms":61.472767,"maxMs":86.573055,"samples":12}
+{"probe":"loop","epochMs":1796328425798,"p95Ms":70.254591,"maxMs":70.254591,"samples":9}
+{"probe":"loop","epochMs":1796328426091,"p95Ms":69.992447,"maxMs":75.890687,"samples":11}
+{"probe":"loop","epochMs":1796328426396,"p95Ms":73.203711,"maxMs":73.203711,"samples":10}
+{"probe":"loop","epochMs":1796328426646,"p95Ms":73.007103,"maxMs":73.007103,"samples":10}
+{"probe":"loop","epochMs":1796328426902,"p95Ms":76.349439,"maxMs":76.349439,"samples":7}
+{"probe":"loop","epochMs":1796328427196,"p95Ms":86.835199,"maxMs":86.835199,"samples":9}
+{"probe":"loop","epochMs":1796328427494,"p95Ms":53.772287,"maxMs":63.307775,"samples":11}
+{"probe":"loop","epochMs":1796328427745,"p95Ms":53.215231,"maxMs":85.983231,"samples":11}
+{"probe":"loop","epochMs":1796328427995,"p95Ms":14.467071,"maxMs":15.237119,"samples":22}
+{"probe":"loop","epochMs":1796328428245,"p95Ms":15.466495,"maxMs":16.146431,"samples":18}
